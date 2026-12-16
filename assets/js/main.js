@@ -20,7 +20,29 @@
   /* Kosketusnäytöt (puhelin, tabletti): kortti korostuu näytön keskellä ja napautettaessa */
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
     const SEL = '.card,.brand,.prod,.review';
-    const io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('is-lit', en.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    // Yksittäinen kortti (esim. 01–03) palaa niin kauan kuin se on keskellä.
+    // Rivissä olevat kortit (merkit, tuotteet, arvostelut) syttyvät yksi kerrallaan kuin vesiputous.
+    const rowMates = el => [...el.parentElement.children].filter(x => x.matches(SEL) && Math.abs(x.offsetTop - el.offsetTop) < 4);
+    const queue = []; let busy = false;
+    const pump = () => {
+      if (busy) return;
+      let el; while ((el = queue.shift()) && !el._inBand) el._queued = false;
+      if (!el) return;
+      el._queued = false; busy = true;
+      el.classList.add('is-lit');
+      setTimeout(() => el.classList.remove('is-lit'), 850);
+      setTimeout(() => { busy = false; pump(); }, 420);
+    };
+    const io = new IntersectionObserver(es => {
+      es.map(en => (en.target._inBand = en.isIntersecting, en))
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach(en => {
+          const el = en.target;
+          if (rowMates(el).length < 2) { el.classList.toggle('is-lit', en.isIntersecting); return; }
+          if (en.isIntersecting && !el._queued) { el._queued = true; queue.push(el); }
+        });
+      pump();
+    }, { rootMargin: '-40% 0px -40% 0px' });
     const scan = () => document.querySelectorAll(SEL).forEach(el => { if (!el.dataset.lit) { el.dataset.lit = 1; io.observe(el); } });
     scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
     document.addEventListener('touchstart', e => {

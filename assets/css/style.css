@@ -808,3 +808,4 @@ article.prod h3 a:hover{color:var(--red)}
 :root:not([data-theme=light]) .catnav button:hover{background:var(--surface-2);color:#fff;box-shadow:0 0 0 1px rgba(255,110,80,.55),0 14px 30px -16px rgba(224,56,36,.6)}
 :root:not([data-theme=light]) .catnav button:hover span{color:#ff9a8a}
 }
+@media (hover:none){.card,.brand,.prod,.review{transition-duration:.55s!important;transition-timing-function:cubic-bezier(.2,.7,.2,1)!important}}
