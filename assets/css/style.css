@@ -941,3 +941,15 @@ article.prod h3 a:hover{color:var(--red)}
 .lap__screen>*{position:relative}.lap__screen>.lap__txt,.lap__screen>.lap__check{position:absolute}
 .anim.play .lap__screen::before{animation:fadeIn .9s ease 3.4s forwards}
 @media (prefers-reduced-motion:reduce){.anim .lap__screen::before{opacity:1}}
+
+/* Puhelinhuolto-sivun otsikko: sama ennen/jälkeen-puhelin kuin etusivulla */
+.phero__img:has(.ba){background:none;box-shadow:none;overflow:visible;aspect-ratio:auto;max-width:none}
+.phero .ba-wrap--page{position:relative;perspective:1500px;justify-self:end;margin:-30px 70px -170px 0}
+.phero .ba-wrap--page::before{content:"";position:absolute;left:-10%;right:0;top:25%;bottom:-5%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent),radial-gradient(closest-side,rgba(224,56,36,.25),transparent 80%);transform:translate(-8%,6%) rotate(-11deg);pointer-events:none}
+.phero .ba-wrap--page .ba{width:min(330px,30vw);transform:rotateY(-24deg) rotateX(10deg) rotateZ(-9deg);transform-origin:50% 40%;filter:none;will-change:transform;animation:phoneIn 1.5s cubic-bezier(.2,.7,.2,1) both}
+.phero .ba-wrap--page .ba::after{content:"";position:absolute;inset:2.5% 5%;border-radius:12% / 6%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 47%,rgba(255,255,255,.04) 53%,transparent 60%);background-size:260% 100%;animation:sheen 7s ease-in-out 1.6s infinite}
+.phero .ba-wrap--page .ba__handle{background:linear-gradient(#fff,#ffd9cf 50%,#fff);box-shadow:0 0 14px rgba(255,255,255,.9),0 0 46px rgba(255,120,80,.85)}
+.phero .ba-wrap--page .ba__handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,130,90,.28),transparent);pointer-events:none}
+.phero .ba-wrap--page .ba__lbl{top:9%}.phero .ba-wrap--page .ba__lbl--l{left:4%}.phero .ba-wrap--page .ba__lbl--r{right:auto;left:60%}
+@media (max-width:900px){.phero .ba-wrap--page{justify-self:center;margin:10px auto -150px}.phero .ba-wrap--page .ba{width:min(280px,70vw);transform:rotateY(-14deg) rotateX(7deg) rotateZ(-6deg)}}
+@media (prefers-reduced-motion:reduce){.phero .ba-wrap--page .ba,.phero .ba-wrap--page .ba::after{animation:none}}

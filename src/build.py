@@ -331,7 +331,7 @@ LAPTOP_ANIM = (f'<div class="anim anim--laptop" data-anim role="img" aria-label=
   '<span class="lap__txt lap__txt--run">Vianetsintä käynnissä…</span><span class="lap__txt lap__txt--ok">Korjattu</span>'
   '<div class="lap__bar"><i></i></div><span class="lap__check">✓</span></div></div>'
   '<div class="lap__base"><i></i></div></div>'
-  '<span class="anim__chip anim__chip--a">Ilmainen vianetsintä</span><span class="anim__chip anim__chip--b">12–60 kk takuu</span></div>')
+  '<span class="anim__chip anim__chip--a">Ilmainen vianetsintä</span><span class="anim__chip anim__chip--b">12 kk takuu</span></div>')
 POST_ANIM = (f'<div class="anim anim--post" data-anim role="img" aria-label="Paketti matkaa korjattavaksi ja takaisin">'
   '<div class="post__track"><span class="post__line"></span>'
   f'<div class="post__node post__node--a">{ic("pin")}<b>Sinä</b></div>'
@@ -340,6 +340,12 @@ POST_ANIM = (f'<div class="anim anim--post" data-anim role="img" aria-label="Pak
   f'<div class="post__mover"><span class="post__pkg">{ic("box")}</span></div>'
   f'<span class="post__done">{ic("check")}Korjattu</span></div>'
   '<div class="post__legend"><span><i class="out"></i>1–3 arkipäivää</span><span><i class="back"></i>Palautus samana päivänä</span></div></div>')
+
+BA_PHONE = ('<div class="ba-wrap ba-wrap--page"><div class="ba" style="--pos:50%">'
+  '<img src="assets/img/front1-512x1024.webp" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">'
+  '<img class="ba__after" src="assets/img/front2-512x1024.webp" alt="Korjattu puhelimen näyttö" width="512" height="1024">'
+  '<div class="ba__handle"></div><span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>'
+  '<input type="range" min="0" max="100" value="50" aria-label="Vertaa ennen ja jälkeen"></div></div>')
 
 def build_index():
     body = f'''
@@ -505,7 +511,7 @@ def build_huolto():
     search = f'''<div class="gsearch" style="margin-top:26px">{ic('search')}<label class="sr" for="gsearch">Hae puhelinmallia</label><input class="input" id="gsearch" type="search" placeholder="Hae mallia, esim. iPhone 15 tai Galaxy S24" autocomplete="off"><div id="gresults" hidden></div></div>'''
     body = phero([(None, 'Huolto')], 'Puhelinhuolto', 'Puhelin rikki? Korjataan se – nopeasti.',
                  f'Hinnasto yli {total} puhelin- ja tablettimallille. Hae mallisi ja näe korjaushinta heti.',
-                 chips=[('zap', 'Näytönvaihto ~1 h'), ('shield', '12 kk takuu'), ('search', 'Ilmainen vianselvitys'), ('store', 'Ei ajanvarausta')], extra=search)
+                 chips=[('zap', 'Näytönvaihto ~1 h'), ('shield', '12 kk takuu'), ('search', 'Ilmainen vianselvitys'), ('store', 'Ei ajanvarausta')], extra=search, img=BA_PHONE)
     body += f'''<section class="section"><div class="container">
   <div class="sec-head reveal"><span class="eyebrow">Miten voimme auttaa?</span><h2>Valitse laitteen merkki.</h2><p>Jokaiselta merkkisivulta löydät mallikohtaisen hinnaston ja hintalaskurin.</p></div>
   {brand_grid()}
@@ -654,7 +660,7 @@ def build_pc():
     body = phero([('huolto.html', 'Huolto'), (None, 'PC/MAC huolto')], 'Tietokoneiden huolto', 'Tietokonehuolto ja korjaus Pietarsaaressa.',
                  'PC tai Mac, kannettava tai pöytäkone – ilmainen vianetsintä, selkeä kustannusarvio ja 12 kk takuu.',
                  img=LAPTOP_ANIM,
-                 chips=[('search', 'Ilmainen vianetsintä'), ('laptop', 'Lainakone tarvittaessa'), ('shield', '12–60 kk takuu')],
+                 chips=[('search', 'Ilmainen vianetsintä'), ('laptop', 'Lainakone tarvittaessa'), ('shield', '12 kk takuu')],
                  extra=f'<div class="hero__ctas" style="margin:26px 0 0"><a class="btn btn--lg" href="ota-yhteytta.html">Ota yhteyttä {ARR}</a><a class="btn btn--lg btn--ghost" href="{MAPS}" target="_blank" rel="noopener">{ic("pin")} Vieraile meillä</a></div>')
     body += f'<section class="section"><div class="container"><div class="cols-2">{cards}</div></div></section>'
     body += f'''<section class="section" style="padding-top:0"><div class="container"><div class="shop reveal">
