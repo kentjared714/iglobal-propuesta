@@ -861,3 +861,4 @@ article.prod h3 a:hover{color:var(--red)}
 .langs .lang{border:0;padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.04em;color:#cfc9c6;transition:background .2s,color .2s}
 .langs .lang:hover{color:#fff;background:rgba(255,255,255,.08)}
 .langs .lang.is-cur{background:var(--red);color:#fff}
+@media (hover:none){.ba,.ba input{cursor:default}.ba input{pointer-events:none}.ba{touch-action:auto}}

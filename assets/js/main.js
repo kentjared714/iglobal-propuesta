@@ -128,7 +128,10 @@
     r.addEventListener('input', () => set(r.value));
     let auto = true, t = 0, vis = true, raf = 0;
     const loop = () => { raf = 0; if (!auto || !vis) return; t += .012; const v = 50 + Math.sin(t) * 28; r.value = v; set(v.toFixed(1)); raf = requestAnimationFrame(loop); };
-    ['pointerdown', 'focus', 'keydown'].forEach(ev => r.addEventListener(ev, () => auto = false));
+    // Puhelimella ja tabletilla animaatio pyörii aina, eikä sitä voi pysäyttää koskettamalla
+    const touch = matchMedia('(hover: none)').matches;
+    if (touch) { r.tabIndex = -1; r.setAttribute('aria-hidden', 'true'); }
+    else ['pointerdown', 'focus', 'keydown'].forEach(ev => r.addEventListener(ev, () => auto = false));
     // Animaatio pysähtyy, kun puhelin ei ole näkyvissä (kevyempi sivu)
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && auto && !raf) raf = requestAnimationFrame(loop); }).observe(ba);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { if (!raf) raf = requestAnimationFrame(loop); }, 800);
