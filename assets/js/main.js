@@ -140,6 +140,13 @@
   /* Kielivalikko (puhelin): sulkeutuu, kun napautetaan muualle */
   document.addEventListener('click', e => { $$('.langs-m[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 
+  /* Kertaluonteiset animaatiot: käynnistyvät kerran, kun ne tulevat näkyviin */
+  const anims = $$('[data-anim]');
+  if (anims.length) {
+    if (!('IntersectionObserver' in window)) anims.forEach(el => el.classList.add('play'));
+    else { const aio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('play'); aio.unobserve(e.target); } }), { threshold: .35 }); anims.forEach(el => aio.observe(el)); }
+  }
+
   /* Carousel */
   $$('[data-carousel]').forEach(wrap => {
     const track = $('.reviews', wrap);

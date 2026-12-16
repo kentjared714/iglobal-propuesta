@@ -3,6 +3,14 @@ Exakta strängar i SV; mönster i RULES. Egennamn, varumärken och siffror lämn
 import re
 
 SV = {
+    'Kannettavan tietokoneen korjaus': 'Reparation av en bärbar dator',
+    'Vianetsintä käynnissä…': 'Felsökning pågår…',
+    'Korjattu': 'Reparerad',
+    'Paketti matkaa korjattavaksi ja takaisin': 'Paketet reser till reparation och tillbaka',
+    'Sinä': 'Du',
+    'Palautus samana päivänä': 'Retur samma dag',
+    'Posti': 'Posti',
+    'iGlobal': 'iGlobal',
     'Vaihda teema': 'Byt tema',
     'Vaalea': 'Ljust',
     'Tumma': 'Mörkt',

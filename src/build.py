@@ -325,6 +325,22 @@ def build_shop():
     page('kassa.html', 'Kassa | iGlobal Shop', 'Kassa – iGlobal Shop.',
          f'''<section class="section shop-sec"><div class="container"><div class="co-head"><h1>Kassa</h1><p class="demo-note">{ic('info')}<span><b>Esittelyversio:</b> tilauksia ei lähetetä eikä maksuja veloiteta.</span></p></div><div id="shop-app" data-view="checkout">{NOJS}</div></div></section>''', cur='kauppa.html')
 
+LAPTOP_ANIM = (f'<div class="anim anim--laptop" data-anim role="img" aria-label="Kannettavan tietokoneen korjaus">'
+  '<div class="lap"><div class="lap__lid"><div class="lap__screen">'
+  '<img src="assets/img/logo-white.png" alt="" width="120" height="30">'
+  '<span class="lap__txt lap__txt--run">Vianetsintä käynnissä…</span><span class="lap__txt lap__txt--ok">Korjattu</span>'
+  '<div class="lap__bar"><i></i></div><span class="lap__check">✓</span></div></div>'
+  '<div class="lap__base"><i></i></div></div>'
+  '<span class="anim__chip anim__chip--a">Ilmainen vianetsintä</span><span class="anim__chip anim__chip--b">12–60 kk takuu</span></div>')
+POST_ANIM = (f'<div class="anim anim--post" data-anim role="img" aria-label="Paketti matkaa korjattavaksi ja takaisin">'
+  '<div class="post__track"><span class="post__line"></span>'
+  f'<div class="post__node post__node--a">{ic("pin")}<b>Sinä</b></div>'
+  f'<div class="post__node post__node--b">{ic("box")}<b>Posti</b></div>'
+  f'<div class="post__node post__node--c">{ic("store")}<b>iGlobal</b></div>'
+  f'<div class="post__mover"><span class="post__pkg">{ic("box")}</span></div>'
+  f'<span class="post__done">{ic("check")}Korjattu</span></div>'
+  '<div class="post__legend"><span><i class="out"></i>1–3 arkipäivää</span><span><i class="back"></i>Palautus samana päivänä</span></div></div>')
+
 def build_index():
     body = f'''
 <section class="hero"><div class="hero__grid-bg"></div><div class="container">
@@ -594,7 +610,7 @@ def build_posti():
 <div class="form-ok"><div class="ic">{ic('check')}</div><h3>Kiitos! Lomake on valmis lähetettäväksi.</h3><p class="muted">Sähköpostiohjelmasi avautui valmiilla viestillä – paina siellä <b>Lähetä</b>. Pakkaa sitten laite ja vie se postiin rahtikoodilla <b>655074</b>.</p></div>'''
     body = phero([(None, 'Postipalvelu')], 'Postipalvelu', 'Lähetä puhelimesi korjattavaksi – ilmaiseksi.',
                  'Nopeasti ja helposti maksuttoman postipalvelumme kautta! Korjaamme puhelimesi normaalisti 1–3 arkipäivässä.',
-                 img='<img src="assets/img/iGlobal-Solution-postituspalvelu-1-1024x683.jpg" alt="iGlobal Solutionin postipalvelu" width="1024" height="683">',
+                 img=POST_ANIM,
                  chips=[('box', 'Ilmainen rahti'), ('clock', '1–3 arkipäivää'), ('shield', '12 kk takuu'), ('check', 'Maksu Klarnalla')],
                  extra=f'<div class="hero__ctas" style="margin:26px 0 0"><a class="btn btn--lg" href="#lomake">Täytä huoltolomake {ARR}</a></div>')
     body += f'''<section class="section"><div class="container">
@@ -637,7 +653,7 @@ def build_pc():
     cards = ''.join(f'<div class="card reveal reveal-d{i%2}"><span class="card__num">0{i+1}</span><div class="card__ic">{ic(a)}</div><h3>{t}</h3><p>{p}</p></div>' for i, (a, t, p) in enumerate(items))
     body = phero([('huolto.html', 'Huolto'), (None, 'PC/MAC huolto')], 'Tietokoneiden huolto', 'Tietokonehuolto ja korjaus Pietarsaaressa.',
                  'PC tai Mac, kannettava tai pöytäkone – ilmainen vianetsintä, selkeä kustannusarvio ja 12 kk takuu.',
-                 img='<img src="assets/img/iGlobal-telefonservice-2-1024x932.jpg" alt="Tietokoneen huolto iGlobal Solutionissa" width="1024" height="932">',
+                 img=LAPTOP_ANIM,
                  chips=[('search', 'Ilmainen vianetsintä'), ('laptop', 'Lainakone tarvittaessa'), ('shield', '12–60 kk takuu')],
                  extra=f'<div class="hero__ctas" style="margin:26px 0 0"><a class="btn btn--lg" href="ota-yhteytta.html">Ota yhteyttä {ARR}</a><a class="btn btn--lg btn--ghost" href="{MAPS}" target="_blank" rel="noopener">{ic("pin")} Vieraile meillä</a></div>')
     body += f'<section class="section"><div class="container"><div class="cols-2">{cards}</div></div></section>'

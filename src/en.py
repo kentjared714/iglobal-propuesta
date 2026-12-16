@@ -3,6 +3,14 @@ Exact strings in EN; patterns in RULES. Proper nouns, brands and numbers are lef
 import re
 
 EN = {
+    'Kannettavan tietokoneen korjaus': 'Laptop repair',
+    'Vianetsintä käynnissä…': 'Running diagnostics…',
+    'Korjattu': 'Repaired',
+    'Paketti matkaa korjattavaksi ja takaisin': 'The parcel travels to repair and back',
+    'Sinä': 'You',
+    'Palautus samana päivänä': 'Returned the same day',
+    'Posti': 'Posti',
+    'iGlobal': 'iGlobal',
     'Vaihda teema': 'Change theme', 'Vaalea': 'Light', 'Tumma': 'Dark', 'Auto': 'Auto',
     'Esittelyversio:': 'Demo version:', 'Kaikki tietokoneet': 'All computers', 'Kassa': 'Checkout', 'Kassa | iGlobal Shop': 'Checkout | iGlobal Shop',
     'Käytetyt puhelimet, tietokoneet ja lisävarusteet Pietarsaaresta. Klo 14 mennessä tilatut lähtevät samana päivänä.': 'Used phones, computers and accessories from Pietarsaari. Orders placed by 2 pm ship the same day.',
