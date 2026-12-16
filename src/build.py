@@ -730,7 +730,10 @@ def lang_chrome(s, fname, cur):
     up = '' if cur == 'fi' else '../'
     href = lambda lg: f'{up}{fname}' if lg == 'fi' else (fname if lg == cur else f'{up}{lg}/{fname}')
     links = ''.join(f'<a class="lang{" is-cur" if lg == cur else ""}" href="{href(lg)}" hreflang="{lg}" lang="{lg}" title="{name}"{" aria-current=true" if lg == cur else ""}>{code}</a>' for lg, code, name in LANGS)
-    s = s.replace('__LANGS__', f'<span class="langs" role="group" aria-label="Kieli / Språk / Language">{links}</span>')
+    cur_code = next(c for lg, c, _ in LANGS if lg == cur)
+    menu = ''.join(f'<a class="lang{" is-cur" if lg == cur else ""}" href="{href(lg)}" hreflang="{lg}" lang="{lg}"{" aria-current=true" if lg == cur else ""}><b>{code}</b>{name}</a>' for lg, code, name in LANGS)
+    s = s.replace('__LANGS__', f'<span class="langs" role="group" aria-label="Kieli / Språk / Language">{links}</span>'
+                  f'<details class="langs-m"><summary aria-label="Kieli / Språk / Language">{cur_code}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="langs-m__menu">{menu}</div></details>')
     s = s.replace('__ALTERNATES__', ''.join(f'<link rel="alternate" hreflang="{lg}" href="{href(lg)}">' for lg, _, _ in LANGS))
     return s
 

@@ -862,3 +862,16 @@ article.prod h3 a:hover{color:var(--red)}
 .langs .lang:hover{color:#fff;background:rgba(255,255,255,.08)}
 .langs .lang.is-cur{background:var(--red);color:#fff}
 @media (hover:none){.ba,.ba input{cursor:default}.ba input{pointer-events:none}.ba{touch-action:auto}}
+/* Kielivalitsin puhelimella: pudotusvalikko */
+.langs-m{display:none;position:relative}
+.langs-m summary{list-style:none;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#fff;cursor:pointer}
+.langs-m summary::-webkit-details-marker{display:none}
+.langs-m summary svg{width:13px;height:13px;transition:transform .2s}
+.langs-m[open] summary svg{transform:rotate(180deg)}
+.langs-m__menu{position:absolute;right:0;top:calc(100% + 8px);z-index:130;min-width:170px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-lg);padding:6px;display:grid;gap:2px;animation:ddIn .18s ease-out}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}}
+.langs-m__menu .lang{display:flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:9px 10px;font-size:.92rem;font-weight:500;color:var(--fg)}
+.langs-m__menu .lang b{width:26px;font-size:.75rem;color:var(--gray-400)}
+.langs-m__menu .lang:hover{background:var(--surface-2)}
+.langs-m__menu .lang.is-cur{background:var(--red-50);color:var(--red)}.langs-m__menu .lang.is-cur b{color:var(--red)}
+@media (max-width:620px){.topbar .langs{display:none}.topbar .langs-m{display:block}}

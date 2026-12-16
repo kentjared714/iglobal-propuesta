@@ -137,6 +137,9 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { if (!raf) raf = requestAnimationFrame(loop); }, 800);
   });
 
+  /* Kielivalikko (puhelin): sulkeutuu, kun napautetaan muualle */
+  document.addEventListener('click', e => { $$('.langs-m[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+
   /* Carousel */
   $$('[data-carousel]').forEach(wrap => {
     const track = $('.reviews', wrap);
