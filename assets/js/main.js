@@ -148,6 +148,10 @@
     else { const aio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('play'); aio.unobserve(e.target); } }), { threshold: .35 }); anims.forEach(el => aio.observe(el)); }
   }
 
+  /* Puhelinvalikko: nykyinen sivu korostetaan */
+  const here = location.pathname.split('/').pop() || 'index.html';
+  $$('.drawer nav > a').forEach(a => { if (a.getAttribute('href') === here) a.classList.add('is-here'); });
+
   /* Carousel */
   $$('[data-carousel]').forEach(wrap => {
     const track = $('.reviews', wrap);

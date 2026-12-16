@@ -344,7 +344,7 @@ POST_ANIM = (f'<div class="anim anim--post" data-anim role="img" aria-label="Pak
 BA_PHONE = ('<div class="ba-wrap ba-wrap--page"><div class="ba" style="--pos:50%">'
   '<img src="assets/img/front1-512x1024.webp" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">'
   '<img class="ba__after" src="assets/img/front2-512x1024.webp" alt="Korjattu puhelimen näyttö" width="512" height="1024">'
-  '<div class="ba__handle"></div><span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>'
+  '<span class="ba__sheen" aria-hidden="true"><i></i></span><div class="ba__handle"></div><span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>'
   '<input type="range" min="0" max="100" value="50" aria-label="Vertaa ennen ja jälkeen"></div></div>')
 
 def build_index():
@@ -368,6 +368,7 @@ def build_index():
     <div class="ba" style="--pos:50%">
       <img src="assets/img/front1-512x1024.webp" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">
       <img class="ba__after" src="assets/img/front2-512x1024.webp" alt="Korjattu puhelimen näyttö" width="512" height="1024">
+      <span class="ba__sheen" aria-hidden="true"><i></i></span>
       <div class="ba__handle"></div>
       <span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>
       <input type="range" min="0" max="100" value="50" aria-label="Vertaa ennen ja jälkeen">

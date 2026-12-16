@@ -1028,3 +1028,55 @@ main > .hero:first-child,main > .phero:first-child{margin-top:-86px;padding-top:
 .status.is-open i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
 .reveal{will-change:auto}
+
+/* ===== Efektit takaisin kevyesti ===== */
+/* Lasikiilto: liikkuu vain transformilla (näytönohjain hoitaa, ei uudelleenpiirtoa) */
+.ba__sheen{position:absolute;inset:2.6% 5.2%;border-radius:11% / 5.5%;overflow:hidden;pointer-events:none;z-index:1}
+.ba__sheen i{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.16) 45%,rgba(255,255,255,.05) 60%,transparent 100%);transform:translate3d(-120%,0,0) skewX(-12deg);will-change:transform;animation:sheenT 7s ease-in-out 1.6s infinite}
+@keyframes sheenT{0%,55%{transform:translate3d(-120%,0,0) skewX(-12deg)}100%{transform:translate3d(260%,0,0) skewX(-12deg)}}
+.ba__handle,.ba__lbl{z-index:2}
+@media (prefers-reduced-motion:reduce){.ba__sheen i{animation:none;opacity:0}}
+/* Lasimainen valikko: kevyt sumennus (pienempi säde = paljon kevyempi) */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .header .container{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+  :root{--head-bg:rgba(255,253,251,.82)}
+  :root[data-theme=dark]{--head-bg:rgba(32,27,28,.8)}
+}
+@media (prefers-color-scheme:dark){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root:not([data-theme=light]){--head-bg:rgba(32,27,28,.8)}}}
+/* Punainen hehku ilman blur-suodatinta: pehmeämpi liukuma näyttää samalta */
+.hero::before{background:radial-gradient(closest-side,rgba(224,56,36,.5),rgba(224,56,36,.28) 45%,rgba(224,56,36,.08) 75%,transparent)}
+
+/* ===== Puhelimen valikko: kelluva kortti kuten yläpalkki ===== */
+.drawer__bg{background:rgba(20,16,17,.42)}
+.drawer__panel{top:10px;right:10px;bottom:10px;width:min(400px,calc(100vw - 20px));border-radius:24px;background:var(--surface);border:1px solid rgba(35,31,32,.07);box-shadow:0 30px 70px -25px rgba(20,17,19,.55);transform:translateX(calc(100% + 24px));overflow:hidden auto}
+.drawer.is-open .drawer__panel{transform:none}
+.drawer__head{padding:14px 14px 14px 20px;border-bottom:1px solid var(--line)}
+.drawer__head img{height:30px}
+.drawer__head .icon-btn{width:40px;height:40px;background:transparent;box-shadow:inset 0 0 0 1px rgba(35,31,32,.12)}
+.drawer nav{padding:10px 14px;gap:2px}
+.drawer nav>a,.drawer summary{position:relative;padding:13px 12px;border:0;border-radius:14px;font-size:1.12rem;align-items:center;transition:background .2s,color .2s}
+.drawer nav>a::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.35;transition:transform .25s,opacity .25s}
+.drawer nav>a:active,.drawer nav>a:hover,.drawer summary:hover{background:var(--surface-2);color:var(--red)}
+.drawer nav>a:hover::after{opacity:1;transform:translateX(3px) rotate(45deg)}
+.drawer nav>a[aria-current],.drawer nav>a.is-here{color:var(--red);background:var(--red-50)}
+.drawer nav>a[aria-current]::before,.drawer nav>a.is-here::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--red)}
+.drawer details[open] summary{color:var(--red)}
+.drawer details div{padding:6px 4px 10px;gap:6px}
+.drawer details div a{padding:10px 12px;border-radius:12px;background:var(--surface-2);font-weight:550;font-size:.95rem;transition:background .2s,color .2s}
+.drawer details div a:hover{background:var(--red-50);color:var(--red)}
+.drawer__foot{padding:16px;gap:8px;background:transparent;border-top:1px solid var(--line)}
+.drawer__foot .btn{padding:.85em 1em}
+.drawer__foot .btn--ghost-dark{box-shadow:inset 0 0 0 1px var(--line);background:var(--surface-2)}
+/* sisääntulo: linkit liukuvat esiin yksi kerrallaan */
+.drawer.is-open nav>*,.drawer.is-open .drawer__foot>*{animation:drIn .45s cubic-bezier(.2,.7,.2,1) both}
+.drawer.is-open nav>*:nth-child(1){animation-delay:.06s}.drawer.is-open nav>*:nth-child(2){animation-delay:.1s}.drawer.is-open nav>*:nth-child(3){animation-delay:.14s}
+.drawer.is-open nav>*:nth-child(4){animation-delay:.18s}.drawer.is-open nav>*:nth-child(5){animation-delay:.22s}.drawer.is-open nav>*:nth-child(6){animation-delay:.26s}
+.drawer.is-open .drawer__foot>*{animation-delay:.3s}
+@keyframes drIn{from{opacity:0;transform:translateX(18px)}}
+@media (prefers-reduced-motion:reduce){.drawer.is-open nav>*,.drawer.is-open .drawer__foot>*{animation:none}}
+[data-theme=dark] .drawer__panel{border-color:rgba(255,255,255,.08);box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+[data-theme=dark] .drawer__head .icon-btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .drawer__panel{border-color:rgba(255,255,255,.08);box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+:root:not([data-theme=light]) .drawer__head .icon-btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+}
