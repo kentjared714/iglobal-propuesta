@@ -857,3 +857,7 @@ article.prod h3 a:hover{color:var(--red)}
 .tabs{max-width:100%}
 @media (max-width:420px){.tabs{display:flex}.tabs button{flex:1;padding-inline:10px;font-size:.86rem;justify-content:center;white-space:nowrap}.form-grid{grid-template-columns:minmax(0,1fr)}.form-grid>*,.form-card{min-width:0}.field label{overflow-wrap:anywhere}}
 @media (max-width:420px){.btn{white-space:normal;text-align:center}.form-card .btn{width:100%;justify-content:center}}
+.langs{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.langs .lang{border:0;padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.04em;color:#cfc9c6;transition:background .2s,color .2s}
+.langs .lang:hover{color:#fff;background:rgba(255,255,255,.08)}
+.langs .lang.is-cur{background:var(--red);color:#fff}

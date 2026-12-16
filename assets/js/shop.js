@@ -3,8 +3,8 @@
 /* Tuotteet luetaan Supabasesta (hallintapaneelista päivittyvät). Jos yhteys ei toimi, käytetään tallennettua kopiota. */
 const IG_SB = { url: 'https://owymajwaojfxtewmqstb.supabase.co', key: 'sb_publishable_xL3Bf4JlOhQWNULqzzpPGw_qnOQZlXN' };
 async function igLoadLive() {
-  const lang = document.documentElement.lang === 'sv' ? 'sv' : 'fi';
-  const COND = { new: ['Uusi', 'Ny'], unopened: ['Avaamaton', 'Oöppnad'], like_new: ['Uudenveroinen', 'Som ny'], excellent: ['Erinomainen', 'Utmärkt'], good: ['Hyvä', 'Bra'], fair: ['Kelvollinen', 'Godtagbar'] };
+  const lang = ['sv', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fi';
+  const COND = { new: ['Uusi', 'Ny', 'New'], unopened: ['Avaamaton', 'Oöppnad', 'Unopened'], like_new: ['Uudenveroinen', 'Som ny', 'Like new'], excellent: ['Erinomainen', 'Utmärkt', 'Excellent'], good: ['Hyvä', 'Bra', 'Good'], fair: ['Kelvollinen', 'Godtagbar', 'Fair'] };
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000);
   const get = path => fetch(IG_SB.url + '/rest/v1/' + path, { headers: { apikey: IG_SB.key }, signal: ctl.signal }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   try {
@@ -35,8 +35,19 @@ async function igLoadLive() {
   if (!D.all) D.all = D.items;
   if (LIVE) D.items = D.all.filter(p => p.stock > 0);
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const LANG = document.documentElement.lang === 'sv' ? 'sv' : 'fi';
-  const BASE = LANG === 'sv' ? '../' : '';
+  const LANG = ['sv', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fi';
+  const BASE = LANG === 'fi' ? '' : '../';
+  const EN = {"Ostoskori": "Shopping cart", "Ostoskorisi on tyhjä.": "Your cart is empty.", "Selaa tuotteita": "Browse products", "Välisumma": "Subtotal", "Toimitus": "Delivery", "Yhteensä": "Total", "Kassalle": "Checkout", "Jatka ostoksia": "Continue shopping", "sis. ALV 25,5 %": "incl. VAT 25.5%", "Poista": "Remove", "Lisää koriin": "Add to cart", "Lisätty ostoskoriin": "Added to cart", "Kaikki tuotteet": "All products", "tuotetta": "products", "tuote": "product", "Hae tuotteita": "Search products", "Kunto": "Condition", "Kategoriat": "Categories", "Järjestä": "Sort", "Uusimmat": "Newest", "Halvin ensin": "Lowest price", "Kallein ensin": "Highest price", "Nimi A–Ö": "Name A–Z", "Ei hakutuloksia.": "No results.", "Tyhjennä suodattimet": "Clear filters", "Vain 1 kpl jäljellä": "Only 1 left", "Varastossa": "In stock", "Tuotetta ei löytynyt.": "Product not found.", "Takaisin kauppaan": "Back to the shop", "Verkkokauppa": "Online shop", "Etusivu": "Home", "Tekniset tiedot": "Specifications", "Samankaltaisia tuotteita": "Similar products", "12 kk takuu": "12-month warranty", "14 päivän palautusoikeus": "14-day return policy", "Maksa Klarnalla": "Pay with Klarna", "kortti, lasku tai osamaksu": "card, invoice or instalments", "Nouto myymälästä": "Pick up in store", "Isokatu 18, Pietarsaari": "Isokatu 18, Pietarsaari", "Tilaa": "Order within", "kuluessa – lähtee tänään": "– ships today", "Klo 14 mennessä tilatut lähtevät samana päivänä": "Orders placed by 2 pm ship the same day", "Määrä": "Quantity", "Säästät": "You save", "Kassa": "Checkout", "Yhteystiedot": "Contact details", "Etunimi": "First name", "Sukunimi": "Last name", "Sähköposti": "Email", "Puhelin": "Phone", "Toimitustapa": "Delivery method", "Osoite": "Address", "Postinumero": "Postcode", "Postitoimipaikka": "Town", "Maksutapa": "Payment method", "Lisätietoja tilaukseen (valinnainen)": "Note for the order (optional)", "Tee tilaus": "Place order", "Hyväksyn": "I accept the", "osto- ja toimitusehdot": "terms of purchase and delivery", "Tarkista tämä kenttä.": "Check this field.", "Tilauksesi": "Your order", "Ilmainen": "Free", "Ilmoitamme, kun tilaus on noudettavissa.": "We will let you know when the order is ready for pickup.", "Posti – Smart XXS / noutopiste": "Posti – Smart XXS / pickup point", "Posti – kotiinkuljetus": "Posti – home delivery", "Matkahuolto – noutopiste": "Matkahuolto – pickup point", "Matkahuolto – kotiinkuljetus": "Matkahuolto – home delivery", "1–3 arkipäivää": "1–3 working days", "Kortti": "Card", "Lasku": "Invoice", "Osamaksu": "Instalments", "Visa, Mastercard": "Visa, Mastercard", "Maksa 14 päivän kuluessa": "Pay within 14 days", "Jaa maksu osiin": "Split the payment", "Esittely: tähän avautuu Klarna Checkout, kun maksu kytketään käyttöön. Mitään ei veloiteta.": "Demo: Klarna Checkout will open here once payments are connected. Nothing is charged.", "Kiitos tilauksestasi": "Thank you for your order", "Tilausnumero": "Order number", "Tämä oli esittely – tilausta ei lähetetty eikä maksua veloitettu.": "This was a demo – no order was sent and no payment was charged.", "Valmiissa versiossa tilaus tallentuu kauppaan, asiakas saa vahvistuksen sähköpostiin ja maksu hoidetaan Klarnalla.": "In the finished version the order is saved in the shop, the customer gets an email confirmation and payment is handled by Klarna.", "Vahvistus lähetettäisiin osoitteeseen": "The confirmation would be sent to", "Toimitus:": "Delivery:", "Maksu:": "Payment:", "Demo: tuotteet ja hinnat haettu iglobalshop.fi:stä": "Demo: products and prices taken from iglobalshop.fi", "Ostoskorissa on jo kaikki varastossa olevat.": "All items in stock are already in your cart.", "Sulje": "Close", "Vähennä": "Decrease", "Lisää": "Increase", "Loppuunmyyty": "Sold out", "Tuote on juuri myyty loppuun": "The product has just sold out", "Tuote ei ole enää saatavilla.": "The product is no longer available.", "Tilausta ei voitu tallentaa. Yritä uudelleen.": "The order could not be saved. Please try again.", "Tilaus tallentui kauppaan – maksua ei veloitettu (demo).": "The order was saved in the shop – no payment was charged (demo).", "Tilaus näkyy hallintapaneelissa ja tuotteet vähennettiin varastosta. Valmiissa versiossa maksu hoidetaan Klarnalla ja asiakas saa vahvistuksen sähköpostiin.": "The order appears in the admin panel and the products were deducted from stock. In the finished version payment is handled by Klarna and the customer gets an email confirmation.", "Tuotteet": "Products", "Lähetys samana päivänä": "Same-day dispatch", "Kuvaus": "Description", "Muokkaa koria": "Edit cart"};
+  /* Englanninkielinen tuotenimi, kunto, tekniset tiedot ja kuvaus (tietokannassa vain fi/sv) */
+  const EN_WORDS = { Valkoinen: 'White', Mustansininen: 'Deep Blue', Musta: 'Black', Pinkki: 'Pink', Grafiitti: 'Graphite', Kulta: 'Gold', Sininen: 'Blue', Punainen: 'Red', 'Vihreä': 'Green', Violetti: 'Purple', Hopea: 'Silver', Harmaa: 'Grey', Keltainen: 'Yellow', Liila: 'Lilac', Panssarilasi: 'Screen protector', Suojakuori: 'Case', Latauskaapeli: 'Charging cable', Laturi: 'Charger', Pelitietokone: 'Gaming PC', Kannettava: 'Laptop', Kirkas: 'Clear', 'toimisto-ohjelmisto': 'office software' };
+  const EN_COND = { Erinomainen: 'Excellent', 'Hyvä': 'Good', Avaamaton: 'Unopened', Uudenveroinen: 'Like new', Uusi: 'New', Kelvollinen: 'Fair' };
+  const EN_SPEC = { Malli: 'Model', Muisti: 'Storage', Verkkoyhteydet: 'Connectivity', 'Näyttö': 'Display', Prosessori: 'Processor', Takakamera: 'Rear camera', Etukamera: 'Front camera', Liittimet: 'Connectors', Tunnistin: 'Biometrics', Bluetooth: 'Bluetooth', 'Langaton lataus': 'Wireless charging', 'SIM-kortti': 'SIM card', Akku: 'Battery', Ram: 'RAM', Tallennustila: 'Storage', 'Näytönohjain': 'Graphics card', Kotelo: 'Case', 'Käyttöjärjestelmä': 'Operating system', 'Väri': 'Colour', Valmistaja: 'Manufacturer' };
+  const EN_VAL = { 'Kyllä': 'Yes', 'Ei': 'No', 'Kasvojen tunnistus': 'Face recognition', 'Sormenjälkilukija': 'Fingerprint reader' };
+  const EN_LINES = { 'Latauskaapeli ja SIM-korttipaikan avaaja sisältyy jokaiseen ostoon.': 'A charging cable and SIM tray tool are included with every purchase.', 'Kaikkien puhelimien akuilla on erittäin hyvä, vähintään 80%, kapasiteetti.': 'All phone batteries have very good capacity, at least 80%.', 'iGlobal tarjoaa maksuttoman 12 kuukauden takuun puhelimien, tietokoneiden ja tablettien ostoissa.': 'iGlobal offers a free 12-month warranty on phones, computers and tablets.', '1-3 arkipäivän toimitus lähimmälle noutopisteellesi.': '1–3 working day delivery to your nearest pickup point.', 'Sinulla on aina 14 päivän ilmainen vaihto- ja palautusoikeus puhelimeesi.': 'You always have a free 14-day exchange and return right on your phone.', 'Kirkas 3D Premium': 'Clear 3D Premium', 'Asennus ilman ilmakuplia': 'Bubble-free installation', 'Heijastamaton pinnoite': 'Anti-glare coating', 'Suojaa puhelinta, ei heikennä käytettävyyttä.': 'Protects the phone without affecting usability.', 'Erittäin kova lasi – 9H': 'Very hard glass – 9H' };
+  const enWords = t => Object.entries(EN_WORDS).reduce((a, [k, v]) => a.replace(new RegExp('(^|[^\\p{L}])' + k + '(?![\\p{L}])', 'gu'), '$1' + v), t || '');
+  const enOf = x => x._en || (x._en = { n: enWords(x.n), c: EN_COND[x.c] || x.c, a: (x.a || []).map(([k, v]) => [EN_SPEC[k] || k, EN_VAL[v] || enWords(v)]), s: (x.s || []).map(l => EN_LINES[l] || l) });
+  const CAT_EN = { puhelimet: 'Phones', tietokoneet: 'Computers', lisavarusteet: 'Accessories', kannettavat: 'Laptops', pelikoneet: 'Gaming PCs', poytatietokoneet: 'Desktop computers', tabletit: 'Tablets', laturit: 'Chargers', panssarilasit: 'Screen protectors', suojakuoret: 'Cases', oheislaitteet: 'Peripherals' };
+  const cn = t => LANG === 'en' ? (CAT_EN[t.slug] || t.fi) : t[LANG];
   const SV = {
     'Ostoskori': 'Varukorg', 'Ostoskorisi on tyhjä.': 'Din varukorg är tom.', 'Selaa tuotteita': 'Bläddra bland produkter',
     'Välisumma': 'Delsumma', 'Toimitus': 'Leverans', 'Yhteensä': 'Totalt', 'Kassalle': 'Till kassan', 'Jatka ostoksia': 'Fortsätt handla',
@@ -71,8 +82,8 @@ async function igLoadLive() {
     'Tilaus näkyy hallintapaneelissa ja tuotteet vähennettiin varastosta. Valmiissa versiossa maksu hoidetaan Klarnalla ja asiakas saa vahvistuksen sähköpostiin.': 'Beställningen syns i administrationspanelen och produkterna drogs av från lagret. I den färdiga versionen sköts betalningen av Klarna och kunden får en bekräftelse per e-post.',
     'Tuotteet': 'Produkter', 'Lähetys samana päivänä': 'Skickas samma dag', 'Kuvaus': 'Beskrivning', 'Muokkaa koria': 'Ändra varukorgen',
   };
-  const T = s => LANG === 'sv' ? (SV[s] || s) : s;
-  const L = p => (LANG === 'sv' && p.sv) ? p.sv : p.fi;
+  const T = s => LANG === 'sv' ? (SV[s] || s) : LANG === 'en' ? (EN[s] || s) : s;
+  const L = p => LANG === 'en' ? enOf(p.fi) : (LANG === 'sv' && p.sv) ? p.sv : p.fi;
   const eur = n => n.toLocaleString('fi-FI', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const IC = {
@@ -156,7 +167,7 @@ async function igLoadLive() {
     </article>`;
   };
   const date = D.date ? (() => { const [y, m, d] = D.date.split('-'); return `${+d}.${+m}.${y}`; })() : '';
-  const catName = slug => { for (const t of D.cats) { if (t.slug === slug) return t[LANG]; const s = t.sub.find(s => s.slug === slug); if (s) return s[LANG]; } return ''; };
+  const catName = slug => { for (const t of D.cats) { if (t.slug === slug) return cn(t); const s = t.sub.find(s => s.slug === slug); if (s) return cn(s); } return ''; };
 
   /* ---------- Tuotelistaus ---------- */
   const app = $('#shop-app'); const view = app ? app.dataset.view : '';
@@ -171,7 +182,7 @@ async function igLoadLive() {
         <div class="gsearch shopx__search">${ic('search')}<label class="sr" for="shop-q">${T('Hae tuotteita')}</label><input class="input" id="shop-q" type="search" placeholder="${T('Hae tuotteita')}…" value="${esc(st.q)}" autocomplete="off"></div>
         <div class="shopx__group"><h3>${T('Kategoriat')}</h3><nav class="catnav">
           <button data-c="">${T('Kaikki tuotteet')}<span>${D.items.length}</span></button>
-          ${D.cats.filter(t => cnt(t.slug)).map(t => `<button data-c="${t.slug}" class="top">${t[LANG]}<span>${cnt(t.slug)}</span></button>${t.sub.filter(s => cnt(s.slug)).map(s => `<button data-c="${s.slug}" class="sub">${s[LANG]}<span>${cnt(s.slug)}</span></button>`).join('')}`).join('')}
+          ${D.cats.filter(t => cnt(t.slug)).map(t => `<button data-c="${t.slug}" class="top">${cn(t)}<span>${cnt(t.slug)}</span></button>${t.sub.filter(s => cnt(s.slug)).map(s => `<button data-c="${s.slug}" class="sub">${cn(s)}<span>${cnt(s.slug)}</span></button>`).join('')}`).join('')}
         </nav></div>
         <div class="shopx__group"><h3>${T('Kunto')}</h3><div class="condf">${conds.map(c => `<label class="check"><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</div></div>
       </aside>
@@ -220,7 +231,7 @@ async function igLoadLive() {
       const left = shipLeft();
       const specs = x.a.filter(([k]) => !/^(Kuntoluokka|Konditionsklass)$/.test(k));
       const rel = D.items.filter(o => o.id !== p.id && (o.cat === p.cat || o.top === p.top)).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat) || Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
-      app.innerHTML = `<nav class="crumbs crumbs--dark" aria-label="Breadcrumb"><a href="index.html">${T('Etusivu')}</a><span>/</span><a href="kauppa.html">${T('Verkkokauppa')}</a><span>/</span><a href="kauppa.html?c=${p.top}">${top ? top[LANG] : ''}</a>${p.cat ? `<span>/</span><a href="kauppa.html?c=${p.cat}">${catName(p.cat)}</a>` : ''}</nav>
+      app.innerHTML = `<nav class="crumbs crumbs--dark" aria-label="Breadcrumb"><a href="index.html">${T('Etusivu')}</a><span>/</span><a href="kauppa.html">${T('Verkkokauppa')}</a><span>/</span><a href="kauppa.html?c=${p.top}">${top ? cn(top) : ''}</a>${p.cat ? `<span>/</span><a href="kauppa.html?c=${p.cat}">${catName(p.cat)}</a>` : ''}</nav>
       <div class="pdp">
         <div class="pdp__gal"><div class="pdp__zoom"><img src="${img(p)}" alt="${esc(x.n)}" width="640" height="640"></div>${x.c ? `<span class="prod__cond">${esc(x.c)}</span>` : ''}</div>
         <div class="pdp__info">

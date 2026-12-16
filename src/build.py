@@ -4,6 +4,7 @@ Uso: python3 src/build.py   → escribe los .html en la raíz del proyecto."""
 import json, re, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sv import tr as sv_tr
+from en import tr as en_tr
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRICES = json.loads(re.search(r'window\.IG_PRICES=(.*);', (ROOT / 'assets/js/prices.js').read_text()).group(1))
@@ -89,7 +90,7 @@ def header(cur):
     <span class="status" data-status><i></i><span>ma–pe 10–17</span></span>
     <a class="fb" href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{ic('fb')}</a>
     {THEME_BTN}
-    <a class="lang" href="__LANGHREF__" hreflang="sv" lang="sv"><img src="assets/img/sv.svg" alt="" width="16" height="10">Svenska</a>
+    __LANGS__
   </div>
 </div></div>
 <header class="header"><div class="container">
@@ -188,7 +189,7 @@ def page(fname, title, desc, body, cur=None, extra_js=''):
 <meta name="color-scheme" content="light dark">
 {THEME_JS}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="assets/img/iGlobal-Solution-yritys-1.jpg">
-<link rel="alternate" hreflang="fi" href="{fname}"><link rel="alternate" hreflang="sv" href="sv/{fname}">
+__ALTERNATES__
 <link rel="icon" href="assets/img/cropped-favicon2-192x192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/cropped-favicon2-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,11 +213,11 @@ def page(fname, title, desc, body, cur=None, extra_js=''):
 </body>
 </html>
 '''
-    out = out.replace('__LANGHREF__', f'sv/{fname}')
-    (ROOT / fname).write_text(out)
-    (ROOT / 'sv').mkdir(exist_ok=True)
-    (ROOT / 'sv' / fname).write_text(to_sv(out, fname))
-    print('✓', fname, '+ sv/' + fname)
+    (ROOT / fname).write_text(lang_chrome(out, fname, 'fi'))
+    for lg in ('sv', 'en'):
+        (ROOT / lg).mkdir(exist_ok=True)
+        (ROOT / lg / fname).write_text(lang_chrome(to_lang(out, fname, lg), fname, lg))
+    print('✓', fname, '+ sv/ + en/')
 
 # ---------- Shared blocks ----------
 REVIEWS = [
@@ -723,52 +724,77 @@ def build_contact():
 {visit_block()}'''
     page('ota-yhteytta.html', 'Ota yhteyttä | iGlobal Solution', 'Ota yhteyttä iGlobal Solutioniin: puh. 0300-472328, info@iglobal.fi, Isokatu 18, 68600 Pietarsaari. Avoinna ma–pe 10–17.', body, extra_js=MAP_JS)
 
+# ---------- Kielet ----------
+LANGS = [('fi', 'FI', 'Suomeksi'), ('sv', 'SV', 'På svenska'), ('en', 'EN', 'In English')]
+def lang_chrome(s, fname, cur):
+    up = '' if cur == 'fi' else '../'
+    href = lambda lg: f'{up}{fname}' if lg == 'fi' else (fname if lg == cur else f'{up}{lg}/{fname}')
+    links = ''.join(f'<a class="lang{" is-cur" if lg == cur else ""}" href="{href(lg)}" hreflang="{lg}" lang="{lg}" title="{name}"{" aria-current=true" if lg == cur else ""}>{code}</a>' for lg, code, name in LANGS)
+    s = s.replace('__LANGS__', f'<span class="langs" role="group" aria-label="Kieli / Språk / Language">{links}</span>')
+    s = s.replace('__ALTERNATES__', ''.join(f'<link rel="alternate" hreflang="{lg}" href="{href(lg)}">' for lg, _, _ in LANGS))
+    return s
+
 # ---------- Svenska ----------
 SV_ATTRS = ('placeholder', 'aria-label', 'alt', 'title', 'data-label', 'data-mail', 'content')
 REPAIRS_SV = {'Näytön vaihto': 'Skärmbyte', 'Akun vaihto': 'Batteribyte', 'Kameralinssi': 'Kameralins', 'Rungon vaihto': 'Rambyte', 'Takalasi': 'Bakglas', 'Takakamera': 'Bakre kamera', 'Etukamera': 'Främre kamera', 'Voluuminappi': 'Volymknapp', 'Kaiutin': 'Högtalare', 'Korvakaiutin': 'Samtalshögtalare', 'Latauspää': 'Laddningsport'}
 SV_MISSING = set()
 SV_PASS = set()
-def to_sv(out, fname):
+EN_MISSING = set()
+EN_PASS = set()
+REPAIRS_EN = {'Näytön vaihto': 'Screen replacement', 'Akun vaihto': 'Battery replacement', 'Kameralinssi': 'Camera lens', 'Rungon vaihto': 'Frame replacement', 'Takalasi': 'Back glass', 'Takakamera': 'Rear camera', 'Etukamera': 'Front camera', 'Voluuminappi': 'Volume button', 'Kaiutin': 'Speaker', 'Korvakaiutin': 'Earpiece speaker', 'Latauspää': 'Charging port'}
+COLORS_EN = {'Valkoinen': 'White', 'Mustansininen': 'Deep Blue', 'Musta': 'Black', 'Pinkki': 'Pink', 'Grafiitti': 'Graphite', 'Kulta': 'Gold', 'Sininen': 'Blue', 'Punainen': 'Red', 'Vihreä': 'Green', 'Violetti': 'Purple', 'Hopea': 'Silver', 'Harmaa': 'Grey', 'Keltainen': 'Yellow', 'Liila': 'Lilac', 'Panssarilasi': 'Screen protector', 'Suojakuori': 'Case', 'Latauskaapeli': 'Charging cable', 'Laturi': 'Charger', 'Pelitietokone': 'Gaming PC', 'Kannettava': 'Laptop'}
+COND_EN = {'Erinomainen': 'Excellent', 'Hyvä': 'Good', 'Avaamaton': 'Unopened', 'Uudenveroinen': 'Like new', 'Uusi': 'New'}
+def en_name(n):
+    for a, c in COLORS_EN.items(): n = re.sub(r'\b' + a + r'\b', c, n)
+    return n
+def to_sv(out, fname): return to_lang(out, fname, 'sv')
+def to_lang(out, fname, lang):
+    tr_ = sv_tr if lang == 'sv' else en_tr
+    MISSING, PASS = (SV_MISSING, SV_PASS) if lang == 'sv' else (EN_MISSING, EN_PASS)
+    REP = REPAIRS_SV if lang == 'sv' else REPAIRS_EN
     scripts = []
     def keep(m): scripts.append(m.group(0)); return f'\x00{len(scripts)-1}\x00'
     s = re.sub(r'<script\b.*?</script>', keep, out, flags=re.S)
     # erikoistapaus: merkkilista etusivulla
-    s = re.sub(r'<p class="prose">Huollamme mm\. (.*?)<b>Näytön tai akun vaihto tunnissa\.</b></p>',
-               lambda m: '<p class="prose">Vi reparerar bl.a. ' + re.sub(r'</a>-?,? ?(ja )?', lambda k: '</a>' + (' och ' if k.group(1) else ', '), m.group(1)).replace('</a>-puhelimet. ', '</a>. ').rstrip() + ' <b>Skärm- eller batteribyte på en timme.</b></p>', s, flags=re.S)
-    s = s.replace('</a>, och <a', '</a> och <a').replace('</a>, puhelimet. <b>Skärm', '</a>. <b>Skärm')
+    if lang == 'sv':
+        s = re.sub(r'<p class="prose">Huollamme mm\. (.*?)<b>Näytön tai akun vaihto tunnissa\.</b></p>',
+                   lambda m: '<p class="prose">Vi reparerar bl.a. ' + re.sub(r'</a>-?,? ?(ja )?', lambda k: '</a>' + (' och ' if k.group(1) else ', '), m.group(1)).replace('</a>-puhelimet. ', '</a>. ').rstrip() + ' <b>Skärm- eller batteribyte på en timme.</b></p>', s, flags=re.S)
+        s = s.replace('</a>, och <a', '</a> och <a').replace('</a>, puhelimet. <b>Skärm', '</a>. <b>Skärm')
+    else:
+        s = re.sub(r'<p class="prose">Huollamme mm\. (.*?)<b>Näytön tai akun vaihto tunnissa\.</b></p>',
+                   lambda m: '<p class="prose">We repair e.g. ' + re.sub(r'</a>-?,? ?(ja )?', lambda k: '</a>' + (' and ' if k.group(1) else ', '), m.group(1)).replace('</a>-puhelimet. ', '</a> phones. ').rstrip() + ' <b>Screen or battery replacement in an hour.</b></p>', s, flags=re.S)
+        s = s.replace('</a>, and <a', '</a> and <a').replace('</a>, puhelimet. <b>Screen', '</a> phones. <b>Screen')
     def text(m):
         raw = m.group(1); t = html.unescape(raw); st = re.sub(r'\s+', ' ', t).strip()
         if not st or not re.search(r'[A-Za-zÄÖäö]', st): return m.group(0)
-        v = st if st in SV_PASS else sv_tr(st)
-        if v is None: SV_MISSING.add(st); return m.group(0)
+        v = st if st in PASS else tr_(st)
+        if v is None: MISSING.add(st); return m.group(0)
         lead = raw[:len(raw) - len(raw.lstrip())]; trail = raw[len(raw.rstrip()):]
         return '>' + lead + html.escape(v, quote=False) + trail + '<'
     for p in SHOPDATA['items']:
-        if p['name_sv']:
-            s = s.replace(f'>{html.escape(p["name"])}<', f'>{html.escape(p["name_sv"])}<').replace(f'alt="{html.escape(p["name"])}"', f'alt="{html.escape(p["name_sv"])}"')
-            SV_PASS.add(p['name_sv'])
-        if p['cond'] and p['cond_sv']: s = s.replace(f'<span class="prod__cond">{p["cond"]}<', f'<span class="prod__cond">{p["cond_sv"]}<')
-        SV_PASS.add(p['cond_sv'])
+        nm = p['name_sv'] if lang == 'sv' else en_name(p['name'])
+        cd = p['cond_sv'] if lang == 'sv' else COND_EN.get(p['cond'], p['cond'])
+        if nm:
+            s = s.replace(f'>{html.escape(p["name"])}<', f'>{html.escape(nm)}<').replace(f'alt="{html.escape(p["name"])}"', f'alt="{html.escape(nm)}"')
+            PASS.add(nm)
+        if p['cond'] and cd: s = s.replace(f'<span class="prod__cond">{p["cond"]}<', f'<span class="prod__cond">{cd}<')
+        PASS.add(cd)
     s = re.sub(r'>([^<>\x00]+)<', text, s)
     def attr(m):
         k, v = m.group(1), html.unescape(m.group(2))
-        t = v.strip() if v.strip() in SV_PASS else sv_tr(v.strip())
+        t = v.strip() if v.strip() in PASS else tr_(v.strip())
         if t is None and k == 'aria-label':
             t2 = v
-            for a, b in REPAIRS_SV.items(): t2 = t2.replace(a, b)
+            for a, b in REP.items(): t2 = t2.replace(a, b)
             t = t2 if t2 != v else None
         return f'{k}="{html.escape(t)}"' if t is not None else m.group(0)
     s = re.sub(r'\b(' + '|'.join(SV_ATTRS) + r')="([^"]*)"', attr, s)
-    s = s.replace('<html lang="fi">', '<html lang="sv">')
+    s = s.replace('<html lang="fi">', f'<html lang="{lang}">')
     s = re.sub(r'(src|href|content)="assets/', r'\1="../assets/', s)
     s = s.replace('href="https://fonts', 'href="https://fonts')
-    s = s.replace(f'<a class="lang" href="sv/{fname}" hreflang="sv" lang="sv"><img src="../assets/img/sv.svg" alt="" width="16" height="10">Svenska</a>',
-                  f'<a class="lang" href="../{fname}" hreflang="fi" lang="fi"><img src="../assets/img/fi.svg" alt="" width="16" height="10">Suomeksi</a>')
-    s = s.replace(f'<link rel="alternate" hreflang="fi" href="{fname}"><link rel="alternate" hreflang="sv" href="sv/{fname}">',
-                  f'<link rel="alternate" hreflang="fi" href="../{fname}"><link rel="alternate" hreflang="sv" href="{fname}">')
     def back(m):
         sc = scripts[int(m.group(1))]
-        sc = sc.replace('src="assets/', 'src="../assets/').replace('iGlobal Solution kartalla', 'iGlobal Solution på kartan')
+        sc = sc.replace('src="assets/', 'src="../assets/').replace('iGlobal Solution kartalla', 'iGlobal Solution på kartan' if lang == 'sv' else 'iGlobal Solution on the map')
         return sc
     s = re.sub(r'\x00(\d+)\x00', back, s)
     return s
@@ -777,3 +803,4 @@ if __name__ == '__main__':
     build_index(); build_shop(); build_huolto(); build_posti(); build_pc(); build_about(); build_contact()
     for b in ORDER: build_brand(b)
     if SV_MISSING: print('SV puuttuu:', *sorted(SV_MISSING), sep='\n  ')
+    if EN_MISSING: print('EN missing:', *sorted(EN_MISSING), sep='\n  ')

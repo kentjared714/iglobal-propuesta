@@ -6,7 +6,15 @@
   const P = window.IG_PRICES || {};
   const eur = n => n.toLocaleString('fi-FI') + ' €';
   /* i18n: sivu on suomeksi tai ruotsiksi (html lang) */
-  const LANG = document.documentElement.lang === 'sv' ? 'sv' : 'fi';
+  const LANG = ['sv', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fi';
+  const END = {
+    'Näytön vaihto':'Screen replacement','Akun vaihto':'Battery replacement','Kameralinssi':'Camera lens','Rungon vaihto':'Frame replacement','Takalasi':'Back glass','Takakamera':'Rear camera','Etukamera':'Front camera','Voluuminappi':'Volume button','Kaiutin':'Speaker','Korvakaiutin':'Earpiece speaker','Latauspää':'Charging port',
+    'Avoinna nyt · sulkeutuu klo 17':'Open now · closes at 17','Suljettu · avataan klo 10':'Closed · opens at 10','Suljettu · avataan huomenna klo 10':'Closed · opens tomorrow at 10','Suljettu · avataan ma klo 10':'Closed · opens Mon at 10',
+    'Kopioitu: ':'Copied: ','Valitse merkki':'Choose brand','Valitse malli':'Choose model','Valitse korjaus':'Choose repair',' – ei saatavilla':' – not available',
+    'Valitse malli taulukosta':'Choose a model in the table','Poista':'Remove','Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.':'Click a price in the table to add the repair to the estimate.',
+    'Combohinta (2+ korjausta)':'Combo price (2+ repairs)','Akku −10 € näytön yhteydessä':'Battery −10 € with screen repair',
+    'Hei! Haluaisin korjauttaa laitteen':'Hi! I would like to repair','Hinta-arvio':'Price estimate','Näyttö ':'Screen ','Akku ':'Battery ','Ei tuloksia.':'No results.','Kysy meiltä →':'Ask us →'
+  };
   const SVD = {
     'Näytön vaihto':'Skärmbyte','Akun vaihto':'Batteribyte','Kameralinssi':'Kameralins','Rungon vaihto':'Rambyte','Takalasi':'Bakglas','Takakamera':'Bakre kamera','Etukamera':'Främre kamera','Voluuminappi':'Volymknapp','Kaiutin':'Högtalare','Korvakaiutin':'Samtalshögtalare','Latauspää':'Laddningsport',
     'Avoinna nyt · sulkeutuu klo 17':'Öppet nu · stänger kl. 17','Suljettu · avataan klo 10':'Stängt · öppnar kl. 10','Suljettu · avataan huomenna klo 10':'Stängt · öppnar i morgon kl. 10','Suljettu · avataan ma klo 10':'Stängt · öppnar mån kl. 10',
@@ -15,7 +23,7 @@
     'Combohinta (2+ korjausta)':'Kombipris (2+ reparationer)','Akku −10 € näytön yhteydessä':'Batteri −10 € med skärmbyte',
     'Hei! Haluaisin korjauttaa laitteen':'Hej! Jag vill reparera','Hinta-arvio':'Prisuppskattning','Näyttö ':'Skärm ','Akku ':'Batteri ','Ei tuloksia.':'Inga träffar.','Kysy meiltä →':'Fråga oss →'
   };
-  const T = s => LANG === 'sv' ? (SVD[s] || String(s).replace(/-sarja$/, '-serien')) : s;
+  const T = s => LANG === 'sv' ? (SVD[s] || String(s).replace(/-sarja$/, '-serien')) : LANG === 'en' ? (END[s] || String(s).replace(/-sarja$/, ' series')) : s;
 
   /* Kosketusnäytöt (puhelin, tabletti): kortti korostuu näytön keskellä ja napautettaessa */
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
