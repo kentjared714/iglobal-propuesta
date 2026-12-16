@@ -2,91 +2,83 @@
  "date": "2026-12-16",
  "items": [
   {
+   "id": 14231,
    "name": "iPhone 16 128GB Valkoinen",
    "price": 619.0,
    "regular": 619.0,
    "cond": "Erinomainen",
-   "url": "https://www.iglobalshop.fi/tuote/iphone-16-128gb-valkoinen/",
    "img": "assets/img/shop/14231.webp",
    "name_sv": "iPhone 16 128GB Vit",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/iphone-16-128gb-vit/",
    "cond_sv": "Utmärkt"
   },
   {
+   "id": 14229,
    "name": "iPhone 17 Pro 256GB Mustansininen",
    "price": 1099.0,
    "regular": 1099.0,
    "cond": "Avaamaton",
-   "url": "https://www.iglobalshop.fi/tuote/iphone-17-pro-256gb-mustansininen/",
    "img": "assets/img/shop/14229.webp",
    "name_sv": "iPhone 17 Pro 256GB Djupblå",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/iphone-17-pro-256gb-djupbla/",
    "cond_sv": "Oöppnad"
   },
   {
+   "id": 14220,
    "name": "Samsung Galaxy S24 5G 256GB Musta",
    "price": 459.0,
    "regular": 459.0,
    "cond": "Erinomainen",
-   "url": "https://www.iglobalshop.fi/tuote/samsung-galaxy-s24-5g-256gb-musta-2/",
    "img": "assets/img/shop/14220.webp",
    "name_sv": "Samsung Galaxy S24 5G 256GB Svart",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/samsung-galaxy-s24-5g-256gb-svart-2/",
    "cond_sv": "Utmärkt"
   },
   {
+   "id": 14218,
    "name": "Samsung Galaxy S25 FE 5G 128GB",
    "price": 449.0,
    "regular": 449.0,
    "cond": "Erinomainen",
-   "url": "https://www.iglobalshop.fi/tuote/samsung-galaxy-s25-fe-5g-128gb-2/",
    "img": "assets/img/shop/14218.webp",
    "name_sv": "Samsung Galaxy S25 FE 5G 128GB",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/samsung-galaxy-s25-fe-5g-128gb-2/",
    "cond_sv": "Utmärkt"
   },
   {
+   "id": 14212,
    "name": "iPhone 13 128GB Pinkki",
    "price": 319.0,
    "regular": 319.0,
    "cond": "Erinomainen",
-   "url": "https://www.iglobalshop.fi/tuote/iphone-13-128gb-pinkki-7/",
    "img": "assets/img/shop/14212.webp",
    "name_sv": "iPhone 13 128GB Rosa",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/iphone-13-128gb-rosa-6/",
    "cond_sv": "Utmärkt"
   },
   {
+   "id": 14208,
    "name": "iPhone 13 Pro 128GB Grafiitti",
    "price": 389.0,
    "regular": 389.0,
    "cond": "Erinomainen",
-   "url": "https://www.iglobalshop.fi/tuote/iphone-13-pro-128gb-grafiitti-9/",
    "img": "assets/img/shop/14208.webp",
    "name_sv": "iPhone 13 Pro 128GB Grafit",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/iphone-13-pro-128gb-grafit-8/",
    "cond_sv": "Utmärkt"
   },
   {
+   "id": 14206,
    "name": "iPhone 14 Pro 128GB Kulta",
    "price": 519.0,
    "regular": 519.0,
    "cond": "",
-   "url": "https://www.iglobalshop.fi/tuote/iphone-14-pro-128gb-kulta-3/",
    "img": "assets/img/shop/14206.webp",
    "name_sv": "iPhone 14 Pro 128GB Guld",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/iphone-14-pro-128gb-guld-3/",
    "cond_sv": ""
   },
   {
+   "id": 14204,
    "name": "iPhone 14 Plus 256GB Musta",
    "price": 529.0,
    "regular": 529.0,
    "cond": "Erinomainen",
-   "url": "https://www.iglobalshop.fi/tuote/iphone-14-plus-256gb-musta/",
    "img": "assets/img/shop/14204.webp",
    "name_sv": "iPhone 14 Plus 256GB Svart",
-   "url_sv": "https://www.iglobalshop.fi/sv/produkt/iphone-14-plus-256gb-svart/",
    "cond_sv": "Utmärkt"
   }
  ]

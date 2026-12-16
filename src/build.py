@@ -66,7 +66,7 @@ ARR = ic('arrow', 'arr')
 
 # ---------- Layout ----------
 NAV = [('index.html', 'Etusivu'), ('huolto.html', 'Huolto'), ('tietokoneiden-huolto.html', 'PC/MAC huolto'),
-       ('postipalvelu.html', 'Postipalvelu'), (SHOP, 'Verkkokauppa'), ('tietoa-meista.html', 'Tietoa meistä'), ('ota-yhteytta.html', 'Ota yhteyttä')]
+       ('postipalvelu.html', 'Postipalvelu'), ('kauppa.html', 'Verkkokauppa'), ('tietoa-meista.html', 'Tietoa meistä'), ('ota-yhteytta.html', 'Ota yhteyttä')]
 
 def header(cur):
     def cls(h): return ' aria-current="page"' if h == cur else ''
@@ -102,12 +102,13 @@ def header(cur):
       </div>
     </div>
     <a href="postipalvelu.html"{cls('postipalvelu.html')}>Postipalvelu</a>
-    <a href="{SHOP}" target="_blank" rel="noopener">Verkkokauppa {ic('ext')}</a>
+    <a href="kauppa.html"{' aria-current="page"' if cur in SHOP_PAGES else ''}>Verkkokauppa</a>
     <a href="tietoa-meista.html"{cls('tietoa-meista.html')}>Tietoa meistä</a>
     <a href="ota-yhteytta.html"{cls('ota-yhteytta.html')}>Ota yhteyttä</a>
   </nav>
   <div class="header__cta">
     <a class="icon-btn" href="{PHONE_TEL}" aria-label="Soita {PHONE}">{ic('phone')}</a>
+    <a class="icon-btn cart-btn" href="kassa.html" data-cart-open aria-label="Ostoskori">{ic('cart')}<span class="cart-count" hidden>0</span></a>
     <a class="btn" href="postipalvelu.html">Lähetä laite korjattavaksi {ARR}</a>
     <button class="icon-btn burger" data-drawer-open aria-controls="drawer" aria-expanded="false" aria-label="Avaa valikko">{ic('menu')}</button>
   </div>
@@ -120,7 +121,7 @@ def header(cur):
       <a href="index.html">Etusivu</a>
       <details><summary>Huolto {ic('down')}</summary><div><a href="huolto.html"><b>Kaikki</b></a>{drawer_brands}<a href="tietokoneiden-huolto.html">PC/MAC huolto</a></div></details>
       <a href="postipalvelu.html">Postipalvelu</a>
-      <a href="{SHOP}" target="_blank" rel="noopener">Verkkokauppa ↗</a>
+      <a href="kauppa.html">Verkkokauppa</a>
       <a href="tietoa-meista.html">Tietoa meistä</a>
       <a href="ota-yhteytta.html">Ota yhteyttä</a>
     </nav>
@@ -150,9 +151,9 @@ def footer():
       <a class="nsys" href="#" aria-label="NSYS Certified"><img src="assets/img/NSYSlogo2.jpg" alt="NSYS Certified" width="100" height="38" loading="lazy"></a>
     </div>
     <div><h4>Huolto</h4>{lst([(f'huolto-{b}.html', PRICES[b]['name']) for b in sorted(ORDER)])}</div>
-    <div><h4>Linkit</h4>{lst([('index.html','Etusivu'),('huolto.html','Puhelinhuolto'),('tietokoneiden-huolto.html','PC/MAC huolto'),(SHOP,'Verkkokauppa'),('postipalvelu.html','Postipalvelu'),('tietoa-meista.html','Tietoa meistä'),('ota-yhteytta.html','Ota yhteyttä')])}</div>
-    <div><h4>Käytetyt puhelimet</h4>{lst([(SHOP+'tuote-osasto/puhelimet/apple/','Apple'),(SHOP+'tuote-osasto/puhelimet/google/','Google'),(SHOP+'tuote-osasto/puhelimet/samsung/','Samsung'),(SHOP+'tuote-osasto/puhelimet/oneplus/','OnePlus'),(SHOP+'tuote-osasto/puhelimet/huawei/','Huawei'),(SHOP+'tuote-osasto/lisavarusteet/','Tarvikkeet')])}</div>
-    <div><h4>Käytetyt tietokoneet</h4>{lst([(SHOP+'tuote-osasto/tietokoneet/kannettavat/','Kannettavat'),(SHOP+'tuote-osasto/tietokoneet/pelikoneet/','Pelikoneet'),(SHOP+'tuote-osasto/tietokoneet/poytatietokoneet/','Pöytätietokoneet'),(SHOP+'tuote-osasto/tietokoneet/tabletit/','Tabletit')])}</div>
+    <div><h4>Linkit</h4>{lst([('index.html','Etusivu'),('huolto.html','Puhelinhuolto'),('tietokoneiden-huolto.html','PC/MAC huolto'),('kauppa.html','Verkkokauppa'),('postipalvelu.html','Postipalvelu'),('tietoa-meista.html','Tietoa meistä'),('ota-yhteytta.html','Ota yhteyttä')])}</div>
+    <div><h4>Käytetyt puhelimet</h4>{lst([('kauppa.html?c=apple','Apple'),('kauppa.html?c=samsung','Samsung'),('kauppa.html?c=puhelimet','Kaikki puhelimet'),('kauppa.html?c=panssarilasit','Panssarilasit'),('kauppa.html?c=suojakuoret','Suojakuoret'),('kauppa.html?c=laturit','Laturit')])}</div>
+    <div><h4>Käytetyt tietokoneet</h4>{lst([('kauppa.html?c=kannettavat','Kannettavat'),('kauppa.html?c=pelikoneet','Pelikoneet'),('kauppa.html?c=poytatietokoneet','Pöytätietokoneet'),('kauppa.html?c=tietokoneet','Kaikki tietokoneet')])}</div>
   </div>
   <div class="footer__bar">
     <span>© <span data-year>2026</span> iGlobal Solution Oy · Kaikki oikeudet pidätetään</span>
@@ -196,6 +197,8 @@ def page(fname, title, desc, body, cur=None, extra_js=''):
 {footer()}
 <script src="assets/js/prices.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/shop-data.js"></script>
+<script src="assets/js/shop.js"></script>
 {extra_js}
 </body>
 </html>
@@ -240,7 +243,7 @@ def brand_grid():
 def cta_band():
     return f'''<section class="section" style="padding-top:0"><div class="container"><div class="cta-band reveal">
   <div><span class="eyebrow">Puhelinongelmia?</span><h2>Lähetä laitteesi meille korjattavaksi tai etsi itsellesi uusi luuri.</h2><p class="muted" style="margin:0">Valikoimassamme on laadukkaita käytettyjä puhelimia – tai korjaamme vanhasi kuin uudeksi.</p></div>
-  <div class="cta-band__btns"><a class="btn btn--lg" href="postipalvelu.html">{ic('box')} Postipalvelu</a><a class="btn btn--lg btn--dark" href="{SHOP}" target="_blank" rel="noopener">{ic('cart')} iGlobal Shop</a></div>
+  <div class="cta-band__btns"><a class="btn btn--lg" href="postipalvelu.html">{ic('box')} Postipalvelu</a><a class="btn btn--lg btn--dark" href="kauppa.html">{ic('cart')} iGlobal Shop</a></div>
 </div></div></section>'''
 
 HOURS = ''.join(f'<tr data-d="{d}"><td>{n}</td><td>{h}</td></tr>' for d, n, h in [(1,'Maanantai','10–17'),(2,'Tiistai','10–17'),(3,'Keskiviikko','10–17'),(4,'Torstai','10–17'),(5,'Perjantai','10–17'),(6,'Lauantai','Suljettu'),(0,'Sunnuntai','Suljettu')])
@@ -281,20 +284,36 @@ def eur0(v): return (f'{v:.0f}' if v == int(v) else f'{v:.2f}'.replace('.', ',')
 def shop_block():
     it = SHOPDATA['items']
     if not it: return ''
-    d = SHOPDATA['date'].split('-'); date = f'{int(d[2])}.{int(d[1])}.{d[0]}'
-    cards = ''.join(f'''<a class="prod" href="{p['url']}" target="_blank" rel="noopener">
+    cards = ''.join(f'''<a class="prod" href="tuote.html?p={p['id']}">
       <div class="prod__img"><img src="{p['img']}" alt="{html.escape(p['name'])}" loading="lazy" width="480" height="480">{f'<span class="prod__cond">{p["cond"]}</span>' if p['cond'] else ''}</div>
-      <h3>{html.escape(p['name'])}</h3><div class="prod__foot"><b>{eur0(p['price'])}</b><span>Katso tuote {ic('ext')}</span></div></a>''' for p in it)
+      <h3>{html.escape(p['name'])}</h3><div class="prod__foot"><b>{eur0(p['price'])}</b><span>Katso tuote {ARR}</span></div></a>''' for p in it)
     perks = [('cart', 'Jopa 50 % edullisempi', 'kuin uusi puhelin'), ('shield', '12 kk takuu', 'kaikille käytetyille laitteille'),
              ('check', '14 päivän palautusoikeus', 'verkkokaupan tilauksille'), ('box', 'Laturi & SIM-työkalu', 'mukana jokaisessa puhelimessa')]
     perk = ''.join(f'<div class="perk">{ic(a)}<div><b>{t}</b><span>{u}</span></div></div>' for a, t, u in perks)
     return f'''<section class="section section--white" id="kauppa"><div class="container">
-  <div class="sec-head sec-head--row reveal"><div><span class="eyebrow">iGlobal Shop · Säästä jopa puolet hinnasta</span><h2>Uusimmat puhelimet verkkokaupassa.</h2></div><a class="btn btn--ghost-dark" href="{SHOP}tuote-osasto/puhelimet/" target="_blank" rel="noopener">Kaikki puhelimet {ic('ext')}</a></div>
+  <div class="sec-head sec-head--row reveal"><div><span class="eyebrow">iGlobal Shop · Säästä jopa puolet hinnasta</span><h2>Uusimmat puhelimet verkkokaupassa.</h2></div><a class="btn btn--ghost-dark" href="kauppa.html?c=puhelimet">Kaikki puhelimet {ARR}</a></div>
   <div class="prods reveal">{cards}</div>
-  <p class="prods__note">Tilanne {date} – ajantasaiset tuotteet ja hinnat verkkokaupassa.</p>
   <div class="perks reveal">{perk}</div>
   <div class="pay reveal"><div><b>Maksutavat</b><span class="pay__chips"><span>Klarna</span><span>Visa</span><span>Mastercard</span><span>Lasku</span><span>Osamaksu</span></span></div><div><b>Toimitus</b><span class="pay__chips"><span>Posti</span><span>Matkahuolto</span><span>Nouto myymälästä</span></span></div></div>
 </div></section>'''
+
+SHOP_PAGES = ('kauppa.html', 'tuote.html', 'kassa.html')
+NOJS = '<noscript><p class="cempty">Verkkokauppa vaatii JavaScriptin.</p></noscript>'
+def build_shop():
+    n = len(json.loads((ROOT / 'assets/js/shop-data.js').read_text()[len('window.IG_SHOP='):-2])['items'])
+    hero = f'''<section class="phero phero--shop"><div class="container">
+  <div><nav class="crumbs" aria-label="Murupolku"><a href="index.html">Etusivu</a><span>/</span>Verkkokauppa</nav><span class="eyebrow" style="color:#ff8f7f">iGlobal Shop</span><h1>Tarkastetut laitteet – jopa puolet edullisemmin.</h1>
+  <p class="lead">Käytetyt puhelimet, tietokoneet ja lisävarusteet Pietarsaaresta. Klo 14 mennessä tilatut lähtevät samana päivänä.</p>
+  <div class="chips-row"><span class="chip">{ic('shield')}12 kk takuu</span><span class="chip">{ic('check')}14 päivän palautusoikeus</span><span class="chip">{ic('box')}Lähetys samana päivänä</span><span class="chip">{ic('store')}Nouto myymälästä</span></div></div>
+  <div class="phero__stat"><b>{n}</b><span>tuotetta varastossa</span></div>
+</div></section>'''
+    page('kauppa.html', 'Verkkokauppa – käytetyt puhelimet ja tietokoneet | iGlobal Shop',
+         'Tarkastetut käytetyt puhelimet, tietokoneet ja lisävarusteet. 12 kk takuu, 14 päivän palautusoikeus ja maksu Klarnalla.',
+         hero + f'<section class="section section--white shop-sec"><div class="container"><div id="shop-app" data-view="list">{NOJS}</div></div></section>')
+    page('tuote.html', 'Tuote | iGlobal Shop', 'Tarkastettu käytetty laite iGlobal Shopista – 12 kk takuu ja 14 päivän palautusoikeus.',
+         f'<section class="section section--white shop-sec shop-sec--pdp"><div class="container"><div id="shop-app" data-view="product">{NOJS}</div></div></section>', cur='kauppa.html')
+    page('kassa.html', 'Kassa | iGlobal Shop', 'Kassa – iGlobal Shop.',
+         f'''<section class="section shop-sec"><div class="container"><div class="co-head"><h1>Kassa</h1><p class="demo-note">{ic('info')}<span><b>Esittelyversio:</b> tilauksia ei lähetetä eikä maksuja veloiteta.</span></p></div><div id="shop-app" data-view="checkout">{NOJS}</div></div></section>''', cur='kauppa.html')
 
 def build_index():
     body = f'''
@@ -403,9 +422,9 @@ def build_index():
       <h2>Osta käytetty puhelin.</h2>
       <p>Tilaa ennen klo 14.00 – toimitus samana päivänä. Tarkastetut käytetyt puhelimet ja tietokoneet sekä lisävarusteet.</p>
       <div class="shop__chips">
-        <a href="{SHOP}tuote-osasto/puhelimet/apple/" target="_blank" rel="noopener">Apple</a><a href="{SHOP}tuote-osasto/puhelimet/samsung/" target="_blank" rel="noopener">Samsung</a><a href="{SHOP}tuote-osasto/puhelimet/google/" target="_blank" rel="noopener">Google</a><a href="{SHOP}tuote-osasto/puhelimet/oneplus/" target="_blank" rel="noopener">OnePlus</a><a href="{SHOP}tuote-osasto/puhelimet/huawei/" target="_blank" rel="noopener">Huawei</a><a href="{SHOP}tuote-osasto/tietokoneet/kannettavat/" target="_blank" rel="noopener">Kannettavat</a><a href="{SHOP}tuote-osasto/lisavarusteet/" target="_blank" rel="noopener">Tarvikkeet</a>
+        <a href="kauppa.html?c=apple">Apple</a><a href="kauppa.html?c=samsung">Samsung</a><a href="kauppa.html?c=kannettavat">Kannettavat</a><a href="kauppa.html?c=pelikoneet">Pelikoneet</a><a href="kauppa.html?c=panssarilasit">Panssarilasit</a><a href="kauppa.html?c=suojakuoret">Suojakuoret</a><a href="kauppa.html?c=laturit">Laturit</a>
       </div>
-      <a class="btn btn--lg" href="{SHOP}" target="_blank" rel="noopener">Siirry kauppaan {ic('ext')}</a>
+      <a class="btn btn--lg" href="kauppa.html">Siirry kauppaan {ARR}</a>
     </div>
     <div class="shop__vis">
       <div class="ribbon"><b>Klo 14 mennessä</b><br>lähtee samana päivänä</div>
@@ -614,8 +633,8 @@ def build_pc():
     body += f'<section class="section"><div class="container"><div class="cols-2">{cards}</div></div></section>'
     body += f'''<section class="section" style="padding-top:0"><div class="container"><div class="shop reveal">
   <div class="shop__txt"><span class="eyebrow" style="color:#ff8f7f">iGlobal Shop</span><h2>Tarvitsetko uuden koneen?</h2><p>Laadukkaita käytettyjä kannettavia, pelikoneita, pöytätietokoneita ja tabletteja verkkokaupassamme.</p>
-  <div class="shop__chips"><a href="{SHOP}tuote-osasto/tietokoneet/kannettavat/" target="_blank" rel="noopener">Kannettavat</a><a href="{SHOP}tuote-osasto/tietokoneet/pelikoneet/" target="_blank" rel="noopener">Pelikoneet</a><a href="{SHOP}tuote-osasto/tietokoneet/poytatietokoneet/" target="_blank" rel="noopener">Pöytätietokoneet</a><a href="{SHOP}tuote-osasto/tietokoneet/tabletit/" target="_blank" rel="noopener">Tabletit</a></div>
-  <a class="btn btn--lg" href="{SHOP}" target="_blank" rel="noopener">Siirry kauppaan {ic('ext')}</a></div>
+  <div class="shop__chips"><a href="kauppa.html?c=kannettavat">Kannettavat</a><a href="kauppa.html?c=pelikoneet">Pelikoneet</a><a href="kauppa.html?c=poytatietokoneet">Pöytätietokoneet</a><a href="kauppa.html?c=tietokoneet">Kaikki tietokoneet</a></div>
+  <a class="btn btn--lg" href="kauppa.html?c=tietokoneet">Siirry kauppaan {ARR}</a></div>
   <div class="photo" style="border-radius:0;box-shadow:none"><img src="assets/img/iGlobal-telefonservice-1024x829.jpg" alt="" loading="lazy" width="1024" height="829"></div>
 </div></div></section>'''
     body += reviews_block() + visit_block()
@@ -719,7 +738,6 @@ def to_sv(out, fname):
         if p['name_sv']:
             s = s.replace(f'>{html.escape(p["name"])}<', f'>{html.escape(p["name_sv"])}<').replace(f'alt="{html.escape(p["name"])}"', f'alt="{html.escape(p["name_sv"])}"')
             SV_PASS.add(p['name_sv'])
-        if p['url_sv']: s = s.replace(f'href="{p["url"]}"', f'href="{p["url_sv"]}"')
         if p['cond'] and p['cond_sv']: s = s.replace(f'<span class="prod__cond">{p["cond"]}<', f'<span class="prod__cond">{p["cond_sv"]}<')
         SV_PASS.add(p['cond_sv'])
     s = re.sub(r'>([^<>\x00]+)<', text, s)
@@ -747,6 +765,6 @@ def to_sv(out, fname):
     return s
 
 if __name__ == '__main__':
-    build_index(); build_huolto(); build_posti(); build_pc(); build_about(); build_contact()
+    build_index(); build_shop(); build_huolto(); build_posti(); build_pc(); build_about(); build_contact()
     for b in ORDER: build_brand(b)
     if SV_MISSING: print('SV puuttuu:', *sorted(SV_MISSING), sep='\n  ')
