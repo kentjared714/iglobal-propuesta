@@ -33,6 +33,8 @@
     'Tuotteet tilauksessa': 'Produkter i beställningen', 'Lisätiedot': 'Meddelande', 'Maksu': 'Betalning', 'Päivitä tila': 'Uppdatera status', 'Yhteensä': 'Totalt',
     'pending': 'Ny', 'paid': 'Betald', 'processing': 'Behandlas', 'shipped': 'Skickad', 'completed': 'Klar', 'cancelled': 'Avbruten',
     'new': 'Ny', 'unopened': 'Oöppnad', 'like_new': 'Som ny', 'excellent': 'Utmärkt', 'good': 'Bra', 'fair': 'Godtagbar',
+    'Tekniset tiedot (suomi)': 'Tekniska detaljer (finska)', 'Tekniset tiedot (ruotsi)': 'Tekniska detaljer (svenska)', 'Muisti: 128 GB': 'Muisti: 128 GB', 'Minne: 128 GB': 'Minne: 128 GB',
+    'Yksi tieto per rivi, muodossa Nimi: arvo.': 'En uppgift per rad, i formen Namn: värde.',
     'Pakollinen': 'Obligatorisk', 'Avaa verkkokauppa': 'Öppna webbutiken', 'Ladataan…': 'Laddar…', 'Kuvan lataus epäonnistui': 'Bilduppladdningen misslyckades',
   };
   const FI = { pending: 'Uusi', paid: 'Maksettu', processing: 'Käsittelyssä', shipped: 'Lähetetty', completed: 'Valmis', cancelled: 'Peruttu',
@@ -222,6 +224,8 @@
   const req = s => `${T(s)} <i class="req" title="${T('Pakollinen')}">*</i>`;
 
   /* ---------- Tuotelomake ---------- */
+  const specsText = a => (a || []).map(([k, v]) => `${k}: ${v}`).join('\n');
+  const parseSpecs = t => t.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; }).filter(([k, v]) => v);
   function productForm(p) {
     const isNew = !p; p = p || { is_active: true, vat_rate: 25.5, stock: 1, product_images: [] };
     const images = p.product_images.map(i => ({ ...i })), removed = [], added = [];
@@ -240,6 +244,9 @@
       <label class="chk"><input type="checkbox" name="is_active" ${p.is_active ? 'checked' : ''}> ${T('Näkyy verkkokaupassa')}</label>
       ${fld(T('Kuvaus (suomi)'), `<textarea class="in" name="description" rows="4">${esc(p.description)}</textarea>`, 'full')}
       ${fld(T('Kuvaus (ruotsi)'), `<textarea class="in" name="description_sv" rows="4">${esc(p.description_sv)}</textarea>`, 'full')}
+      ${fld(T('Tekniset tiedot (suomi)'), `<textarea class="in" name="specs" rows="5" placeholder="${T('Muisti: 128 GB')}">${esc(specsText(p.specs))}</textarea>`, 'full')}
+      ${fld(T('Tekniset tiedot (ruotsi)'), `<textarea class="in" name="specs_sv" rows="5" placeholder="${T('Minne: 128 GB')}">${esc(specsText(p.specs_sv))}</textarea>`, 'full')}
+      <small class="hint full">${T('Yksi tieto per rivi, muodossa Nimi: arvo.')}</small>
       <div class="f full"><span>${T('Kuvat')}</span><div class="imgs" id="imgs"></div><small class="hint">${T('JPG, PNG tai WebP, enintään 5 Mt.')}</small></div>
     </div>`;
     const d = dialog(isNew ? T('Uusi tuote') : T('Muokkaa tuotetta'), body, async f => {
@@ -248,6 +255,7 @@
         category_id: f.category_id.value || null, brand_id: f.brand_id.value || null, condition: f.condition.value || null,
         stock: parseInt(f.stock.value, 10) || 0, price: num(f.price.value), sale_price: num(f.sale_price.value), vat_rate: num(f.vat_rate.value),
         is_active: f.is_active.checked, description: f.description.value.trim() || null, description_sv: f.description_sv.value.trim() || null,
+        specs: parseSpecs(f.specs.value), specs_sv: parseSpecs(f.specs_sv.value),
       };
       const r = isNew ? await sb.from('products').insert(row).select().single() : await sb.from('products').update(row).eq('id', p.id).select().single();
       if (r.error) throw r.error;

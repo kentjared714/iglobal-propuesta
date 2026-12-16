@@ -696,3 +696,5 @@ article.prod h3 a:hover{color:var(--red)}
   .opt{grid-template-columns:auto 1fr auto}.opt svg{display:none}
 }
 .cart-count[hidden]{display:none}
+.pdp__stock--out i{background:var(--red);box-shadow:0 0 0 4px var(--red-50)}
+.co__err{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--red-50);color:var(--red);font-weight:600;font-size:.9rem}

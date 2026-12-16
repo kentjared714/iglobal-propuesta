@@ -1,7 +1,39 @@
 /* iGlobal Shop – demo-verkkokauppa: tuotelistaus, tuotesivu, ostoskori ja kassa.
    Maksu ei ole käytössä: tilaus näytetään vain vahvistusnäkymänä. */
-(() => {
-  const D = window.IG_SHOP; if (!D) return;
+/* Tuotteet luetaan Supabasesta (hallintapaneelista päivittyvät). Jos yhteys ei toimi, käytetään tallennettua kopiota. */
+const IG_SB = { url: 'https://owymajwaojfxtewmqstb.supabase.co', key: 'sb_publishable_xL3Bf4JlOhQWNULqzzpPGw_qnOQZlXN' };
+async function igLoadLive() {
+  const lang = document.documentElement.lang === 'sv' ? 'sv' : 'fi';
+  const COND = { new: ['Uusi', 'Ny'], unopened: ['Avaamaton', 'Oöppnad'], like_new: ['Uudenveroinen', 'Som ny'], excellent: ['Erinomainen', 'Utmärkt'], good: ['Hyvä', 'Bra'], fair: ['Kelvollinen', 'Godtagbar'] };
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000);
+  const get = path => fetch(IG_SB.url + '/rest/v1/' + path, { headers: { apikey: IG_SB.key }, signal: ctl.signal }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  try {
+    const [cats, prods] = await Promise.all([
+      get('categories?select=id,slug,name,name_sv,parent_id,sort_order&order=sort_order,name'),
+      get('products?select=id,slug,name,name_sv,description,description_sv,price,sale_price,stock,condition,category_id,specs,specs_sv,created_at,product_images(url,sort_order)&is_active=eq.true&order=created_at.desc'),
+    ]);
+    clearTimeout(tm);
+    const byId = Object.fromEntries(cats.map(c => [c.id, c]));
+    const tops = cats.filter(c => !c.parent_id).map(c => ({ slug: c.slug, fi: c.name, sv: c.name_sv || c.name, sub: cats.filter(x => x.parent_id === c.id).map(x => ({ slug: x.slug, fi: x.name, sv: x.name_sv || x.name })) }));
+    const lines = t => (t || '').split('\n').map(x => x.trim()).filter(Boolean);
+    const items = prods.map((p, i) => {
+      const c = byId[p.category_id], top = c ? (c.parent_id ? byId[c.parent_id] : c) : null;
+      const im = (p.product_images || []).sort((a, b) => a.sort_order - b.sort_order)[0];
+      const cond = COND[p.condition] || ['', ''];
+      return { id: p.id, slug: p.slug, top: top ? top.slug : '', cat: c && c.parent_id ? c.slug : '', price: +(p.sale_price ?? p.price), reg: +p.price,
+        img: im ? (/^https?:/.test(im.url) ? im.url : IG_SB.url + '/storage/v1/object/public/product-images/' + im.url) : '', stock: p.stock, single: false, ord: i, live: true,
+        fi: { n: p.name, c: cond[0], a: p.specs || [], s: lines(p.description) },
+        sv: { n: p.name_sv || p.name, c: cond[1], a: (p.specs_sv && p.specs_sv.length ? p.specs_sv : p.specs) || [], s: lines(p.description_sv || p.description) } };
+    });
+    return { live: true, cats: tops, items, all: items };
+  } catch (e) { clearTimeout(tm); console.warn('iGlobal Shop: Supabase ei vastaa, käytetään kopiota.', e); return null; }
+}
+
+(async () => {
+  const LIVE = await igLoadLive();
+  const D = LIVE || window.IG_SHOP; if (!D) return;
+  if (!D.all) D.all = D.items;
+  if (LIVE) D.items = D.all.filter(p => p.stock > 0);
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const LANG = document.documentElement.lang === 'sv' ? 'sv' : 'fi';
   const BASE = LANG === 'sv' ? '../' : '';
@@ -33,6 +65,10 @@
     'Vahvistus lähetettäisiin osoitteeseen': 'Bekräftelsen skulle skickas till', 'Toimitus:': 'Leverans:', 'Maksu:': 'Betalning:',
     'Demo: tuotteet ja hinnat haettu iglobalshop.fi:stä': 'Demo: produkter och priser hämtade från iglobalshop.fi',
     'Ostoskorissa on jo kaikki varastossa olevat.': 'Alla i lager finns redan i varukorgen.', 'Sulje': 'Stäng', 'Vähennä': 'Minska', 'Lisää': 'Öka',
+    'Loppuunmyyty': 'Slutsåld', 'Tuote on juuri myyty loppuun': 'Produkten har just sålts slut', 'Tuote ei ole enää saatavilla.': 'Produkten är inte längre tillgänglig.',
+    'Tilausta ei voitu tallentaa. Yritä uudelleen.': 'Beställningen kunde inte sparas. Försök igen.',
+    'Tilaus tallentui kauppaan – maksua ei veloitettu (demo).': 'Beställningen sparades i butiken – ingen betalning debiterades (demo).',
+    'Tilaus näkyy hallintapaneelissa ja tuotteet vähennettiin varastosta. Valmiissa versiossa maksu hoidetaan Klarnalla ja asiakas saa vahvistuksen sähköpostiin.': 'Beställningen syns i administrationspanelen och produkterna drogs av från lagret. I den färdiga versionen sköts betalningen av Klarna och kunden får en bekräftelse per e-post.',
     'Tuotteet': 'Produkter', 'Lähetys samana päivänä': 'Skickas samma dag', 'Kuvaus': 'Beskrivning', 'Muokkaa koria': 'Ändra varukorgen',
   };
   const T = s => LANG === 'sv' ? (SV[s] || s) : s;
@@ -49,15 +85,16 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   };
   const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
-  const byId = Object.fromEntries(D.items.map(p => [String(p.id), p]));
-  const purl = p => `tuote.html?p=${p.id}`;
-  const img = p => BASE + p.img;
-  const maxQ = p => p.single ? 1 : (p.stock || 99);
+  const byId = Object.fromEntries(D.all.map(p => [String(p.id), p]));
+  const bySlug = Object.fromEntries(D.all.filter(p => p.slug).map(p => [p.slug, p]));
+  const purl = p => `tuote.html?p=${p.slug || p.id}`;
+  const img = p => /^https?:/.test(p.img) ? p.img : BASE + p.img;
+  const maxQ = p => p.live ? p.stock : p.single ? 1 : (p.stock || 99);
   const toast = msg => { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); } t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
 
   /* ---------- Ostoskori ---------- */
   const KEY = 'ig_cart';
-  let cart = (() => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter(l => byId[l.id]); } catch { return []; } })();
+  let cart = (() => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter(l => byId[l.id] && maxQ(byId[l.id]) > 0).map(l => ({ ...l, q: Math.min(l.q, maxQ(byId[l.id])) })); } catch { return []; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {} render(); };
   const count = () => cart.reduce((a, l) => a + l.q, 0);
   const subtotal = () => cart.reduce((a, l) => a + byId[l.id].price * l.q, 0);
@@ -118,7 +155,7 @@
         <button class="prod__add" data-add="${p.id}" aria-label="${T('Lisää koriin')}: ${esc(x.n)}">${ic('cart')}<span>${T('Lisää koriin')}</span></button></div>
     </article>`;
   };
-  const date = (() => { const [y, m, d] = D.date.split('-'); return `${+d}.${+m}.${y}`; })();
+  const date = D.date ? (() => { const [y, m, d] = D.date.split('-'); return `${+d}.${+m}.${y}`; })() : '';
   const catName = slug => { for (const t of D.cats) { if (t.slug === slug) return t[LANG]; const s = t.sub.find(s => s.slug === slug); if (s) return s[LANG]; } return ''; };
 
   /* ---------- Tuotelistaus ---------- */
@@ -134,7 +171,7 @@
         <div class="gsearch shopx__search">${ic('search')}<label class="sr" for="shop-q">${T('Hae tuotteita')}</label><input class="input" id="shop-q" type="search" placeholder="${T('Hae tuotteita')}…" value="${esc(st.q)}" autocomplete="off"></div>
         <div class="shopx__group"><h3>${T('Kategoriat')}</h3><nav class="catnav">
           <button data-c="">${T('Kaikki tuotteet')}<span>${D.items.length}</span></button>
-          ${D.cats.map(t => `<button data-c="${t.slug}" class="top">${t[LANG]}<span>${cnt(t.slug)}</span></button>${t.sub.map(s => `<button data-c="${s.slug}" class="sub">${s[LANG]}<span>${cnt(s.slug)}</span></button>`).join('')}`).join('')}
+          ${D.cats.filter(t => cnt(t.slug)).map(t => `<button data-c="${t.slug}" class="top">${t[LANG]}<span>${cnt(t.slug)}</span></button>${t.sub.filter(s => cnt(s.slug)).map(s => `<button data-c="${s.slug}" class="sub">${s[LANG]}<span>${cnt(s.slug)}</span></button>`).join('')}`).join('')}
         </nav></div>
         <div class="shopx__group"><h3>${T('Kunto')}</h3><div class="condf">${conds.map(c => `<label class="check"><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</div></div>
       </aside>
@@ -142,7 +179,7 @@
         <div class="shopx__bar"><div><h2 data-title></h2><span data-n></span></div>
           <label class="shopx__sort"><span>${T('Järjestä')}</span><select class="select" id="shop-sort"><option value="new">${T('Uusimmat')}</option><option value="asc">${T('Halvin ensin')}</option><option value="desc">${T('Kallein ensin')}</option><option value="name">${T('Nimi A–Ö')}</option></select></label></div>
         <div class="prods prods--shop" data-grid></div>
-        <p class="prods__note">${T('Demo: tuotteet ja hinnat haettu iglobalshop.fi:stä')} ${date}.</p>
+        ${D.live ? '' : `<p class="prods__note">${T('Demo: tuotteet ja hinnat haettu iglobalshop.fi:stä')} ${date}.</p>`}
       </div></div>`;
     const grid = $('[data-grid]', app);
     const draw = () => {
@@ -175,7 +212,7 @@
 
   /* ---------- Tuotesivu ---------- */
   if (view === 'product') {
-    const p = byId[new URLSearchParams(location.search).get('p')];
+    const pid = new URLSearchParams(location.search).get('p'); const p = bySlug[pid] || byId[pid];
     if (!p) app.innerHTML = `<div class="cempty">${ic('search')}<p>${T('Tuotetta ei löytynyt.')}</p><a class="btn" href="kauppa.html">${T('Takaisin kauppaan')}</a></div>`;
     else {
       const x = L(p), sale = p.reg > p.price, top = D.cats.find(t => t.slug === p.top);
@@ -190,8 +227,8 @@
           <h1>${esc(x.n)}</h1>
           <div class="pdp__price"><b>${eur(p.price)}</b>${sale ? `<s>${eur(p.reg)}</s><span class="pdp__save">${T('Säästät')} ${eur(p.reg - p.price)}</span>` : ''}</div>
           <p class="vat">${T('sis. ALV 25,5 %')}</p>
-          <p class="pdp__stock"><i></i>${p.stock === 1 ? T('Vain 1 kpl jäljellä') : T('Varastossa')}</p>
-          <div class="pdp__buy"><button class="btn btn--lg" data-add="${p.id}">${ic('cart')} ${T('Lisää koriin')}</button></div>
+          ${maxQ(p) > 0 ? `<p class="pdp__stock"><i></i>${p.stock === 1 ? T('Vain 1 kpl jäljellä') : T('Varastossa')}</p>
+          <div class="pdp__buy"><button class="btn btn--lg" data-add="${p.id}">${ic('cart')} ${T('Lisää koriin')}</button></div>` : `<p class="pdp__stock pdp__stock--out"><i></i>${T('Loppuunmyyty')}</p>`}
           <p class="pdp__ship">${ic('clock')} <span>${left ? `${T('Tilaa')} <b>${Math.floor(left / 60)} h ${left % 60} min</b> ${T('kuluessa – lähtee tänään')}` : T('Klo 14 mennessä tilatut lähtevät samana päivänä')}</span></p>
           ${x.s.length ? `<ul class="pdp__bul">${x.s.map(s => `<li>${ic('check')}<span>${esc(s)}</span></li>`).join('')}</ul>` : ''}
           <div class="pdp__perks">
@@ -258,18 +295,34 @@
     });
     $$('.co__addr input', f).forEach(i => i.required = co.ship !== 'nouto');
     f.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid'));
-    f.addEventListener('submit', e => {
+    f.addEventListener('submit', async e => {
       e.preventDefault(); let first = null;
       $$('.field input[required]', f).forEach(i => { const ok = i.checkValidity() && i.value.trim(); i.closest('.field').classList.toggle('invalid', !ok); if (!ok && !first) first = i; });
       const terms = $('#k-ehdot', f); terms.closest('.check').classList.toggle('invalid', !terms.checked); if (!terms.checked && !first) first = terms;
       if (first) { first.focus(); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      const s = SHIP.find(x => x.k === co.ship), pay = PAY.find(x => x.k === co.pay), lines = cart.slice(), tot = subtotal() + s.p;
-      const no = 'DEMO-' + Math.floor(100000 + Math.random() * 900000);
+      const s = SHIP.find(x => x.k === co.ship), pay = PAY.find(x => x.k === co.pay), lines = cart.slice();
+      let tot = subtotal() + s.p, no = 'DEMO-' + Math.floor(100000 + Math.random() * 900000);
+      if (D.live) {
+        const btn = $('.co__go', f); btn.disabled = true; $('.co__err', f)?.remove();
+        const v = id => $('#k-' + id).value.trim();
+        try {
+          const r = await fetch(IG_SB.url + '/rest/v1/rpc/place_order', { method: 'POST', headers: { apikey: IG_SB.key, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_items: cart.map(l => ({ id: l.id, qty: l.q })), p_shipping: co.ship, p_payment: co.pay, p_notes: $('#k-viesti').value,
+              p_customer: { name: v('etunimi') + ' ' + v('sukunimi'), email: v('email'), phone: v('puhelin'), street: co.ship === 'nouto' ? '' : v('osoite'), zip: co.ship === 'nouto' ? '' : v('postinumero'), city: co.ship === 'nouto' ? '' : v('kaupunki') } }) });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.message || r.status);
+          no = j.order_number; tot = +j.total;
+        } catch (err) {
+          btn.disabled = false;
+          const m = String(err.message || err), out = m.startsWith('OUT_OF_STOCK:') ? `${T('Tuote on juuri myyty loppuun')}: ${m.slice(13)}` : m === 'NOT_AVAILABLE' ? T('Tuote ei ole enää saatavilla.') : T('Tilausta ei voitu tallentaa. Yritä uudelleen.');
+          btn.insertAdjacentHTML('beforebegin', `<p class="co__err">${esc(out)}</p>`); return;
+        }
+      }
       co.done = true;
       app.innerHTML = `<div class="done">
         <div class="done__ic">${ic('check')}</div><h2>${T('Kiitos tilauksestasi')}, ${esc($('#k-etunimi').value.trim())}!</h2>
         <p class="done__no">${T('Tilausnumero')}: <b>${no}</b></p>
-        <div class="done__demo"><b>${T('Tämä oli esittely – tilausta ei lähetetty eikä maksua veloitettu.')}</b><br>${T('Valmiissa versiossa tilaus tallentuu kauppaan, asiakas saa vahvistuksen sähköpostiin ja maksu hoidetaan Klarnalla.')}</div>
+        <div class="done__demo">${D.live ? `<b>${T('Tilaus tallentui kauppaan – maksua ei veloitettu (demo).')}</b><br>${T('Tilaus näkyy hallintapaneelissa ja tuotteet vähennettiin varastosta. Valmiissa versiossa maksu hoidetaan Klarnalla ja asiakas saa vahvistuksen sähköpostiin.')}` : `<b>${T('Tämä oli esittely – tilausta ei lähetetty eikä maksua veloitettu.')}</b><br>${T('Valmiissa versiossa tilaus tallentuu kauppaan, asiakas saa vahvistuksen sähköpostiin ja maksu hoidetaan Klarnalla.')}`}</div>
         <div class="done__sum"><div class="cosum__lines">${lines.map(l => lineHTML(l, false)).join('')}</div>
           <div class="sumrow"><span>${T('Toimitus:')} ${T(s.n)}</span><span>${s.p ? eur(s.p) : T('Ilmainen')}</span></div>
           <div class="sumrow"><span>${T('Maksu:')} Klarna – ${T(pay.n)}</span><span></span></div>
@@ -281,5 +334,8 @@
   }
   if (app) $$('a.lang').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + location.search; });
   if (view === 'checkout') { document.title = `${T('Kassa')} | iGlobal Shop`; }
+  /* Etusivun nosto: uusimmat puhelimet suoraan tietokannasta */
+  const home = $('#kauppa .prods');
+  if (home && D.live) { const ph = D.items.filter(p => p.top === 'puhelimet').slice(0, 8); if (ph.length) home.innerHTML = ph.map(card).join(''); }
   render();
 })();
