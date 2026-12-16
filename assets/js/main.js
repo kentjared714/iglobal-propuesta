@@ -1,0 +1,235 @@
+/* iGlobal Solution — interacciones del sitio */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const EMAIL = 'info@iglobal.fi';
+  const P = window.IG_PRICES || {};
+  const eur = n => n.toLocaleString('fi-FI') + ' €';
+
+  /* Header shadow */
+  const header = $('.header');
+  const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Drawer */
+  const drawer = $('#drawer');
+  const setDrawer = open => {
+    if (!drawer) return;
+    drawer.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    $$('[data-drawer-open]').forEach(b => b.setAttribute('aria-expanded', open));
+    if (open) $('.drawer__panel button', drawer)?.focus();
+  };
+  $$('[data-drawer-open]').forEach(b => b.addEventListener('click', () => setDrawer(true)));
+  $$('[data-drawer-close]').forEach(b => b.addEventListener('click', () => setDrawer(false)));
+  addEventListener('keydown', e => e.key === 'Escape' && setDrawer(false));
+
+  /* Open-now status (Europe/Helsinki, ma–pe 10–17) */
+  const hel = () => {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Helsinki', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    const g = t => parts.find(p => p.type === t)?.value;
+    return { day: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), min: (+g('hour') % 24) * 60 + +g('minute') };
+  };
+  const { day, min } = hel();
+  const open = day >= 1 && day <= 5 && min >= 600 && min < 1020;
+  $$('[data-status]').forEach(el => {
+    el.classList.toggle('is-open', open);
+    let txt;
+    if (open) txt = `Avoinna nyt · sulkeutuu klo 17`;
+    else if (day >= 1 && day <= 5 && min < 600) txt = 'Suljettu · avataan klo 10';
+    else if (day >= 1 && day <= 4) txt = 'Suljettu · avataan huomenna klo 10';
+    else txt = 'Suljettu · avataan ma klo 10';
+    el.querySelector('span').textContent = txt;
+  });
+  $$('.hours tr').forEach(tr => { if (+tr.dataset.d === day) tr.classList.add('today'); });
+
+  /* Reveal on scroll */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px' }) : null;
+  $$('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* Count-up */
+  const cio = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1400), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('[data-count]').forEach(el => cio && cio.observe(el));
+
+  /* Before / after slider */
+  $$('.ba').forEach(ba => {
+    const r = $('input', ba);
+    const set = v => ba.style.setProperty('--pos', v + '%');
+    r.addEventListener('input', () => set(r.value));
+    let auto = true, t = 0;
+    const loop = () => { if (!auto) return; t += .012; const v = 50 + Math.sin(t) * 28; r.value = v; set(v); requestAnimationFrame(loop); };
+    ['pointerdown', 'focus', 'keydown'].forEach(ev => r.addEventListener(ev, () => auto = false));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(loop, 800);
+  });
+
+  /* Carousel */
+  $$('[data-carousel]').forEach(wrap => {
+    const track = $('.reviews', wrap);
+    $$('[data-dir]', wrap).forEach(b => b.addEventListener('click', () => {
+      const card = track.firstElementChild; const w = card ? card.getBoundingClientRect().width + 20 : 400;
+      track.scrollBy({ left: w * +b.dataset.dir, behavior: 'smooth' });
+    }));
+  });
+
+  /* Tabs */
+  $$('[role=tablist]').forEach(tl => {
+    const tabs = $$('[role=tab]', tl);
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    }));
+  });
+
+  /* Toast */
+  const toast = msg => { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); } t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+
+  /* Copy */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('Kopioitu: ' + b.dataset.copy); } catch { toast(b.dataset.copy); }
+  }));
+
+  /* ---------- Quick price finder (home) ---------- */
+  const finder = $('#finder');
+  if (finder && P.apple) {
+    const sb = $('#f-brand', finder), sm = $('#f-model', finder), sr = $('#f-rep', finder), out = $('#f-out', finder), link = $('#f-link', finder);
+    sb.innerHTML = '<option value="">Valitse merkki</option>' + Object.entries(P).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+    const models = b => P[b].groups.flatMap(g => g.models.map(m => ({ g, m })));
+    sb.addEventListener('change', () => {
+      const b = sb.value; sm.disabled = !b; sr.disabled = true;
+      sm.innerHTML = '<option value="">Valitse malli</option>' + (b ? P[b].groups.map((g, gi) => `<optgroup label="${g.name}">` + g.models.map((m, mi) => `<option value="${gi}:${mi}">${m[0]}</option>`).join('') + '</optgroup>').join('') : '');
+      sr.innerHTML = '<option>Valitse korjaus</option>'; show();
+      link.href = b ? `huolto-${b}.html` : 'huolto.html';
+    });
+    sm.addEventListener('change', () => {
+      const b = sb.value; if (!sm.value) { sr.disabled = true; return show(); }
+      const [gi, mi] = sm.value.split(':').map(Number), g = P[b].groups[gi], m = g.models[mi];
+      sr.disabled = false;
+      sr.innerHTML = g.cols.map((c, i) => `<option value="${i}" ${m[i + 1] == null ? 'disabled' : ''}>${c}${m[i + 1] == null ? ' – ei saatavilla' : ''}</option>`).join('');
+      show();
+    });
+    sr.addEventListener('change', show);
+    function show() {
+      const b = sb.value; let price = null;
+      if (b && sm.value && !sr.disabled) { const [gi, mi] = sm.value.split(':').map(Number); price = P[b].groups[gi].models[mi][+sr.value + 1]; }
+      out.textContent = price != null ? eur(price) : '—';
+    }
+  }
+
+  /* ---------- Brand page: table, filter, calculator ---------- */
+  const pb = $('#pricebox');
+  if (pb) {
+    const brand = pb.dataset.brand, data = P[brand];
+    const q = $('#q', pb), tbody = $('tbody', pb), segs = $$('.seg button', pb);
+    let grpFilter = 'all';
+    const filter = () => {
+      const s = q.value.trim().toLowerCase(); let shown = 0;
+      $$('tr', tbody).forEach(tr => {
+        const g = tr.dataset.g;
+        if (tr.classList.contains('grp')) { tr.hidden = grpFilter !== 'all' && grpFilter !== g; return; }
+        const ok = (grpFilter === 'all' || grpFilter === g) && (!s || tr.dataset.m.includes(s));
+        tr.hidden = !ok; if (ok) shown++;
+      });
+      $('.empty', pb).hidden = shown > 0;
+      $$('tr.grp', tbody).forEach(tr => { if (!tr.hidden) tr.hidden = !$$(`tr[data-g="${tr.dataset.g}"]:not(.grp)`, tbody).some(r => !r.hidden); });
+    };
+    q.addEventListener('input', filter);
+    segs.forEach(b => b.addEventListener('click', () => { segs.forEach(x => x.setAttribute('aria-pressed', x === b)); grpFilter = b.dataset.g; filter(); }));
+
+    // calculator
+    const calc = $('#calc'); const sel = { model: null, items: new Map() };
+    const rule = JSON.parse(pb.dataset.discount || 'null');
+    const render = () => {
+      $('.calc__model', calc).textContent = sel.model || 'Valitse malli taulukosta';
+      const ul = $('ul', calc); ul.innerHTML = '';
+      let total = 0;
+      sel.items.forEach((v, k) => { total += v; ul.insertAdjacentHTML('beforeend', `<li><span>${k}</span><span>${eur(v)}<button aria-label="Poista ${k}" data-rm="${k}">✕</button></span></li>`); });
+      let disc = 0;
+      if (rule) {
+        if (rule.type === 'combo' && sel.items.size >= 2) disc = rule.amount;
+        if (rule.type === 'battery' && sel.items.has('Näytön vaihto') && sel.items.has('Akun vaihto')) disc = rule.amount;
+        if (disc) ul.insertAdjacentHTML('beforeend', `<li class="disc"><span>${rule.label}</span><span>−${eur(disc)}</span></li>`);
+      }
+      if (!sel.items.size) ul.innerHTML = '<li class="calc__empty" style="background:none;padding:0">Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.</li>';
+      $('.calc__total b', calc).textContent = eur(Math.max(0, total - disc));
+      const full = sel.model ? (sel.model.toLowerCase().startsWith(data.name.toLowerCase()) ? sel.model : data.name + ' ' + sel.model) : '';
+      const body = sel.model ? `Hei! Haluaisin korjauttaa laitteen ${full}: ${[...sel.items.keys()].join(', ') || '-'}. Hinta-arvio ${eur(Math.max(0, total - disc))}.` : '';
+      $('[data-calc-cta]', calc).href = 'postipalvelu.html' + (sel.model ? `?laite=${encodeURIComponent(full)}&kuvaus=${encodeURIComponent(body)}` : '');
+      $$('td.p button', tbody).forEach(b => b.classList.toggle('sel', b.closest('tr').dataset.name === sel.model && sel.items.has(b.dataset.col)));
+    };
+    tbody.addEventListener('click', e => {
+      const b = e.target.closest('td.p button'); if (!b) return;
+      const tr = b.closest('tr'), name = tr.dataset.name;
+      if (sel.model !== name) { sel.model = name; sel.items.clear(); }
+      sel.items.has(b.dataset.col) ? sel.items.delete(b.dataset.col) : sel.items.set(b.dataset.col, +b.dataset.v);
+      render();
+      if (innerWidth < 1100 && sel.items.size === 1) calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    calc.addEventListener('click', e => { const k = e.target.dataset.rm; if (k) { sel.items.delete(k); render(); } });
+    $('[data-calc-reset]', calc).addEventListener('click', () => { sel.model = null; sel.items.clear(); render(); });
+    render();
+  }
+
+  /* ---------- Global search (huolto page) ---------- */
+  const gs = $('#gsearch');
+  if (gs && P.apple) {
+    const res = $('#gresults'), all = [];
+    Object.entries(P).forEach(([k, b]) => b.groups.forEach(g => g.models.forEach(m => all.push({ k, b, g, m }))));
+    gs.addEventListener('input', () => {
+      const s = gs.value.trim().toLowerCase();
+      if (s.length < 2) { res.hidden = true; return; }
+      const hits = all.filter(x => (x.m[0] + ' ' + x.b.name).toLowerCase().includes(s)).slice(0, 8);
+      res.hidden = false;
+      res.innerHTML = hits.length ? hits.map(x => {
+        const sc = x.m[1], bt = x.m[2];
+        return `<a href="huolto-${x.k}.html?malli=${encodeURIComponent(x.m[0])}" class="gres"><span><b>${x.m[0]}</b><small>${x.b.name} · ${x.g.name}</small></span><span class="gp">${sc != null ? 'Näyttö ' + eur(sc) : ''}${bt != null ? '<br>Akku ' + eur(bt) : ''}</span></a>`;
+      }).join('') : `<div class="gres"><span>Ei tuloksia. <a class="link" href="ota-yhteytta.html">Kysy meiltä →</a></span></div>`;
+    });
+  }
+  /* Prefill search from ?malli= */
+  const prm = new URLSearchParams(location.search);
+  if (pb && prm.get('malli')) { const q = $('#q'); q.value = prm.get('malli'); q.dispatchEvent(new Event('input')); pb.scrollIntoView({ block: 'start' }); }
+
+  /* ---------- Forms → valid + mailto ---------- */
+  $$('form[data-mail]').forEach(form => {
+    // prefill from query
+    $$('[data-prefill]', form).forEach(el => { const v = prm.get(el.dataset.prefill); if (v) el.value = v; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let ok = true;
+      $$('[required]', form).forEach(el => {
+        const f = el.closest('.field'), bad = !el.checkValidity();
+        f && f.classList.toggle('invalid', bad); if (bad && ok) { el.focus(); ok = false; }
+      });
+      if (!ok) return;
+      const lines = $$('[name]', form).filter(el => el.type !== 'checkbox' && el.value).map(el => `${el.dataset.label || el.name}: ${el.value}`);
+      const subj = form.dataset.mail;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      form.classList.add('sent');
+      form.nextElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $$('input,textarea', form).forEach(el => el.addEventListener('input', () => el.closest('.field')?.classList.remove('invalid')));
+  });
+
+  /* ---------- Cookie consent ---------- */
+  const ck = $('#cookie');
+  if (ck) {
+    const KEY = 'ig_consent';
+    const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })();
+    const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} ck.classList.remove('show'); window.dispatchEvent(new CustomEvent('ig:consent', { detail: v })); };
+    if (!saved) setTimeout(() => ck.classList.add('show'), 900);
+    $('[data-ck=accept]', ck).onclick = () => save({ stats: true, marketing: true, prefs: true });
+    $('[data-ck=deny]', ck).onclick = () => save({ stats: false, marketing: false, prefs: false });
+    $('[data-ck=more]', ck).onclick = e => {
+      if (!ck.classList.contains('expanded')) { ck.classList.add('expanded'); e.target.textContent = 'Tallenna asetukset'; return; }
+      save({ prefs: $('#ck-prefs').checked, stats: $('#ck-stats').checked, marketing: $('#ck-mkt').checked });
+    };
+    $$('[data-cookie-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ck.classList.add('show', 'expanded'); }));
+  }
+
+  /* Year */
+  $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+})();
