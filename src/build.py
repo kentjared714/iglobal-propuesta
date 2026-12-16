@@ -154,21 +154,10 @@ def footer():
   </div>
   <div class="footer__bar">
     <span>© <span data-year>2026</span> iGlobal Solution Oy · Kaikki oikeudet pidätetään</span>
-    <nav><a href="https://www.iglobal.fi/tietosuojaseloste/" target="_blank" rel="noopener">Tietosuoja</a><a href="https://www.iglobal.fi/evastekaytanto-eu/" target="_blank" rel="noopener">Evästekäytäntö</a><a href="#" data-cookie-open>Hallinnoi suostumusta</a></nav>
+    <nav><a href="https://www.iglobal.fi/tietosuojaseloste/" target="_blank" rel="noopener">Tietosuoja</a><a href="https://www.iglobal.fi/evastekaytanto-eu/" target="_blank" rel="noopener">Evästekäytäntö</a></nav>
   </div>
 </div></footer>
-<div class="mbar"><a class="btn btn--light" href="{PHONE_TEL}">{ic('phone')} Soita</a><a class="btn" href="postipalvelu.html">{ic('box')} Lähetä laite</a></div>
-<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Evästeet">
-  <h4>{ic('cookie')} Hallinnoi suostumusta</h4>
-  <p>Parhaan kokemuksen tarjoamiseksi käytämme teknologioita, kuten evästeitä, tallentaaksemme ja/tai käyttääksemme laitetietoja. Suostumuksen jättäminen tai peruuttaminen voi vaikuttaa haitallisesti tiettyihin ominaisuuksiin. <a class="link" href="https://www.iglobal.fi/evastekaytanto-eu/" target="_blank" rel="noopener">Lue lisää</a></p>
-  <div class="cookie__opts">
-    <label>Toiminnalliset <small class="muted">Aina aktiivinen</small></label>
-    <label for="ck-prefs">Asetukset <input type="checkbox" id="ck-prefs" checked></label>
-    <label for="ck-stats">Tilastot <input type="checkbox" id="ck-stats"></label>
-    <label for="ck-mkt">Markkinointi <input type="checkbox" id="ck-mkt"></label>
-  </div>
-  <div class="cookie__btns"><button class="btn btn--sm" data-ck="accept">Hyväksy</button><button class="btn btn--sm btn--ghost-dark" data-ck="deny">Kiellä</button><button class="btn btn--sm btn--ghost-dark" data-ck="more">Näytä asetukset</button></div>
-</div>'''
+<div class="mbar"><a class="btn btn--light" href="{PHONE_TEL}">{ic('phone')} Soita</a><a class="btn" href="postipalvelu.html">{ic('box')} Lähetä laite</a></div>'''
 
 def page(fname, title, desc, body, cur=None, extra_js=''):
     schema = {"@context": "https://schema.org", "@type": "MobilePhoneStore", "name": "iGlobal Solution Oy",
