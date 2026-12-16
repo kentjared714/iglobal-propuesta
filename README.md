@@ -12,3 +12,6 @@ Tekninen / tekniskt: statisk sivusto (HTML/CSS/JS). Sivut generoidaan komennolla
 
 ## Verkkokauppa (demo)
 `kauppa.html`, `tuote.html`, `kassa.html` – tuotteet haetaan iglobalshop.fi:stä: `python3 src/shop_snapshot.py && python3 src/build.py`. Maksu ei ole käytössä (esittely).
+
+## Hallintapaneeli (admin/)
+Tuotteet, kategoriat & merkit, varasto ja tilaukset – suomeksi ja ruotsiksi. Tietokanta: Supabase (ks. `supabase/README.md`).

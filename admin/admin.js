@@ -1,0 +1,413 @@
+/* iGlobal Admin – yksinkertainen hallintapaneeli (Supabase).
+   Näkymät: Tuotteet, Kategoriat & merkit, Varasto, Tilaukset. Kielet: suomi / ruotsi. */
+(() => {
+  const SB_URL = 'https://owymajwaojfxtewmqstb.supabase.co';
+  const SB_KEY = 'sb_publishable_xL3Bf4JlOhQWNULqzzpPGw_qnOQZlXN'; // julkinen avain – oikeudet rajataan RLS:llä
+  const BUCKET = 'product-images';
+  const sb = supabase.createClient(SB_URL, SB_KEY);
+
+  /* ---------- Kieli ---------- */
+  const SV = {
+    'Kirjaudu sisään': 'Logga in', 'Sähköposti': 'E-post', 'Salasana': 'Lösenord', 'Kirjaudu': 'Logga in', 'Hallintapaneeli': 'Administrationspanel',
+    'Väärä sähköposti tai salasana.': 'Fel e-post eller lösenord.', 'Kirjaudu ulos': 'Logga ut', 'Ei käyttöoikeutta': 'Ingen behörighet',
+    'Tililläsi ei ole oikeuksia hallintapaneeliin. Pyydä omistajaa lisäämään sinut.': 'Ditt konto har inte behörighet till panelen. Be ägaren lägga till dig.',
+    'Tuotteet': 'Produkter', 'Kategoriat & merkit': 'Kategorier & märken', 'Varasto': 'Lager', 'Tilaukset': 'Beställningar',
+    'Uusi tuote': 'Ny produkt', 'Hae tuotteita…': 'Sök produkter…', 'Kaikki kategoriat': 'Alla kategorier', 'Kaikki': 'Alla', 'Näkyvissä': 'Synliga', 'Piilotettu': 'Dold',
+    'Nimi': 'Namn', 'Kategoria': 'Kategori', 'Merkki': 'Märke', 'Hinta': 'Pris', 'Tila': 'Status', 'Muokkaa': 'Redigera', 'Poista': 'Ta bort',
+    'Ei vielä tuotteita.': 'Inga produkter ännu.', 'Lisää ensimmäinen tuote': 'Lägg till den första produkten', 'Ei hakutuloksia.': 'Inga sökträffar.',
+    'Muokkaa tuotetta': 'Redigera produkt', 'Nimi (suomi)': 'Namn (finska)', 'Nimi (ruotsi)': 'Namn (svenska)', 'Osoite (slug)': 'Adress (slug)', 'SKU': 'SKU',
+    'Kunto': 'Skick', 'Ei valittu': 'Inte vald', 'Normaalihinta (€)': 'Ordinarie pris (€)', 'Tarjoushinta (€)': 'Kampanjpris (€)', 'ALV %': 'Moms %',
+    'Varastossa (kpl)': 'I lager (st)', 'Näkyy verkkokaupassa': 'Synlig i webbutiken', 'Kuvaus (suomi)': 'Beskrivning (finska)', 'Kuvaus (ruotsi)': 'Beskrivning (svenska)',
+    'Kuvat': 'Bilder', 'Lisää kuvia': 'Lägg till bilder', 'JPG, PNG tai WebP, enintään 5 Mt.': 'JPG, PNG eller WebP, högst 5 MB.', 'Tallenna': 'Spara', 'Peruuta': 'Avbryt',
+    'Tallennettu': 'Sparat', 'Poistettu': 'Borttaget', 'Täytä pakolliset kentät.': 'Fyll i de obligatoriska fälten.', 'Poistetaanko': 'Ta bort',
+    'Kategoriat': 'Kategorier', 'Merkit': 'Märken', 'Lisää kategoria': 'Lägg till kategori', 'Lisää merkki': 'Lägg till märke', 'Yläkategoria': 'Huvudkategori',
+    'Ei yläkategoriaa': 'Ingen huvudkategori', 'Järjestys': 'Ordning', 'Ei vielä kategorioita.': 'Inga kategorier ännu.', 'Ei vielä merkkejä.': 'Inga märken ännu.',
+    'Poistetaanko kategoria? Sen tuotteet ja alakategoriat jäävät ilman yläkategoriaa.': 'Ta bort kategorin? Dess produkter och underkategorier blir utan kategori.',
+    'Poistetaanko merkki? Sen tuotteet jäävät ilman merkkiä.': 'Ta bort märket? Dess produkter blir utan märke.',
+    'Poistetaanko tuote? Aiemmat tilaukset säilyvät.': 'Ta bort produkten? Tidigare beställningar sparas.',
+    'Muokkaa kategoriaa': 'Redigera kategori', 'Muokkaa merkkiä': 'Redigera märke', 'Näkyvä': 'Synlig',
+    'Vähissä': 'Få kvar', 'Loppu': 'Slut', 'OK': 'OK', 'Näytä vain vähissä olevat': 'Visa bara de som håller på att ta slut', 'Varastoarvo': 'Lagervärde',
+    'tuotetta': 'produkter', 'kpl': 'st', 'Varasto päivitetty': 'Lagret uppdaterat',
+    'Tilaus': 'Beställning', 'Päivä': 'Datum', 'Asiakas': 'Kund', 'Toimitus': 'Leverans', 'Summa': 'Summa', 'Puhelin': 'Telefon', 'Osoite': 'Adress',
+    'Ei vielä tilauksia.': 'Inga beställningar ännu.', 'Tilaukset näkyvät täällä, kun verkkokauppa on kytketty tietokantaan.': 'Beställningarna syns här när webbutiken kopplats till databasen.',
+    'Tuotteet tilauksessa': 'Produkter i beställningen', 'Lisätiedot': 'Meddelande', 'Maksu': 'Betalning', 'Päivitä tila': 'Uppdatera status', 'Yhteensä': 'Totalt',
+    'pending': 'Ny', 'paid': 'Betald', 'processing': 'Behandlas', 'shipped': 'Skickad', 'completed': 'Klar', 'cancelled': 'Avbruten',
+    'new': 'Ny', 'unopened': 'Oöppnad', 'like_new': 'Som ny', 'excellent': 'Utmärkt', 'good': 'Bra', 'fair': 'Godtagbar',
+    'Pakollinen': 'Obligatorisk', 'Avaa verkkokauppa': 'Öppna webbutiken', 'Ladataan…': 'Laddar…', 'Kuvan lataus epäonnistui': 'Bilduppladdningen misslyckades',
+  };
+  const FI = { pending: 'Uusi', paid: 'Maksettu', processing: 'Käsittelyssä', shipped: 'Lähetetty', completed: 'Valmis', cancelled: 'Peruttu',
+    new: 'Uusi', unopened: 'Avaamaton', like_new: 'Uudenveroinen', excellent: 'Erinomainen', good: 'Hyvä', fair: 'Kelvollinen' };
+  let lang = localStorage.getItem('ig_admin_lang') || 'fi';
+  const T = s => lang === 'sv' ? (SV[s] || FI[s] || s) : (FI[s] || s);
+  const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'completed', 'cancelled'];
+  const CONDS = ['new', 'unopened', 'like_new', 'excellent', 'good', 'fair'];
+
+  /* ---------- Apurit ---------- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const eur = n => n == null || n === '' ? '–' : Number(n).toLocaleString('fi-FI', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+  const date = d => new Date(d).toLocaleString(lang === 'sv' ? 'sv-FI' : 'fi-FI', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const slugify = s => s.toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const num = v => v === '' || v == null ? null : Number(String(v).replace(',', '.'));
+  const toast = (m, bad) => { const t = $('.toast'); t.textContent = m; t.classList.toggle('bad', !!bad); t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2800); };
+  const fail = e => { console.error(e); toast(e.message || String(e), true); };
+  const IC = {
+    box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>', tag: '<path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    stack: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', cart: '<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>', out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+    img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  };
+  const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+  const app = $('#app');
+
+  /* ---------- Tila ---------- */
+  const st = { user: null, view: location.hash.slice(1) || 'products', cats: [], brands: [], products: [], orders: [], q: '', fcat: '', fvis: 'all', lowOnly: false, ostat: '' };
+  const VIEWS = [['products', 'Tuotteet', 'box'], ['catalog', 'Kategoriat & merkit', 'tag'], ['stock', 'Varasto', 'stack'], ['orders', 'Tilaukset', 'cart']];
+  const catName = c => c ? (lang === 'sv' && c.name_sv ? c.name_sv : c.name) : '';
+  const pName = p => lang === 'sv' && p.name_sv ? p.name_sv : p.name;
+  const imgUrl = path => /^https?:/.test(path) ? path : sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+
+  async function load(which = ['cats', 'brands', 'products', 'orders']) {
+    const q = {
+      cats: () => sb.from('categories').select('*').order('sort_order').order('name'),
+      brands: () => sb.from('brands').select('*').order('name'),
+      products: () => sb.from('products').select('*, product_images(id,url,sort_order)').order('created_at', { ascending: false }),
+      orders: () => sb.from('orders').select('*, order_items(*)').order('created_at', { ascending: false }),
+    };
+    const res = await Promise.all(which.map(k => q[k]()));
+    res.forEach((r, i) => { if (r.error) throw r.error; st[which[i]] = r.data; });
+    st.products.forEach(p => p.product_images.sort((a, b) => a.sort_order - b.sort_order));
+  }
+
+  /* ---------- Kirjautuminen ---------- */
+  function loginView(msg = '') {
+    app.innerHTML = `<div class="login"><form class="login__card" novalidate>
+      <img src="../assets/img/logo.png" alt="iGlobal Solution" width="160" height="40">
+      <h1>${T('Hallintapaneeli')}</h1>
+      ${msg ? `<p class="login__err">${esc(msg)}</p>` : ''}
+      <label class="f"><span>${T('Sähköposti')}</span><input class="in" type="email" name="email" autocomplete="username" required></label>
+      <label class="f"><span>${T('Salasana')}</span><input class="in" type="password" name="pw" autocomplete="current-password" required></label>
+      <button class="b b--p b--lg" type="submit">${T('Kirjaudu')}</button>
+      ${langSwitch()}
+    </form></div>`;
+    const f = $('form', app);
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); const btn = $('button[type=submit]', f); btn.disabled = true;
+      const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.pw.value });
+      btn.disabled = false;
+      if (error) loginView(T('Väärä sähköposti tai salasana.'));
+    });
+    f.email.focus();
+  }
+  const langSwitch = () => `<div class="lang">${['fi', 'sv'].map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l === 'fi' ? 'Suomi' : 'Svenska'}</button>`).join('')}</div>`;
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b) return; lang = b.dataset.lang; localStorage.setItem('ig_admin_lang', lang); document.documentElement.lang = lang; st.user ? shell() : loginView(); });
+  document.documentElement.lang = lang;
+
+  async function onSession(session) {
+    st.user = session ? session.user : null;
+    if (!st.user) return loginView();
+    const { data: ok, error } = await sb.rpc('is_staff');
+    if (error || !ok) {
+      app.innerHTML = `<div class="login"><div class="login__card"><img src="../assets/img/logo.png" alt="" width="160" height="40"><h1>${T('Ei käyttöoikeutta')}</h1><p>${T('Tililläsi ei ole oikeuksia hallintapaneeliin. Pyydä omistajaa lisäämään sinut.')}</p><button class="b" data-logout>${T('Kirjaudu ulos')}</button></div></div>`;
+      return;
+    }
+    app.innerHTML = `<div class="boot">${T('Ladataan…')}</div>`;
+    try { await load(); } catch (e) { fail(e); }
+    shell();
+  }
+  let lastUid = null;
+  sb.auth.onAuthStateChange((ev, session) => {
+    const uid = session?.user?.id || null;
+    if (uid === lastUid && ev !== 'INITIAL_SESSION') return;
+    lastUid = uid; setTimeout(() => onSession(session), 0);
+  });
+  document.addEventListener('click', e => { if (e.target.closest('[data-logout]')) sb.auth.signOut(); });
+
+  /* ---------- Runko ---------- */
+  function shell() {
+    if (!VIEWS.some(v => v[0] === st.view)) st.view = 'products';
+    app.innerHTML = `<div class="adm">
+      <aside class="side">
+        <a class="side__logo" href="#products"><img src="../assets/img/logo-white.png" alt="iGlobal Solution" width="150" height="38"><span>Admin</span></a>
+        <nav class="side__nav">${navHTML()}</nav>
+        <div class="side__foot">
+          <a class="side__shop" href="../kauppa.html" target="_blank" rel="noopener">${ic('ext')} ${T('Avaa verkkokauppa')}</a>
+          ${langSwitch()}
+          <div class="side__user"><span title="${esc(st.user.email)}">${esc(st.user.email)}</span><button class="ib" data-logout aria-label="${T('Kirjaudu ulos')}" title="${T('Kirjaudu ulos')}">${ic('out')}</button></div>
+        </div>
+      </aside>
+      <main class="main" id="main"></main>
+    </div>`;
+    ({ products: productsView, catalog: catalogView, stock: stockView, orders: ordersView })[st.view]();
+  }
+  function navHTML() {
+    const nOpen = st.orders.filter(o => ['pending', 'paid', 'processing'].includes(o.status)).length;
+    const nLow = st.products.filter(p => p.is_active && p.stock <= 1).length;
+    return VIEWS.map(([k, t, i]) => `<a href="#${k}" aria-current="${st.view === k ? 'page' : 'false'}">${ic(i)}<span>${T(t)}</span>${k === 'orders' && nOpen ? `<em>${nOpen}</em>` : ''}${k === 'stock' && nLow ? `<em class="warn" title="${T('Vähissä')}">${nLow}</em>` : ''}</a>`).join('');
+  }
+  const refreshNav = () => { const n = $('.side__nav'); if (n) n.innerHTML = navHTML(); };
+  addEventListener('hashchange', () => { st.view = location.hash.slice(1); if (st.user) shell(); });
+  const head = (title, sub, actions = '') => `<header class="mh"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="mh__act">${actions}</div></header>`;
+  const empty = (msg, btn = '') => `<div class="empty">${ic('box')}<p>${msg}</p>${btn}</div>`;
+
+  /* ---------- Tuotteet ---------- */
+  function productsView() {
+    const m = $('#main');
+    const catOpts = sel => `<option value="">${T('Kaikki kategoriat')}</option>` + catTree().map(c => `<option value="${c.id}" ${sel === c.id ? 'selected' : ''}>${'— '.repeat(c.depth)}${esc(catName(c))}</option>`).join('');
+    m.innerHTML = head(T('Tuotteet'), `${st.products.length} ${T('tuotetta')}`, `<button class="b b--p" data-new>${ic('plus')} ${T('Uusi tuote')}</button>`) + `
+      <div class="bar"><label class="srch">${ic('search')}<input class="in" type="search" id="pq" placeholder="${T('Hae tuotteita…')}" value="${esc(st.q)}"></label>
+        <select class="in sel" id="pc">${catOpts(st.fcat)}</select>
+        <div class="seg">${[['all', 'Kaikki'], ['on', 'Näkyvissä'], ['off', 'Piilotettu']].map(([k, t]) => `<button data-vis="${k}" aria-pressed="${st.fvis === k}">${T(t)}</button>`).join('')}</div></div>
+      <div class="card"><div class="tw"><table class="tbl"><thead><tr><th></th><th>${T('Nimi')}</th><th>${T('Kategoria')}</th><th>${T('Merkki')}</th><th class="r">${T('Hinta')}</th><th class="r">${T('Varasto')}</th><th>${T('Tila')}</th><th></th></tr></thead><tbody id="pt"></tbody></table></div><div id="pe"></div></div>`;
+    const draw = () => {
+      const q = st.q.toLowerCase(), sub = st.fcat ? new Set([st.fcat, ...catTree().filter(c => c.path.includes(st.fcat)).map(c => c.id)]) : null;
+      const list = st.products.filter(p => (!q || [p.name, p.name_sv, p.sku].join(' ').toLowerCase().includes(q)) && (!sub || sub.has(p.category_id)) && (st.fvis === 'all' || (st.fvis === 'on') === p.is_active));
+      $('#pt').innerHTML = list.map(p => {
+        const c = st.cats.find(x => x.id === p.category_id), b = st.brands.find(x => x.id === p.brand_id), im = p.product_images[0];
+        return `<tr data-edit="${p.id}"><td class="th">${im ? `<img src="${esc(imgUrl(im.url))}" alt="" loading="lazy">` : `<span>${ic('img')}</span>`}</td>
+          <td><b>${esc(pName(p))}</b>${p.condition ? `<small>${T(p.condition)}${p.sku ? ' · ' + esc(p.sku) : ''}</small>` : p.sku ? `<small>${esc(p.sku)}</small>` : ''}</td>
+          <td>${esc(catName(c))}</td><td>${esc(b?.name || '')}</td>
+          <td class="r">${p.sale_price != null ? `<b class="sale">${eur(p.sale_price)}</b><s>${eur(p.price)}</s>` : eur(p.price)}</td>
+          <td class="r"><span class="pill ${p.stock === 0 ? 'pill--bad' : p.stock <= 1 ? 'pill--warn' : ''}">${p.stock}</span></td>
+          <td><label class="sw" data-stop><input type="checkbox" data-toggle="${p.id}" ${p.is_active ? 'checked' : ''} aria-label="${T('Näkyy verkkokaupassa')}"><i></i></label></td>
+          <td class="r"><button class="ib" data-edit="${p.id}" aria-label="${T('Muokkaa')}">${ic('edit')}</button></td></tr>`;
+      }).join('');
+      $('#pe').innerHTML = list.length ? '' : st.products.length ? empty(T('Ei hakutuloksia.')) : empty(T('Ei vielä tuotteita.'), `<button class="b b--p" data-new>${ic('plus')} ${T('Lisää ensimmäinen tuote')}</button>`);
+      $('.tw', m).hidden = !list.length;
+    };
+    $('#pq').addEventListener('input', e => { st.q = e.target.value; draw(); });
+    $('#pc').addEventListener('change', e => { st.fcat = e.target.value; draw(); });
+    m.addEventListener('click', async e => {
+      const v = e.target.closest('[data-vis]'); if (v) { st.fvis = v.dataset.vis; $$('[data-vis]', m).forEach(b => b.setAttribute('aria-pressed', b === v)); draw(); return; }
+      if (e.target.closest('[data-stop]')) return;
+      if (e.target.closest('[data-new]')) return productForm();
+      const ed = e.target.closest('[data-edit]'); if (ed) productForm(st.products.find(p => p.id === ed.dataset.edit));
+    });
+    m.addEventListener('change', async e => {
+      const t = e.target.closest('[data-toggle]'); if (!t) return;
+      const { error } = await sb.from('products').update({ is_active: t.checked }).eq('id', t.dataset.toggle);
+      if (error) { t.checked = !t.checked; return fail(error); }
+      st.products.find(p => p.id === t.dataset.toggle).is_active = t.checked; refreshNav(); toast(T('Tallennettu'));
+    });
+    draw();
+  }
+
+  function catTree() {
+    const out = [], walk = (pid, depth, path) => st.cats.filter(c => (c.parent_id || null) === pid).forEach(c => { out.push({ ...c, depth, path }); walk(c.id, depth + 1, [...path, c.id]); });
+    walk(null, 0, []); return out;
+  }
+
+  /* ---------- Dialogi ---------- */
+  function dialog(title, body, onSave, onDelete, delMsg) {
+    const d = document.createElement('dialog'); d.className = 'dlg';
+    d.innerHTML = `<form method="dialog" novalidate><header><h2>${title}</h2><button type="button" class="ib" data-close aria-label="${T('Peruuta')}">${ic('x')}</button></header>
+      <div class="dlg__body">${body}</div>
+      <footer>${onDelete ? `<button type="button" class="b b--danger" data-del>${ic('trash')} ${T('Poista')}</button>` : '<span></span>'}<div><button type="button" class="b" data-close>${T('Peruuta')}</button><button class="b b--p" type="submit" value="save">${T('Tallenna')}</button></div></footer></form>`;
+    document.body.append(d); d.showModal();
+    d.addEventListener('close', () => d.remove());
+    $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
+    const f = $('form', d);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      let bad = false; $$('[required]', f).forEach(i => { const ok = i.value.trim() !== '' && i.checkValidity(); i.closest('.f')?.classList.toggle('inv', !ok); if (!ok) bad = true; });
+      if (bad) return toast(T('Täytä pakolliset kentät.'), true);
+      const btn = $('[value=save]', f); btn.disabled = true;
+      try { await onSave(f); d.close(); toast(T('Tallennettu')); } catch (err) { fail(err); } finally { btn.disabled = false; }
+    });
+    onDelete && $('[data-del]', d).addEventListener('click', async () => { if (!confirm(delMsg || T('Poistetaanko') + '?')) return; try { await onDelete(); d.close(); toast(T('Poistettu')); } catch (err) { fail(err); } });
+    return d;
+  }
+  const fld = (label, inner, cls = '') => `<label class="f ${cls}"><span>${label}</span>${inner}</label>`;
+  const req = s => `${T(s)} <i class="req" title="${T('Pakollinen')}">*</i>`;
+
+  /* ---------- Tuotelomake ---------- */
+  function productForm(p) {
+    const isNew = !p; p = p || { is_active: true, vat_rate: 25.5, stock: 1, product_images: [] };
+    const images = p.product_images.map(i => ({ ...i })), removed = [], added = [];
+    const body = `<div class="grid2">
+      ${fld(req('Nimi (suomi)'), `<input class="in" name="name" required value="${esc(p.name)}">`)}
+      ${fld(T('Nimi (ruotsi)'), `<input class="in" name="name_sv" value="${esc(p.name_sv)}">`)}
+      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9-]+" value="${esc(p.slug)}">`)}
+      ${fld(T('SKU'), `<input class="in" name="sku" value="${esc(p.sku)}">`)}
+      ${fld(T('Kategoria'), `<select class="in sel" name="category_id"><option value="">${T('Ei valittu')}</option>${catTree().map(c => `<option value="${c.id}" ${p.category_id === c.id ? 'selected' : ''}>${'— '.repeat(c.depth)}${esc(catName(c))}</option>`).join('')}</select>`)}
+      ${fld(T('Merkki'), `<select class="in sel" name="brand_id"><option value="">${T('Ei valittu')}</option>${st.brands.map(b => `<option value="${b.id}" ${p.brand_id === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>`)}
+      ${fld(T('Kunto'), `<select class="in sel" name="condition"><option value="">${T('Ei valittu')}</option>${CONDS.map(c => `<option value="${c}" ${p.condition === c ? 'selected' : ''}>${T(c)}</option>`).join('')}</select>`)}
+      ${fld(T('Varastossa (kpl)'), `<input class="in" name="stock" type="number" min="0" step="1" required value="${p.stock ?? 0}">`)}
+      ${fld(req('Normaalihinta (€)'), `<input class="in" name="price" inputmode="decimal" required pattern="[0-9]+([.,][0-9]{1,2})?" value="${p.price ?? ''}">`)}
+      ${fld(T('Tarjoushinta (€)'), `<input class="in" name="sale_price" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" value="${p.sale_price ?? ''}">`)}
+      ${fld(T('ALV %'), `<input class="in" name="vat_rate" inputmode="decimal" required pattern="[0-9]+([.,][0-9]{1,2})?" value="${p.vat_rate}">`)}
+      <label class="chk"><input type="checkbox" name="is_active" ${p.is_active ? 'checked' : ''}> ${T('Näkyy verkkokaupassa')}</label>
+      ${fld(T('Kuvaus (suomi)'), `<textarea class="in" name="description" rows="4">${esc(p.description)}</textarea>`, 'full')}
+      ${fld(T('Kuvaus (ruotsi)'), `<textarea class="in" name="description_sv" rows="4">${esc(p.description_sv)}</textarea>`, 'full')}
+      <div class="f full"><span>${T('Kuvat')}</span><div class="imgs" id="imgs"></div><small class="hint">${T('JPG, PNG tai WebP, enintään 5 Mt.')}</small></div>
+    </div>`;
+    const d = dialog(isNew ? T('Uusi tuote') : T('Muokkaa tuotetta'), body, async f => {
+      const row = {
+        name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, slug: f.slug.value.trim(), sku: f.sku.value.trim() || null,
+        category_id: f.category_id.value || null, brand_id: f.brand_id.value || null, condition: f.condition.value || null,
+        stock: parseInt(f.stock.value, 10) || 0, price: num(f.price.value), sale_price: num(f.sale_price.value), vat_rate: num(f.vat_rate.value),
+        is_active: f.is_active.checked, description: f.description.value.trim() || null, description_sv: f.description_sv.value.trim() || null,
+      };
+      const r = isNew ? await sb.from('products').insert(row).select().single() : await sb.from('products').update(row).eq('id', p.id).select().single();
+      if (r.error) throw r.error;
+      const id = r.data.id;
+      if (removed.length) {
+        const del = await sb.from('product_images').delete().in('id', removed.map(i => i.id)); if (del.error) throw del.error;
+        await sb.storage.from(BUCKET).remove(removed.map(i => i.url).filter(u => !/^https?:/.test(u)));
+      }
+      let order = images.length;
+      for (const file of added) {
+        const path = `${id}/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, '')) || 'kuva'}.${(file.name.split('.').pop() || 'jpg').toLowerCase()}`;
+        const up = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+        if (up.error) { toast(T('Kuvan lataus epäonnistui') + ': ' + up.error.message, true); continue; }
+        const ins = await sb.from('product_images').insert({ product_id: id, url: path, sort_order: order++ }); if (ins.error) throw ins.error;
+      }
+      await load(['products']); shell();
+    }, isNew ? null : async () => {
+      const r = await sb.from('products').delete().eq('id', p.id);
+      if (r.error) throw r.error;
+      await sb.storage.from(BUCKET).remove(p.product_images.map(i => i.url).filter(u => !/^https?:/.test(u)));
+      await load(['products']); shell();
+    }, T('Poistetaanko tuote? Aiemmat tilaukset säilyvät.'));
+    const f = $('form', d);
+    let slugTouched = !isNew;
+    f.slug.addEventListener('input', () => slugTouched = true);
+    f.name.addEventListener('input', () => { if (!slugTouched) f.slug.value = slugify(f.name.value); });
+    const drawImgs = () => {
+      $('#imgs', d).innerHTML = images.map((im, i) => `<div class="imgs__i"><img src="${esc(imgUrl(im.url))}" alt=""><button type="button" class="ib" data-rmimg="${i}" aria-label="${T('Poista')}">${ic('x')}</button></div>`).join('')
+        + added.map((file, i) => `<div class="imgs__i imgs__i--new"><img src="${URL.createObjectURL(file)}" alt=""><button type="button" class="ib" data-rmnew="${i}" aria-label="${T('Poista')}">${ic('x')}</button></div>`).join('')
+        + `<label class="imgs__add">${ic('plus')}<span>${T('Lisää kuvia')}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label>`;
+    };
+    d.addEventListener('click', e => {
+      const a = e.target.closest('[data-rmimg]'); if (a) { removed.push(...images.splice(+a.dataset.rmimg, 1)); drawImgs(); }
+      const b = e.target.closest('[data-rmnew]'); if (b) { added.splice(+b.dataset.rmnew, 1); drawImgs(); }
+    });
+    d.addEventListener('change', e => { if (e.target.type === 'file') { added.push(...[...e.target.files].filter(x => x.size <= 5 * 1024 * 1024)); drawImgs(); } });
+    drawImgs();
+  }
+
+  /* ---------- Kategoriat & merkit ---------- */
+  function catalogView() {
+    const m = $('#main');
+    const cats = catTree();
+    m.innerHTML = head(T('Kategoriat & merkit'), '') + `<div class="cols">
+      <section class="card"><div class="card__h"><h2>${T('Kategoriat')}</h2><button class="b b--p b--sm" data-newcat>${ic('plus')} ${T('Lisää kategoria')}</button></div>
+        ${cats.length ? `<ul class="lst">${cats.map(c => `<li style="--d:${c.depth}"><div><b>${esc(c.name)}</b>${c.name_sv ? `<small>${esc(c.name_sv)}</small>` : ''}</div>
+          <span class="cnt">${st.products.filter(p => p.category_id === c.id).length}</span>${c.is_active ? '' : `<span class="pill">${T('Piilotettu')}</span>`}
+          <button class="ib" data-cat="${c.id}" aria-label="${T('Muokkaa')}">${ic('edit')}</button></li>`).join('')}</ul>` : empty(T('Ei vielä kategorioita.'))}</section>
+      <section class="card"><div class="card__h"><h2>${T('Merkit')}</h2><button class="b b--p b--sm" data-newbrand>${ic('plus')} ${T('Lisää merkki')}</button></div>
+        ${st.brands.length ? `<ul class="lst">${st.brands.map(b => `<li><div><b>${esc(b.name)}</b></div><span class="cnt">${st.products.filter(p => p.brand_id === b.id).length}</span>
+          <button class="ib" data-brand="${b.id}" aria-label="${T('Muokkaa')}">${ic('edit')}</button></li>`).join('')}</ul>` : empty(T('Ei vielä merkkejä.'))}</section></div>`;
+    m.addEventListener('click', e => {
+      if (e.target.closest('[data-newcat]')) return catForm();
+      if (e.target.closest('[data-newbrand]')) return brandForm();
+      const c = e.target.closest('[data-cat]'); if (c) return catForm(st.cats.find(x => x.id === c.dataset.cat));
+      const b = e.target.closest('[data-brand]'); if (b) return brandForm(st.brands.find(x => x.id === b.dataset.brand));
+    });
+  }
+  function catForm(c) {
+    const isNew = !c; c = c || { is_active: true, sort_order: 0 };
+    const desc = new Set(isNew ? [] : [c.id, ...catTree().filter(x => x.path.includes(c.id)).map(x => x.id)]);
+    dialog(isNew ? T('Lisää kategoria') : T('Muokkaa kategoriaa'), `<div class="grid2">
+      ${fld(req('Nimi (suomi)'), `<input class="in" name="name" required value="${esc(c.name)}">`)}
+      ${fld(T('Nimi (ruotsi)'), `<input class="in" name="name_sv" value="${esc(c.name_sv)}">`)}
+      ${fld(T('Yläkategoria'), `<select class="in sel" name="parent_id"><option value="">${T('Ei yläkategoriaa')}</option>${catTree().filter(x => !desc.has(x.id)).map(x => `<option value="${x.id}" ${c.parent_id === x.id ? 'selected' : ''}>${'— '.repeat(x.depth)}${esc(catName(x))}</option>`).join('')}</select>`)}
+      ${fld(T('Järjestys'), `<input class="in" name="sort_order" type="number" step="1" value="${c.sort_order}">`)}
+      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9-]+" value="${esc(c.slug)}">`, 'full')}
+      <label class="chk"><input type="checkbox" name="is_active" ${c.is_active ? 'checked' : ''}> ${T('Näkyvä')}</label></div>`, async f => {
+      const row = { name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, parent_id: f.parent_id.value || null, sort_order: parseInt(f.sort_order.value, 10) || 0, slug: f.slug.value.trim(), is_active: f.is_active.checked };
+      const r = isNew ? await sb.from('categories').insert(row) : await sb.from('categories').update(row).eq('id', c.id);
+      if (r.error) throw r.error; await load(['cats']); shell();
+    }, isNew ? null : async () => {
+      const r = await sb.from('categories').delete().eq('id', c.id);
+      if (r.error) throw r.error;
+      await load(['cats', 'products']); shell();
+    }, T('Poistetaanko kategoria? Sen tuotteet ja alakategoriat jäävät ilman yläkategoriaa.'));
+    autoslug(c);
+  }
+  function brandForm(b) {
+    const isNew = !b; b = b || {};
+    dialog(isNew ? T('Lisää merkki') : T('Muokkaa merkkiä'), `<div class="grid2">
+      ${fld(req('Nimi'), `<input class="in" name="name" required value="${esc(b.name)}">`)}
+      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9-]+" value="${esc(b.slug)}">`)}</div>`, async f => {
+      const row = { name: f.name.value.trim(), slug: f.slug.value.trim() };
+      const r = isNew ? await sb.from('brands').insert(row) : await sb.from('brands').update(row).eq('id', b.id);
+      if (r.error) throw r.error; await load(['brands']); shell();
+    }, isNew ? null : async () => {
+      const r = await sb.from('brands').delete().eq('id', b.id);
+      if (r.error) throw r.error;
+      await load(['brands', 'products']); shell();
+    }, T('Poistetaanko merkki? Sen tuotteet jäävät ilman merkkiä.'));
+    autoslug(b);
+  }
+  function autoslug(obj) {
+    const f = $('dialog.dlg form'); let touched = !!obj.slug;
+    f.slug.addEventListener('input', () => touched = true);
+    f.name.addEventListener('input', () => { if (!touched) f.slug.value = slugify(f.name.value); });
+    f.name.focus();
+  }
+
+  /* ---------- Varasto ---------- */
+  function stockView() {
+    const m = $('#main');
+    const value = st.products.reduce((a, p) => a + (p.sale_price ?? p.price) * p.stock, 0);
+    const units = st.products.reduce((a, p) => a + p.stock, 0);
+    m.innerHTML = head(T('Varasto'), `${units} ${T('kpl')} · ${T('Varastoarvo')} ${eur(Math.round(value))}`) + `
+      <div class="bar"><label class="chk"><input type="checkbox" id="low" ${st.lowOnly ? 'checked' : ''}> ${T('Näytä vain vähissä olevat')}</label></div>
+      <div class="card"><div class="tw"><table class="tbl"><thead><tr><th>${T('Nimi')}</th><th>SKU</th><th>${T('Tila')}</th><th class="r">${T('Varasto')}</th></tr></thead><tbody id="stb"></tbody></table></div><div id="ste"></div></div>`;
+    const draw = () => {
+      const list = st.products.filter(p => !st.lowOnly || p.stock <= 1);
+      $('#stb').innerHTML = list.map(p => `<tr><td><b>${esc(pName(p))}</b>${p.is_active ? '' : `<small>${T('Piilotettu')}</small>`}</td><td>${esc(p.sku || '')}</td>
+        <td><span class="pill ${p.stock === 0 ? 'pill--bad' : p.stock <= 1 ? 'pill--warn' : 'pill--ok'}">${p.stock === 0 ? T('Loppu') : p.stock <= 1 ? T('Vähissä') : T('OK')}</span></td>
+        <td class="r"><div class="step"><button class="ib" data-d="-1" data-id="${p.id}" aria-label="−1" ${p.stock <= 0 ? 'disabled' : ''}>${ic('minus')}</button><input class="in" type="number" min="0" value="${p.stock}" data-sid="${p.id}" aria-label="${T('Varasto')}"><button class="ib" data-d="1" data-id="${p.id}" aria-label="+1">${ic('plus')}</button></div></td></tr>`).join('');
+      $('#ste').innerHTML = list.length ? '' : empty(st.products.length ? T('Ei hakutuloksia.') : T('Ei vielä tuotteita.'));
+      $('.tw', m).hidden = !list.length;
+    };
+    const setStock = async (id, v) => {
+      const p = st.products.find(x => x.id === id); v = Math.max(0, v | 0); if (v === p.stock) return draw();
+      const { error } = await sb.from('products').update({ stock: v }).eq('id', id);
+      if (error) { fail(error); return draw(); }
+      p.stock = v; draw(); refreshNav(); toast(T('Varasto päivitetty'));
+    };
+    m.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { const p = st.products.find(x => x.id === b.dataset.id); setStock(p.id, p.stock + +b.dataset.d); } });
+    m.addEventListener('change', e => { if (e.target.id === 'low') { st.lowOnly = e.target.checked; draw(); } if (e.target.dataset.sid) setStock(e.target.dataset.sid, parseInt(e.target.value, 10)); });
+    draw();
+  }
+
+  /* ---------- Tilaukset ---------- */
+  function ordersView() {
+    const m = $('#main');
+    const cnt = s => st.orders.filter(o => !s || o.status === s).length;
+    m.innerHTML = head(T('Tilaukset'), `${st.orders.length}`) + `
+      <div class="bar"><div class="seg seg--wrap">${['', ...STATUSES].map(s => `<button data-os="${s}" aria-pressed="${st.ostat === s}">${s ? T(s) : T('Kaikki')} <em>${cnt(s)}</em></button>`).join('')}</div></div>
+      <div class="card"><div class="tw"><table class="tbl"><thead><tr><th>#</th><th>${T('Päivä')}</th><th>${T('Asiakas')}</th><th>${T('Toimitus')}</th><th class="r">${T('Summa')}</th><th>${T('Tila')}</th></tr></thead><tbody id="ot"></tbody></table></div><div id="oe"></div></div>`;
+    const draw = () => {
+      const list = st.orders.filter(o => !st.ostat || o.status === st.ostat);
+      $('#ot').innerHTML = list.map(o => `<tr data-order="${o.id}"><td><b>${o.order_number}</b></td><td>${date(o.created_at)}</td><td>${esc(o.customer_name)}<small>${esc(o.customer_email)}</small></td><td>${esc(o.shipping_method || '')}</td><td class="r"><b>${eur(o.total)}</b></td><td><span class="st st--${o.status}">${T(o.status)}</span></td></tr>`).join('');
+      $('#oe').innerHTML = list.length ? '' : st.orders.length ? empty(T('Ei hakutuloksia.')) : `<div class="empty">${ic('cart')}<p><b>${T('Ei vielä tilauksia.')}</b><br>${T('Tilaukset näkyvät täällä, kun verkkokauppa on kytketty tietokantaan.')}</p></div>`;
+      $('.tw', m).hidden = !list.length;
+    };
+    m.addEventListener('click', e => {
+      const s = e.target.closest('[data-os]'); if (s) { st.ostat = s.dataset.os; $$('[data-os]', m).forEach(b => b.setAttribute('aria-pressed', b === s)); draw(); return; }
+      const r = e.target.closest('[data-order]'); if (r) orderDetail(st.orders.find(o => o.id === r.dataset.order));
+    });
+    draw();
+  }
+  function orderDetail(o) {
+    const a = o.shipping_address || {};
+    const addr = [a.street || a.address, [a.zip || a.postal_code, a.city].filter(Boolean).join(' '), a.country].filter(Boolean).join(', ');
+    dialog(`${T('Tilaus')} #${o.order_number}`, `<div class="od">
+      <div class="od__grid"><div><small>${T('Päivä')}</small><b>${date(o.created_at)}</b></div><div><small>${T('Asiakas')}</small><b>${esc(o.customer_name)}</b></div>
+        <div><small>${T('Sähköposti')}</small><a href="mailto:${esc(o.customer_email)}">${esc(o.customer_email)}</a></div><div><small>${T('Puhelin')}</small>${o.customer_phone ? `<a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a>` : '–'}</div>
+        <div><small>${T('Toimitus')}</small><b>${esc(o.shipping_method || '–')}</b>${addr ? `<span>${esc(addr)}</span>` : ''}</div><div><small>${T('Maksu')}</small><b>${esc(o.payment_provider || '–')}</b>${o.payment_reference ? `<span>${esc(o.payment_reference)}</span>` : ''}</div></div>
+      <h3>${T('Tuotteet tilauksessa')}</h3>
+      <ul class="od__items">${o.order_items.map(i => `<li><span>${i.quantity} × ${esc(i.product_name)}</span><b>${eur(i.unit_price * i.quantity)}</b></li>`).join('')}
+        <li><span>${T('Toimitus')}</span><b>${eur(o.shipping_cost)}</b></li><li class="tot"><span>${T('Yhteensä')}</span><b>${eur(o.total)}</b></li></ul>
+      ${o.notes ? `<h3>${T('Lisätiedot')}</h3><p>${esc(o.notes)}</p>` : ''}
+      ${fld(T('Päivitä tila'), `<select class="in sel" name="status">${STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${T(s)}</option>`).join('')}</select>`)}</div>`, async f => {
+      const r = await sb.from('orders').update({ status: f.status.value }).eq('id', o.id); if (r.error) throw r.error;
+      o.status = f.status.value; shell();
+    });
+  }
+})();
