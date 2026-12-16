@@ -18,3 +18,7 @@ Uuden käyttäjän lisääminen: Supabase → Authentication → Users → Add u
 - Kassa kutsuu funktiota `place_order`: hinnat, varasto ja toimitusmaksu tarkistetaan palvelimella, tilaus tallentuu ja varasto vähenee.
 - Tilauksen tila "Peruttu" palauttaa tuotteet varastoon (trigger `orders_restock`).
 - Maksu ei ole vielä käytössä (payment_provider = 'demo').
+
+## Massamuokkaus ja muutoshistoria
+- `bulk_update_products(ids, action, value)`: varasto (aseta / ±), hinta ±%, alennus %, poista alennus, näytä / piilota. RLS pätee (vain henkilökunta).
+- `audit_log`: triggerit tallentavat jokaisen tuotteen, kategorian, merkin ja tilauksen muutoksen (kuka, milloin, vanha → uusi). Vain omistaja (`staff.role = 'owner'`) näkee historian.

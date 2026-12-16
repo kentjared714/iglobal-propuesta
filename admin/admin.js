@@ -35,6 +35,13 @@
     'new': 'Ny', 'unopened': 'Oöppnad', 'like_new': 'Som ny', 'excellent': 'Utmärkt', 'good': 'Bra', 'fair': 'Godtagbar',
     'Tekniset tiedot (suomi)': 'Tekniska detaljer (finska)', 'Tekniset tiedot (ruotsi)': 'Tekniska detaljer (svenska)', 'Muisti: 128 GB': 'Muisti: 128 GB', 'Minne: 128 GB': 'Minne: 128 GB',
     'Yksi tieto per rivi, muodossa Nimi: arvo.': 'En uppgift per rad, i formen Namn: värde.',
+    'Valitse kaikki': 'Välj alla', 'Valitse': 'Välj', 'valittu': 'valda', 'Arvo': 'Värde', 'Käytä': 'Verkställ', 'Tyhjennä valinta': 'Rensa urval',
+    'Aseta varasto': 'Ange lagersaldo', 'Lisää / vähennä varastoa': 'Öka / minska lagret', 'Muuta hintaa': 'Ändra priset', 'Aseta alennus': 'Ange rabatt',
+    'Poista alennus': 'Ta bort rabatt', 'Näytä verkkokaupassa': 'Visa i webbutiken', 'Piilota verkkokaupasta': 'Dölj från webbutiken', 'Anna arvo.': 'Ange ett värde.',
+    'Arvo ei kelpaa tähän toimintoon.': 'Värdet passar inte för den här åtgärden.', 'tuotetta päivitetty': 'produkter uppdaterade',
+    'Muutoshistoria': 'Ändringslogg', 'Kuka muutti mitä ja milloin.': 'Vem ändrade vad och när.', 'Hae nimellä tai käyttäjällä…': 'Sök på namn eller användare…',
+    'Ei vielä muutoksia.': 'Inga ändringar ännu.', 'Verkkokauppa (asiakas)': 'Webbutiken (kund)', 'lisäsi': 'lade till', 'poisti': 'tog bort', 'muutti': 'ändrade',
+    'Tuote': 'Produkt', 'Tilaus': 'Beställning', 'Näkyvyys': 'Synlighet', 'Logo': 'Logo',
     'Pakollinen': 'Obligatorisk', 'Avaa verkkokauppa': 'Öppna webbutiken', 'Ladataan…': 'Laddar…', 'Kuvan lataus epäonnistui': 'Bilduppladdningen misslyckades',
   };
   const FI = { pending: 'Uusi', paid: 'Maksettu', processing: 'Käsittelyssä', shipped: 'Lähetetty', completed: 'Valmis', cancelled: 'Peruttu',
@@ -57,15 +64,16 @@
     box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>', tag: '<path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     stack: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', cart: '<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-    x: '<path d="M18 6 6 18M6 6l12 12"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>', out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
     img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   };
   const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
   const app = $('#app');
 
   /* ---------- Tila ---------- */
-  const st = { user: null, view: location.hash.slice(1) || 'products', cats: [], brands: [], products: [], orders: [], q: '', fcat: '', fvis: 'all', lowOnly: false, ostat: '' };
-  const VIEWS = [['products', 'Tuotteet', 'box'], ['catalog', 'Kategoriat & merkit', 'tag'], ['stock', 'Varasto', 'stack'], ['orders', 'Tilaukset', 'cart']];
+  const st = { user: null, view: location.hash.slice(1) || 'products', cats: [], brands: [], products: [], orders: [], q: '', fcat: '', fvis: 'all', lowOnly: false, ostat: '', role: 'staff', sel: new Set(), hist: [], hent: '', hq: '' };
+  const VIEWS_ALL = [['products', 'Tuotteet', 'box'], ['catalog', 'Kategoriat & merkit', 'tag'], ['stock', 'Varasto', 'stack'], ['orders', 'Tilaukset', 'cart'], ['history', 'Muutoshistoria', 'clock']];
+  const views = () => VIEWS_ALL.filter(v => v[0] !== 'history' || st.role === 'owner');
   const catName = c => c ? (lang === 'sv' && c.name_sv ? c.name_sv : c.name) : '';
   const pName = p => lang === 'sv' && p.name_sv ? p.name_sv : p.name;
   const imgUrl = path => /^https?:/.test(path) ? path : sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
@@ -115,6 +123,7 @@
       return;
     }
     app.innerHTML = `<div class="boot">${T('Ladataan…')}</div>`;
+    const me = await sb.from('staff').select('role').eq('user_id', st.user.id).maybeSingle(); st.role = me.data?.role || 'staff';
     try { await load(); } catch (e) { fail(e); }
     shell();
   }
@@ -128,7 +137,7 @@
 
   /* ---------- Runko ---------- */
   function shell() {
-    if (!VIEWS.some(v => v[0] === st.view)) st.view = 'products';
+    if (!views().some(v => v[0] === st.view)) st.view = 'products';
     app.innerHTML = `<div class="adm">
       <aside class="side">
         <a class="side__logo" href="#products"><img src="../assets/img/logo-white.png" alt="iGlobal Solution" width="150" height="38"><span>Admin</span></a>
@@ -141,12 +150,12 @@
       </aside>
       <main class="main" id="main"></main>
     </div>`;
-    ({ products: productsView, catalog: catalogView, stock: stockView, orders: ordersView })[st.view]();
+    ({ products: productsView, catalog: catalogView, stock: stockView, orders: ordersView, history: historyView })[st.view]();
   }
   function navHTML() {
     const nOpen = st.orders.filter(o => ['pending', 'paid', 'processing'].includes(o.status)).length;
-    const nLow = st.products.filter(p => p.is_active && p.stock <= 1).length;
-    return VIEWS.map(([k, t, i]) => `<a href="#${k}" aria-current="${st.view === k ? 'page' : 'false'}">${ic(i)}<span>${T(t)}</span>${k === 'orders' && nOpen ? `<em>${nOpen}</em>` : ''}${k === 'stock' && nLow ? `<em class="warn" title="${T('Vähissä')}">${nLow}</em>` : ''}</a>`).join('');
+    const nLow = st.products.filter(p => p.is_active && p.stock === 0).length;
+    return views().map(([k, t, i]) => `<a href="#${k}" aria-current="${st.view === k ? 'page' : 'false'}">${ic(i)}<span>${T(t)}</span>${k === 'orders' && nOpen ? `<em>${nOpen}</em>` : ''}${k === 'stock' && nLow ? `<em class="warn" title="${T('Loppu')}">${nLow}</em>` : ''}</a>`).join('');
   }
   const refreshNav = () => { const n = $('.side__nav'); if (n) n.innerHTML = navHTML(); };
   addEventListener('hashchange', () => { st.view = location.hash.slice(1); if (st.user) shell(); });
@@ -154,6 +163,8 @@
   const empty = (msg, btn = '') => `<div class="empty">${ic('box')}<p>${msg}</p>${btn}</div>`;
 
   /* ---------- Tuotteet ---------- */
+  const BULK = [['stock_set', 'Aseta varasto', 'kpl'], ['stock_add', 'Lisää / vähennä varastoa', '± kpl'], ['price_pct', 'Muuta hintaa', '± %'],
+    ['sale_pct', 'Aseta alennus', '%'], ['sale_clear', 'Poista alennus', ''], ['show', 'Näytä verkkokaupassa', ''], ['hide', 'Piilota verkkokaupasta', '']];
   function productsView() {
     const m = $('#main');
     const catOpts = sel => `<option value="">${T('Kaikki kategoriat')}</option>` + catTree().map(c => `<option value="${c.id}" ${sel === c.id ? 'selected' : ''}>${'— '.repeat(c.depth)}${esc(catName(c))}</option>`).join('');
@@ -161,13 +172,25 @@
       <div class="bar"><label class="srch">${ic('search')}<input class="in" type="search" id="pq" placeholder="${T('Hae tuotteita…')}" value="${esc(st.q)}"></label>
         <select class="in sel" id="pc">${catOpts(st.fcat)}</select>
         <div class="seg">${[['all', 'Kaikki'], ['on', 'Näkyvissä'], ['off', 'Piilotettu']].map(([k, t]) => `<button data-vis="${k}" aria-pressed="${st.fvis === k}">${T(t)}</button>`).join('')}</div></div>
-      <div class="card"><div class="tw"><table class="tbl"><thead><tr><th></th><th>${T('Nimi')}</th><th>${T('Kategoria')}</th><th>${T('Merkki')}</th><th class="r">${T('Hinta')}</th><th class="r">${T('Varasto')}</th><th>${T('Tila')}</th><th></th></tr></thead><tbody id="pt"></tbody></table></div><div id="pe"></div></div>`;
+      <div class="card"><div class="tw"><table class="tbl"><thead><tr><th class="cb"><input type="checkbox" id="selall" aria-label="${T('Valitse kaikki')}"></th><th></th><th>${T('Nimi')}</th><th>${T('Kategoria')}</th><th>${T('Merkki')}</th><th class="r">${T('Hinta')}</th><th class="r">${T('Varasto')}</th><th>${T('Tila')}</th><th></th></tr></thead><tbody id="pt"></tbody></table></div><div id="pe"></div></div>
+      <div class="bulk" id="bulk" hidden><b id="bulkn"></b>
+        <select class="in sel" id="bact">${BULK.map(([k, t]) => `<option value="${k}">${T(t)}</option>`).join('')}</select>
+        <label class="bulk__v"><input class="in" id="bval" inputmode="decimal" aria-label="${T('Arvo')}"><span id="bunit"></span></label>
+        <button class="b b--p" id="bgo">${T('Käytä')}</button><button class="b" id="bclr">${T('Tyhjennä valinta')}</button></div>`;
+    let shown = [];
+    const syncBulk = () => {
+      for (const id of st.sel) if (!st.products.some(p => p.id === id)) st.sel.delete(id);
+      const n = st.sel.size; $('#bulk').hidden = !n; $('#bulkn').textContent = `${n} ${T('valittu')}`;
+      const all = $('#selall'); const vis = shown.filter(p => st.sel.has(p.id)).length;
+      all.checked = shown.length > 0 && vis === shown.length; all.indeterminate = vis > 0 && vis < shown.length;
+      const a = BULK.find(b => b[0] === $('#bact').value); $('.bulk__v').hidden = !a[2]; $('#bunit').textContent = a[2] || '';
+    };
     const draw = () => {
       const q = st.q.toLowerCase(), sub = st.fcat ? new Set([st.fcat, ...catTree().filter(c => c.path.includes(st.fcat)).map(c => c.id)]) : null;
-      const list = st.products.filter(p => (!q || [p.name, p.name_sv, p.sku].join(' ').toLowerCase().includes(q)) && (!sub || sub.has(p.category_id)) && (st.fvis === 'all' || (st.fvis === 'on') === p.is_active));
+      const list = shown = st.products.filter(p => (!q || [p.name, p.name_sv, p.sku].join(' ').toLowerCase().includes(q)) && (!sub || sub.has(p.category_id)) && (st.fvis === 'all' || (st.fvis === 'on') === p.is_active));
       $('#pt').innerHTML = list.map(p => {
         const c = st.cats.find(x => x.id === p.category_id), b = st.brands.find(x => x.id === p.brand_id), im = p.product_images[0];
-        return `<tr data-edit="${p.id}"><td class="th">${im ? `<img src="${esc(imgUrl(im.url))}" alt="" loading="lazy">` : `<span>${ic('img')}</span>`}</td>
+        return `<tr data-edit="${p.id}" class="${st.sel.has(p.id) ? 'is-sel' : ''}"><td class="cb" data-stop><input type="checkbox" data-sel="${p.id}" ${st.sel.has(p.id) ? 'checked' : ''} aria-label="${T('Valitse')}: ${esc(pName(p))}"></td><td class="th">${im ? `<img src="${esc(imgUrl(im.url))}" alt="" loading="lazy">` : `<span>${ic('img')}</span>`}</td>
           <td><b>${esc(pName(p))}</b>${p.condition ? `<small>${T(p.condition)}${p.sku ? ' · ' + esc(p.sku) : ''}</small>` : p.sku ? `<small>${esc(p.sku)}</small>` : ''}</td>
           <td>${esc(catName(c))}</td><td>${esc(b?.name || '')}</td>
           <td class="r">${p.sale_price != null ? `<b class="sale">${eur(p.sale_price)}</b><s>${eur(p.price)}</s>` : eur(p.price)}</td>
@@ -177,8 +200,23 @@
       }).join('');
       $('#pe').innerHTML = list.length ? '' : st.products.length ? empty(T('Ei hakutuloksia.')) : empty(T('Ei vielä tuotteita.'), `<button class="b b--p" data-new>${ic('plus')} ${T('Lisää ensimmäinen tuote')}</button>`);
       $('.tw', m).hidden = !list.length;
+      syncBulk();
     };
     $('#pq').addEventListener('input', e => { st.q = e.target.value; draw(); });
+    $('#selall').addEventListener('change', e => { shown.forEach(p => e.target.checked ? st.sel.add(p.id) : st.sel.delete(p.id)); draw(); });
+    $('#bact').addEventListener('change', () => { $('#bval').value = ''; syncBulk(); });
+    $('#bclr').addEventListener('click', () => { st.sel.clear(); draw(); });
+    $('#bgo').addEventListener('click', async () => {
+      const [act, label, unit] = BULK.find(b => b[0] === $('#bact').value), raw = $('#bval').value.trim();
+      const val = unit ? num(raw) : null;
+      if (unit && (val == null || isNaN(val))) { $('#bval').focus(); return toast(T('Anna arvo.'), true); }
+      if (!confirm(`${T(label)}${unit ? ` (${raw} ${unit})` : ''} – ${st.sel.size} ${T('tuotetta')}?`)) return;
+      const btn = $('#bgo'); btn.disabled = true;
+      const { data, error } = await sb.rpc('bulk_update_products', { p_ids: [...st.sel], p_action: act, p_value: val });
+      btn.disabled = false;
+      if (error) return fail(error.message === 'INVALID_VALUE' ? new Error(T('Arvo ei kelpaa tähän toimintoon.')) : error);
+      await load(['products']); st.sel.clear(); shell(); toast(`${data} ${T('tuotetta päivitetty')}`);
+    });
     $('#pc').addEventListener('change', e => { st.fcat = e.target.value; draw(); });
     m.addEventListener('click', async e => {
       const v = e.target.closest('[data-vis]'); if (v) { st.fvis = v.dataset.vis; $$('[data-vis]', m).forEach(b => b.setAttribute('aria-pressed', b === v)); draw(); return; }
@@ -187,6 +225,7 @@
       const ed = e.target.closest('[data-edit]'); if (ed) productForm(st.products.find(p => p.id === ed.dataset.edit));
     });
     m.addEventListener('change', async e => {
+      const sc = e.target.closest('[data-sel]'); if (sc) { sc.checked ? st.sel.add(sc.dataset.sel) : st.sel.delete(sc.dataset.sel); sc.closest('tr').classList.toggle('is-sel', sc.checked); syncBulk(); return; }
       const t = e.target.closest('[data-toggle]'); if (!t) return;
       const { error } = await sb.from('products').update({ is_active: t.checked }).eq('id', t.dataset.toggle);
       if (error) { t.checked = !t.checked; return fail(error); }
@@ -380,6 +419,45 @@
     };
     m.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { const p = st.products.find(x => x.id === b.dataset.id); setStock(p.id, p.stock + +b.dataset.d); } });
     m.addEventListener('change', e => { if (e.target.id === 'low') { st.lowOnly = e.target.checked; draw(); } if (e.target.dataset.sid) setStock(e.target.dataset.sid, parseInt(e.target.value, 10)); });
+    draw();
+  }
+
+  /* ---------- Muutoshistoria (vain omistaja) ---------- */
+  const ENT = { products: 'Tuote', categories: 'Kategoria', brands: 'Merkki', orders: 'Tilaus' };
+  const FLD = { name: 'Nimi', name_sv: 'Nimi (ruotsi)', slug: 'Osoite (slug)', sku: 'SKU', price: 'Hinta', sale_price: 'Tarjoushinta (€)', vat_rate: 'ALV %', stock: 'Varasto',
+    is_active: 'Näkyvyys', condition: 'Kunto', category_id: 'Kategoria', brand_id: 'Merkki', description: 'Kuvaus (suomi)', description_sv: 'Kuvaus (ruotsi)',
+    specs: 'Tekniset tiedot (suomi)', specs_sv: 'Tekniset tiedot (ruotsi)', parent_id: 'Yläkategoria', sort_order: 'Järjestys', status: 'Tila', notes: 'Lisätiedot', logo_url: 'Logo' };
+  function fmtVal(k, v) {
+    if (v == null || v === '') return '–';
+    if (k === 'price' || k === 'sale_price' || k === 'total' || k === 'shipping_cost') return eur(v);
+    if (k === 'is_active') return v ? T('Näkyvissä') : T('Piilotettu');
+    if (k === 'status' || k === 'condition') return T(v);
+    if (k === 'category_id' || k === 'parent_id') return esc(catName(st.cats.find(c => c.id === v)) || '?');
+    if (k === 'brand_id') return esc(st.brands.find(b => b.id === v)?.name || '?');
+    if (typeof v === 'object') return '…';
+    const t = String(v); return esc(t.length > 40 ? t.slice(0, 40) + '…' : t);
+  }
+  async function historyView() {
+    const m = $('#main');
+    m.innerHTML = head(T('Muutoshistoria'), T('Kuka muutti mitä ja milloin.')) + `
+      <div class="bar"><label class="srch">${ic('search')}<input class="in" type="search" id="hq" placeholder="${T('Hae nimellä tai käyttäjällä…')}" value="${esc(st.hq)}"></label>
+        <div class="seg seg--wrap">${[['', 'Kaikki'], ['products', 'Tuotteet'], ['categories', 'Kategoriat'], ['brands', 'Merkit'], ['orders', 'Tilaukset']].map(([k, t]) => `<button data-he="${k}" aria-pressed="${st.hent === k}">${T(t)}</button>`).join('')}</div></div>
+      <div class="card"><div id="hl"><div class="empty">${T('Ladataan…')}</div></div></div>`;
+    const { data, error } = await sb.from('audit_log').select('*').order('at', { ascending: false }).limit(500);
+    if (error) return fail(error);
+    st.hist = data;
+    const draw = () => {
+      const q = st.hq.toLowerCase();
+      const list = st.hist.filter(h => (!st.hent || h.entity === st.hent) && (!q || [h.label, h.user_email].join(' ').toLowerCase().includes(q)));
+      $('#hl').innerHTML = list.length ? `<ul class="hist">${list.map(h => {
+        const who = h.user_email || T('Verkkokauppa (asiakas)');
+        const what = h.action === 'insert' ? T('lisäsi') : h.action === 'delete' ? T('poisti') : T('muutti');
+        const ch = h.changes ? Object.entries(h.changes).map(([k, [a, b]]) => `<li><span>${T(FLD[k] || k)}</span> ${fmtVal(k, a)} <i>→</i> <b>${fmtVal(k, b)}</b></li>`).join('') : '';
+        return `<li class="hist__i hist__i--${h.action}"><div class="hist__h"><time>${date(h.at)}</time><span><b>${esc(who)}</b> ${what} ${T(ENT[h.entity] || h.entity).toLowerCase()} <b>${esc(h.label || '')}</b></span></div>${ch ? `<ul class="hist__c">${ch}</ul>` : ''}</li>`;
+      }).join('')}</ul>` : `<div class="empty">${ic('clock')}<p>${T('Ei vielä muutoksia.')}</p></div>`;
+    };
+    $('#hq').addEventListener('input', e => { st.hq = e.target.value; draw(); });
+    m.addEventListener('click', e => { const b = e.target.closest('[data-he]'); if (b) { st.hent = b.dataset.he; $$('[data-he]', m).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); } });
     draw();
   }
 

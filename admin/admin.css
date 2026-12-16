@@ -157,3 +157,33 @@ textarea.in{resize:vertical;min-height:90px}
   .main{padding-top:22px}
   .tbl td:nth-child(3),.tbl th:nth-child(3),.tbl td:nth-child(4),.tbl th:nth-child(4){display:none}
 }
+
+/* Massamuokkaus */
+[hidden]{display:none!important}
+.tbl .cb{width:36px;padding-right:0}
+.tbl .cb input{width:17px;height:17px;accent-color:var(--red);cursor:pointer;vertical-align:middle}
+.tbl tr.is-sel{background:#FFF7F5}
+.bulk{position:sticky;bottom:16px;margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:12px 14px;border-radius:16px;box-shadow:0 20px 40px -12px rgba(20,17,19,.5);animation:up .25s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.bulk b{padding:0 6px;white-space:nowrap}
+.bulk .sel{width:auto;min-width:220px;background-color:#fff;color:var(--ink)}
+.bulk__v{display:flex;align-items:center;gap:6px}
+.bulk__v .in{width:100px}
+.bulk__v span{font-size:.85rem;color:#cfc9c6;white-space:nowrap}
+.bulk .b:not(.b--p){background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+
+/* Muutoshistoria */
+.hist{list-style:none;margin:0;padding:0}
+.hist__i{padding:14px 20px 14px 44px;border-bottom:1px solid var(--line);position:relative}
+.hist__i:last-child{border-bottom:0}
+.hist__i::before{content:"";position:absolute;left:20px;top:20px;width:10px;height:10px;border-radius:50%;background:#1a56c4;box-shadow:0 0 0 4px #E8F0FE}
+.hist__i--insert::before{background:var(--ok);box-shadow:0 0 0 4px #E3F6EE}
+.hist__i--delete::before{background:var(--red);box-shadow:0 0 0 4px var(--red-50)}
+.hist__h{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;font-size:.92rem}
+.hist__h time{color:var(--g4);font-size:.8rem;min-width:120px}
+.hist__c{list-style:none;margin:8px 0 0;padding:0 0 0 134px;display:grid;gap:4px;font-size:.86rem;color:var(--gray)}
+.hist__c span{display:inline-block;min-width:130px;color:var(--g4);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.hist__c i{font-style:normal;color:var(--g4);margin:0 4px}
+.hist__c b{color:var(--ink)}
+@media (max-width:900px){.hist__c{padding-left:0}.hist__c span{min-width:0;margin-right:6px}.bulk .sel{min-width:0;flex:1}}
+.tbl td.r{white-space:nowrap}
