@@ -1,6 +1,6 @@
 # Pendiente (próxima sesión)
 
-## Modo claro: detalles como los del modo oscuro (aprobado aplicar más adelante)
+## ✅ Hecho: modo claro con detalles como los del modo oscuro
 1. Sombra suave que crece al pasar el ratón por las tarjetas.
 2. Degradado sutil rojo-naranja en las cabeceras (hero / cabeceras de página).
 3. Borde rojo fino cuando la tarjeta se ilumina (hover en ordenador; centro/toque en móvil y tablet).
