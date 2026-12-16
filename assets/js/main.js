@@ -30,8 +30,8 @@
       if (!el) return;
       el._queued = false; busy = true;
       el.classList.add('is-lit');
-      setTimeout(() => el.classList.remove('is-lit'), 850);
-      setTimeout(() => { busy = false; pump(); }, 420);
+      setTimeout(() => el.classList.remove('is-lit'), 950);
+      setTimeout(() => { busy = false; pump(); }, 480);
     };
     const io = new IntersectionObserver(es => {
       es.map(en => (en.target._inBand = en.isIntersecting, en))
