@@ -5,6 +5,17 @@
   const EMAIL = 'info@iglobal.fi';
   const P = window.IG_PRICES || {};
   const eur = n => n.toLocaleString('fi-FI') + ' €';
+  /* i18n: sivu on suomeksi tai ruotsiksi (html lang) */
+  const LANG = document.documentElement.lang === 'sv' ? 'sv' : 'fi';
+  const SVD = {
+    'Näytön vaihto':'Skärmbyte','Akun vaihto':'Batteribyte','Kameralinssi':'Kameralins','Rungon vaihto':'Rambyte','Takalasi':'Bakglas','Takakamera':'Bakre kamera','Etukamera':'Främre kamera','Voluuminappi':'Volymknapp','Kaiutin':'Högtalare','Korvakaiutin':'Samtalshögtalare','Latauspää':'Laddningsport',
+    'Avoinna nyt · sulkeutuu klo 17':'Öppet nu · stänger kl. 17','Suljettu · avataan klo 10':'Stängt · öppnar kl. 10','Suljettu · avataan huomenna klo 10':'Stängt · öppnar i morgon kl. 10','Suljettu · avataan ma klo 10':'Stängt · öppnar mån kl. 10',
+    'Kopioitu: ':'Kopierat: ','Valitse merkki':'Välj märke','Valitse malli':'Välj modell','Valitse korjaus':'Välj reparation',' – ei saatavilla':' – finns inte',
+    'Valitse malli taulukosta':'Välj modell i tabellen','Poista':'Ta bort','Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.':'Klicka på ett pris i tabellen för att lägga till reparationen i uppskattningen.',
+    'Combohinta (2+ korjausta)':'Kombipris (2+ reparationer)','Akku −10 € näytön yhteydessä':'Batteri −10 € med skärmbyte',
+    'Hei! Haluaisin korjauttaa laitteen':'Hej! Jag vill reparera','Hinta-arvio':'Prisuppskattning','Näyttö ':'Skärm ','Akku ':'Batteri ','Ei tuloksia.':'Inga träffar.','Kysy meiltä →':'Fråga oss →'
+  };
+  const T = s => LANG === 'sv' ? (SVD[s] || String(s).replace(/-sarja$/, '-serien')) : s;
 
   /* Header shadow */
   const header = $('.header');
@@ -35,10 +46,10 @@
   $$('[data-status]').forEach(el => {
     el.classList.toggle('is-open', open);
     let txt;
-    if (open) txt = `Avoinna nyt · sulkeutuu klo 17`;
-    else if (day >= 1 && day <= 5 && min < 600) txt = 'Suljettu · avataan klo 10';
-    else if (day >= 1 && day <= 4) txt = 'Suljettu · avataan huomenna klo 10';
-    else txt = 'Suljettu · avataan ma klo 10';
+    if (open) txt = T('Avoinna nyt · sulkeutuu klo 17');
+    else if (day >= 1 && day <= 5 && min < 600) txt = T('Suljettu · avataan klo 10');
+    else if (day >= 1 && day <= 4) txt = T('Suljettu · avataan huomenna klo 10');
+    else txt = T('Suljettu · avataan ma klo 10');
     el.querySelector('span').textContent = txt;
   });
   $$('.hours tr').forEach(tr => { if (+tr.dataset.d === day) tr.classList.add('today'); });
@@ -89,26 +100,26 @@
 
   /* Copy */
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); toast('Kopioitu: ' + b.dataset.copy); } catch { toast(b.dataset.copy); }
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast(T('Kopioitu: ') + b.dataset.copy); } catch { toast(b.dataset.copy); }
   }));
 
   /* ---------- Quick price finder (home) ---------- */
   const finder = $('#finder');
   if (finder && P.apple) {
     const sb = $('#f-brand', finder), sm = $('#f-model', finder), sr = $('#f-rep', finder), out = $('#f-out', finder), link = $('#f-link', finder);
-    sb.innerHTML = '<option value="">Valitse merkki</option>' + Object.entries(P).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+    sb.innerHTML = `<option value="">${T('Valitse merkki')}</option>` + Object.entries(P).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
     const models = b => P[b].groups.flatMap(g => g.models.map(m => ({ g, m })));
     sb.addEventListener('change', () => {
       const b = sb.value; sm.disabled = !b; sr.disabled = true;
-      sm.innerHTML = '<option value="">Valitse malli</option>' + (b ? P[b].groups.map((g, gi) => `<optgroup label="${g.name}">` + g.models.map((m, mi) => `<option value="${gi}:${mi}">${m[0]}</option>`).join('') + '</optgroup>').join('') : '');
-      sr.innerHTML = '<option>Valitse korjaus</option>'; show();
+      sm.innerHTML = `<option value="">${T('Valitse malli')}</option>` + (b ? P[b].groups.map((g, gi) => `<optgroup label="${T(g.name)}">` + g.models.map((m, mi) => `<option value="${gi}:${mi}">${m[0]}</option>`).join('') + '</optgroup>').join('') : '');
+      sr.innerHTML = `<option>${T('Valitse korjaus')}</option>`; show();
       link.href = b ? `huolto-${b}.html` : 'huolto.html';
     });
     sm.addEventListener('change', () => {
       const b = sb.value; if (!sm.value) { sr.disabled = true; return show(); }
       const [gi, mi] = sm.value.split(':').map(Number), g = P[b].groups[gi], m = g.models[mi];
       sr.disabled = false;
-      sr.innerHTML = g.cols.map((c, i) => `<option value="${i}" ${m[i + 1] == null ? 'disabled' : ''}>${c}${m[i + 1] == null ? ' – ei saatavilla' : ''}</option>`).join('');
+      sr.innerHTML = g.cols.map((c, i) => `<option value="${i}" ${m[i + 1] == null ? 'disabled' : ''}>${T(c)}${m[i + 1] == null ? T(' – ei saatavilla') : ''}</option>`).join('');
       show();
     });
     sr.addEventListener('change', show);
@@ -143,20 +154,20 @@
     const calc = $('#calc'); const sel = { model: null, items: new Map() };
     const rule = JSON.parse(pb.dataset.discount || 'null');
     const render = () => {
-      $('.calc__model', calc).textContent = sel.model || 'Valitse malli taulukosta';
+      $('.calc__model', calc).textContent = sel.model || T('Valitse malli taulukosta');
       const ul = $('ul', calc); ul.innerHTML = '';
       let total = 0;
-      sel.items.forEach((v, k) => { total += v; ul.insertAdjacentHTML('beforeend', `<li><span>${k}</span><span>${eur(v)}<button aria-label="Poista ${k}" data-rm="${k}">✕</button></span></li>`); });
+      sel.items.forEach((v, k) => { total += v; ul.insertAdjacentHTML('beforeend', `<li><span>${T(k)}</span><span>${eur(v)}<button aria-label="${T('Poista')} ${T(k)}" data-rm="${k}">✕</button></span></li>`); });
       let disc = 0;
       if (rule) {
         if (rule.type === 'combo' && sel.items.size >= 2) disc = rule.amount;
         if (rule.type === 'battery' && sel.items.has('Näytön vaihto') && sel.items.has('Akun vaihto')) disc = rule.amount;
-        if (disc) ul.insertAdjacentHTML('beforeend', `<li class="disc"><span>${rule.label}</span><span>−${eur(disc)}</span></li>`);
+        if (disc) ul.insertAdjacentHTML('beforeend', `<li class="disc"><span>${T(rule.label)}</span><span>−${eur(disc)}</span></li>`);
       }
-      if (!sel.items.size) ul.innerHTML = '<li class="calc__empty" style="background:none;padding:0">Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.</li>';
+      if (!sel.items.size) ul.innerHTML = `<li class="calc__empty" style="background:none;padding:0">${T('Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.')}</li>`;
       $('.calc__total b', calc).textContent = eur(Math.max(0, total - disc));
       const full = sel.model ? (sel.model.toLowerCase().startsWith(data.name.toLowerCase()) ? sel.model : data.name + ' ' + sel.model) : '';
-      const body = sel.model ? `Hei! Haluaisin korjauttaa laitteen ${full}: ${[...sel.items.keys()].join(', ') || '-'}. Hinta-arvio ${eur(Math.max(0, total - disc))}.` : '';
+      const body = sel.model ? `${T('Hei! Haluaisin korjauttaa laitteen')} ${full}: ${[...sel.items.keys()].map(T).join(', ') || '-'}. ${T('Hinta-arvio')} ${eur(Math.max(0, total - disc))}.` : '';
       $('[data-calc-cta]', calc).href = 'postipalvelu.html' + (sel.model ? `?laite=${encodeURIComponent(full)}&kuvaus=${encodeURIComponent(body)}` : '');
       $$('td.p button', tbody).forEach(b => b.classList.toggle('sel', b.closest('tr').dataset.name === sel.model && sel.items.has(b.dataset.col)));
     };
@@ -185,8 +196,8 @@
       res.hidden = false;
       res.innerHTML = hits.length ? hits.map(x => {
         const sc = x.m[1], bt = x.m[2];
-        return `<a href="huolto-${x.k}.html?malli=${encodeURIComponent(x.m[0])}" class="gres"><span><b>${x.m[0]}</b><small>${x.b.name} · ${x.g.name}</small></span><span class="gp">${sc != null ? 'Näyttö ' + eur(sc) : ''}${bt != null ? '<br>Akku ' + eur(bt) : ''}</span></a>`;
-      }).join('') : `<div class="gres"><span>Ei tuloksia. <a class="link" href="ota-yhteytta.html">Kysy meiltä →</a></span></div>`;
+        return `<a href="huolto-${x.k}.html?malli=${encodeURIComponent(x.m[0])}" class="gres"><span><b>${x.m[0]}</b><small>${x.b.name} · ${T(x.g.name)}</small></span><span class="gp">${sc != null ? T('Näyttö ') + eur(sc) : ''}${bt != null ? '<br>' + T('Akku ') + eur(bt) : ''}</span></a>`;
+      }).join('') : `<div class="gres"><span>${T('Ei tuloksia.')} <a class="link" href="ota-yhteytta.html">${T('Kysy meiltä →')}</a></span></div>`;
     });
   }
   /* Prefill search from ?malli= */

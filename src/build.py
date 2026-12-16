@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Genera el sitio estático de iGlobal Solution (rediseño).
 Uso: python3 src/build.py   → escribe los .html en la raíz del proyecto."""
-import json, re, html, pathlib
+import json, re, html, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from sv import tr as sv_tr
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRICES = json.loads(re.search(r'window\.IG_PRICES=(.*);', (ROOT / 'assets/js/prices.js').read_text()).group(1))
@@ -81,7 +83,7 @@ def header(cur):
   <div class="topbar__right">
     <span class="status" data-status><i></i><span>ma–pe 10–17</span></span>
     <a class="fb" href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{ic('fb')}</a>
-    <a class="lang" href="{SV}" hreflang="sv" lang="sv"><img src="assets/img/sv.svg" alt="" width="16" height="10">Svenska</a>
+    <a class="lang" href="__LANGHREF__" hreflang="sv" lang="sv"><img src="assets/img/sv.svg" alt="" width="16" height="10">Svenska</a>
   </div>
 </div></div>
 <header class="header"><div class="container">
@@ -176,7 +178,7 @@ def page(fname, title, desc, body, cur=None, extra_js=''):
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E03824">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="assets/img/iGlobal-Solution-yritys-1.jpg">
-<link rel="alternate" hreflang="sv" href="{SV}">
+<link rel="alternate" hreflang="fi" href="{fname}"><link rel="alternate" hreflang="sv" href="sv/{fname}">
 <link rel="icon" href="assets/img/cropped-favicon2-192x192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/cropped-favicon2-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,8 +200,11 @@ def page(fname, title, desc, body, cur=None, extra_js=''):
 </body>
 </html>
 '''
+    out = out.replace('__LANGHREF__', f'sv/{fname}')
     (ROOT / fname).write_text(out)
-    print('✓', fname)
+    (ROOT / 'sv').mkdir(exist_ok=True)
+    (ROOT / 'sv' / fname).write_text(to_sv(out, fname))
+    print('✓', fname, '+ sv/' + fname)
 
 # ---------- Shared blocks ----------
 REVIEWS = [
@@ -668,6 +673,50 @@ def build_contact():
 {visit_block()}'''
     page('ota-yhteytta.html', 'Ota yhteyttä | iGlobal Solution', 'Ota yhteyttä iGlobal Solutioniin: puh. 0300-472328, info@iglobal.fi, Isokatu 18, 68600 Pietarsaari. Avoinna ma–pe 10–17.', body, extra_js=MAP_JS)
 
+# ---------- Svenska ----------
+SV_ATTRS = ('placeholder', 'aria-label', 'alt', 'title', 'data-label', 'data-mail', 'content')
+REPAIRS_SV = {'Näytön vaihto': 'Skärmbyte', 'Akun vaihto': 'Batteribyte', 'Kameralinssi': 'Kameralins', 'Rungon vaihto': 'Rambyte', 'Takalasi': 'Bakglas', 'Takakamera': 'Bakre kamera', 'Etukamera': 'Främre kamera', 'Voluuminappi': 'Volymknapp', 'Kaiutin': 'Högtalare', 'Korvakaiutin': 'Samtalshögtalare', 'Latauspää': 'Laddningsport'}
+SV_MISSING = set()
+def to_sv(out, fname):
+    scripts = []
+    def keep(m): scripts.append(m.group(0)); return f'\x00{len(scripts)-1}\x00'
+    s = re.sub(r'<script\b.*?</script>', keep, out, flags=re.S)
+    # erikoistapaus: merkkilista etusivulla
+    s = re.sub(r'<p class="prose">Huollamme mm\. (.*?)<b>Näytön tai akun vaihto tunnissa\.</b></p>',
+               lambda m: '<p class="prose">Vi reparerar bl.a. ' + re.sub(r'</a>-?,? ?(ja )?', lambda k: '</a>' + (' och ' if k.group(1) else ', '), m.group(1)).replace('</a>-puhelimet. ', '</a>. ').rstrip() + ' <b>Skärm- eller batteribyte på en timme.</b></p>', s, flags=re.S)
+    s = s.replace('</a>, och <a', '</a> och <a').replace('</a>, puhelimet. <b>Skärm', '</a>. <b>Skärm')
+    def text(m):
+        raw = m.group(1); t = html.unescape(raw); st = re.sub(r'\s+', ' ', t).strip()
+        if not st or not re.search(r'[A-Za-zÄÖäö]', st): return m.group(0)
+        v = sv_tr(st)
+        if v is None: SV_MISSING.add(st); return m.group(0)
+        lead = raw[:len(raw) - len(raw.lstrip())]; trail = raw[len(raw.rstrip()):]
+        return '>' + lead + html.escape(v, quote=False) + trail + '<'
+    s = re.sub(r'>([^<>\x00]+)<', text, s)
+    def attr(m):
+        k, v = m.group(1), html.unescape(m.group(2))
+        t = sv_tr(v.strip())
+        if t is None and k == 'aria-label':
+            t2 = v
+            for a, b in REPAIRS_SV.items(): t2 = t2.replace(a, b)
+            t = t2 if t2 != v else None
+        return f'{k}="{html.escape(t)}"' if t is not None else m.group(0)
+    s = re.sub(r'\b(' + '|'.join(SV_ATTRS) + r')="([^"]*)"', attr, s)
+    s = s.replace('<html lang="fi">', '<html lang="sv">')
+    s = re.sub(r'(src|href|content)="assets/', r'\1="../assets/', s)
+    s = s.replace('href="https://fonts', 'href="https://fonts')
+    s = s.replace(f'<a class="lang" href="sv/{fname}" hreflang="sv" lang="sv"><img src="../assets/img/sv.svg" alt="" width="16" height="10">Svenska</a>',
+                  f'<a class="lang" href="../{fname}" hreflang="fi" lang="fi"><img src="../assets/img/fi.svg" alt="" width="16" height="10">Suomeksi</a>')
+    s = s.replace(f'<link rel="alternate" hreflang="fi" href="{fname}"><link rel="alternate" hreflang="sv" href="sv/{fname}">',
+                  f'<link rel="alternate" hreflang="fi" href="../{fname}"><link rel="alternate" hreflang="sv" href="{fname}">')
+    def back(m):
+        sc = scripts[int(m.group(1))]
+        sc = sc.replace('src="assets/', 'src="../assets/').replace('iGlobal Solution kartalla', 'iGlobal Solution på kartan')
+        return sc
+    s = re.sub(r'\x00(\d+)\x00', back, s)
+    return s
+
 if __name__ == '__main__':
     build_index(); build_huolto(); build_posti(); build_pc(); build_about(); build_contact()
     for b in ORDER: build_brand(b)
+    if SV_MISSING: print('SV puuttuu:', *sorted(SV_MISSING), sep='\n  ')
