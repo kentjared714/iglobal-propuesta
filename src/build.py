@@ -276,6 +276,26 @@ def phero(crumbs, eyebrow, title, lead, img=None, chips=(), extra=''):
 # =====================================================================
 # INDEX
 # =====================================================================
+SHOPDATA = json.loads((ROOT / 'src/shop.json').read_text()) if (ROOT / 'src/shop.json').exists() else {'date': '', 'items': []}
+def eur0(v): return (f'{v:.0f}' if v == int(v) else f'{v:.2f}'.replace('.', ',')) + ' €'
+def shop_block():
+    it = SHOPDATA['items']
+    if not it: return ''
+    d = SHOPDATA['date'].split('-'); date = f'{int(d[2])}.{int(d[1])}.{d[0]}'
+    cards = ''.join(f'''<a class="prod" href="{p['url']}" target="_blank" rel="noopener">
+      <div class="prod__img"><img src="{p['img']}" alt="{html.escape(p['name'])}" loading="lazy" width="480" height="480">{f'<span class="prod__cond">{p["cond"]}</span>' if p['cond'] else ''}</div>
+      <h3>{html.escape(p['name'])}</h3><div class="prod__foot"><b>{eur0(p['price'])}</b><span>Katso tuote {ic('ext')}</span></div></a>''' for p in it)
+    perks = [('cart', 'Jopa 50 % edullisempi', 'kuin uusi puhelin'), ('shield', '12 kk takuu', 'kaikille käytetyille laitteille'),
+             ('check', '14 päivän palautusoikeus', 'verkkokaupan tilauksille'), ('box', 'Laturi & SIM-työkalu', 'mukana jokaisessa puhelimessa')]
+    perk = ''.join(f'<div class="perk">{ic(a)}<div><b>{t}</b><span>{u}</span></div></div>' for a, t, u in perks)
+    return f'''<section class="section section--white" id="kauppa"><div class="container">
+  <div class="sec-head sec-head--row reveal"><div><span class="eyebrow">iGlobal Shop · Säästä jopa puolet hinnasta</span><h2>Uusimmat puhelimet verkkokaupassa.</h2></div><a class="btn btn--ghost-dark" href="{SHOP}tuote-osasto/puhelimet/" target="_blank" rel="noopener">Kaikki puhelimet {ic('ext')}</a></div>
+  <div class="prods reveal">{cards}</div>
+  <p class="prods__note">Tilanne {date} – ajantasaiset tuotteet ja hinnat verkkokaupassa.</p>
+  <div class="perks reveal">{perk}</div>
+  <div class="pay reveal"><div><b>Maksutavat</b><span class="pay__chips"><span>Klarna</span><span>Visa</span><span>Mastercard</span><span>Lasku</span><span>Osamaksu</span></span></div><div><b>Toimitus</b><span class="pay__chips"><span>Posti</span><span>Matkahuolto</span><span>Nouto myymälästä</span></span></div></div>
+</div></section>'''
+
 def build_index():
     body = f'''
 <section class="hero"><div class="hero__grid-bg"></div><div class="container">
@@ -393,6 +413,8 @@ def build_index():
     </div>
   </div>
 </div></section>
+
+{shop_block()}
 
 <section class="section section--white"><div class="container grid-2">
   <div class="photo reveal"><img src="assets/img/iGlobal-Solution-yritys-1.jpg" alt="iGlobal Solutionin myymälä Pietarsaaressa" loading="lazy" width="960" height="881"><div class="photo__badge"><b>2012</b><span>Suomalainen<br>perheyritys</span></div></div>
@@ -677,6 +699,7 @@ def build_contact():
 SV_ATTRS = ('placeholder', 'aria-label', 'alt', 'title', 'data-label', 'data-mail', 'content')
 REPAIRS_SV = {'Näytön vaihto': 'Skärmbyte', 'Akun vaihto': 'Batteribyte', 'Kameralinssi': 'Kameralins', 'Rungon vaihto': 'Rambyte', 'Takalasi': 'Bakglas', 'Takakamera': 'Bakre kamera', 'Etukamera': 'Främre kamera', 'Voluuminappi': 'Volymknapp', 'Kaiutin': 'Högtalare', 'Korvakaiutin': 'Samtalshögtalare', 'Latauspää': 'Laddningsport'}
 SV_MISSING = set()
+SV_PASS = set()
 def to_sv(out, fname):
     scripts = []
     def keep(m): scripts.append(m.group(0)); return f'\x00{len(scripts)-1}\x00'
@@ -688,14 +711,21 @@ def to_sv(out, fname):
     def text(m):
         raw = m.group(1); t = html.unescape(raw); st = re.sub(r'\s+', ' ', t).strip()
         if not st or not re.search(r'[A-Za-zÄÖäö]', st): return m.group(0)
-        v = sv_tr(st)
+        v = st if st in SV_PASS else sv_tr(st)
         if v is None: SV_MISSING.add(st); return m.group(0)
         lead = raw[:len(raw) - len(raw.lstrip())]; trail = raw[len(raw.rstrip()):]
         return '>' + lead + html.escape(v, quote=False) + trail + '<'
+    for p in SHOPDATA['items']:
+        if p['name_sv']:
+            s = s.replace(f'>{html.escape(p["name"])}<', f'>{html.escape(p["name_sv"])}<').replace(f'alt="{html.escape(p["name"])}"', f'alt="{html.escape(p["name_sv"])}"')
+            SV_PASS.add(p['name_sv'])
+        if p['url_sv']: s = s.replace(f'href="{p["url"]}"', f'href="{p["url_sv"]}"')
+        if p['cond'] and p['cond_sv']: s = s.replace(f'<span class="prod__cond">{p["cond"]}<', f'<span class="prod__cond">{p["cond_sv"]}<')
+        SV_PASS.add(p['cond_sv'])
     s = re.sub(r'>([^<>\x00]+)<', text, s)
     def attr(m):
         k, v = m.group(1), html.unescape(m.group(2))
-        t = sv_tr(v.strip())
+        t = v.strip() if v.strip() in SV_PASS else sv_tr(v.strip())
         if t is None and k == 'aria-label':
             t2 = v
             for a, b in REPAIRS_SV.items(): t2 = t2.replace(a, b)

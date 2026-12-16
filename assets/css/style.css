@@ -522,3 +522,30 @@ a.gres:hover{background:var(--red-50)}
 }
 
 .demo-bar{background:#E03824;color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:6px 12px;letter-spacing:.02em}
+
+/* Verkkokaupan tuotteet */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{display:flex;flex-direction:column;background:#fff;border:1px solid #ece7e5;border-radius:var(--r-lg,18px);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(35,31,32,.35);border-color:transparent}
+.prod__img{position:relative;aspect-ratio:1;background:#f6f3f2;display:grid;place-items:center;padding:18px}
+.prod__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
+.prod:hover .prod__img img{transform:scale(1.05)}
+.prod__cond{position:absolute;top:12px;left:12px;background:var(--ink-900,#231F20);color:#fff;font-size:.74rem;font-weight:600;letter-spacing:.02em;padding:.35em .75em;border-radius:999px}
+.prod h3{font-size:1rem;line-height:1.35;margin:16px 18px 6px;flex:1}
+.prod__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px 18px}
+.prod__foot b{font-family:Sora,sans-serif;font-size:1.25rem;color:var(--red,#E03824)}
+.prod__foot span{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;font-weight:600;color:#54595F}
+.prod__foot svg{width:14px;height:14px}
+.prods__note{margin:14px 0 0;font-size:.85rem;color:#8a8482}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.perk{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:16px;background:#f6f3f2}
+.perk svg{flex:none;width:26px;height:26px;color:var(--red,#E03824)}
+.perk b{display:block;font-size:.98rem}
+.perk span{font-size:.86rem;color:#6b6563}
+.pay{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:18px;padding:16px 20px;border:1px dashed #ddd5d2;border-radius:16px}
+.pay>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pay b{font-size:.9rem}
+.pay__chips{display:flex;flex-wrap:wrap;gap:6px}
+.pay__chips span{font-size:.8rem;font-weight:600;padding:.3em .8em;border-radius:8px;background:#fff;border:1px solid #e6e0de}
+@media (max-width:1000px){.prods{grid-template-columns:repeat(2,1fr)}.perks{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.prods{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter,20px)*-1);padding-inline:var(--gutter,20px);scrollbar-width:none}.prods::-webkit-scrollbar{display:none}.prod{flex:0 0 72%;scroll-snap-align:start}.perks{grid-template-columns:1fr}}

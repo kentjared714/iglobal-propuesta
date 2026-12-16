@@ -3,6 +3,22 @@ Exakta strängar i SV; mönster i RULES. Egennamn, varumärken och siffror lämn
 import re
 
 SV = {
+    'Jopa 50 % edullisempi': 'Upp till 50 % billigare',
+    'kuin uusi puhelin': 'än en ny telefon',
+    'kaikille käytetyille laitteille': 'på alla begagnade enheter',
+    '14 päivän palautusoikeus': '14 dagars returrätt',
+    'verkkokaupan tilauksille': 'på webbutiksbeställningar',
+    'Laturi & SIM-työkalu': 'Laddare & SIM-verktyg',
+    'mukana jokaisessa puhelimessa': 'ingår med varje telefon',
+    'iGlobal Shop · Säästä jopa puolet hinnasta': 'iGlobal Shop · Spara upp till halva priset',
+    'Uusimmat puhelimet verkkokaupassa.': 'De senaste telefonerna i webbutiken.',
+    'Kaikki puhelimet': 'Alla telefoner',
+    'Katso tuote': 'Se produkt',
+    'Maksutavat': 'Betalningssätt',
+    'Toimitus': 'Leverans',
+    'Lasku': 'Faktura',
+    'Osamaksu': 'Delbetalning',
+    'Nouto myymälästä': 'Hämta i butiken',
 # --- yleiset / allmänt ---
 'Uudistusehdotus · demo – ei virallinen iglobal.fi-sivusto': 'Förnyelseförslag · demo – inte den officiella webbplatsen iglobal.fi',
 'Siirry sisältöön': 'Hoppa till innehållet',
@@ -363,6 +379,7 @@ SV = {
 }
 
 RULES = [
+    (r'^Tilanne (\S+) – ajantasaiset tuotteet ja hinnat verkkokaupassa\.$', r'Läget \1 – aktuella produkter och priser i webbutiken.'),
     (r'^(.+) puhelinkorjaus & huolto Pietarsaaressa \| iGlobal Solution$', r'\1 – telefonreparation & service i Jakobstad | iGlobal Solution'),
     (r'^(.+) puhelimen näytön vaihto, akun vaihto ja muut korjaukset Pietarsaaressa ilman ajanvarausta\. Katso hinnasto – 12 kk takuu\.$', r'Skärmbyte, batteribyte och andra reparationer för \1-telefoner i Jakobstad utan tidsbokning. Se prislistan – 12 månaders garanti.'),
     (r'^(.+) huolto ja korjaus Pietarsaaressa$', r'\1 – service och reparation i Jakobstad'),
