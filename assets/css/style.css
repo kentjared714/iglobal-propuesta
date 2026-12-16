@@ -935,3 +935,9 @@ article.prod h3 a:hover{color:var(--red)}
   .anim .lap__bar i{width:100%}.anim .lap__check{transform:none}.anim *{animation:none!important}
 }
 @media (max-width:900px){.phero__img:has(.anim){justify-self:center;max-width:380px}.anim__chip--a{left:0}.anim__chip--b{right:0}}
+/* Kannettava: näyttö vaalenee tummanharmaaksi, kun korjaus on valmis */
+.lap__screen{transition:background-color .8s ease}
+.lap__screen::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,#4b4546,#2f2a2b 70%);opacity:0;pointer-events:none}
+.lap__screen>*{position:relative}.lap__screen>.lap__txt,.lap__screen>.lap__check{position:absolute}
+.anim.play .lap__screen::before{animation:fadeIn .9s ease 3.4s forwards}
+@media (prefers-reduced-motion:reduce){.anim .lap__screen::before{opacity:1}}
