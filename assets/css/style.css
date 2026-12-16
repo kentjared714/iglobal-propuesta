@@ -953,3 +953,11 @@ article.prod h3 a:hover{color:var(--red)}
 .phero .ba-wrap--page .ba__lbl{top:9%}.phero .ba-wrap--page .ba__lbl--l{left:4%}.phero .ba-wrap--page .ba__lbl--r{right:auto;left:60%}
 @media (max-width:900px){.phero .ba-wrap--page{justify-self:center;margin:10px auto -150px}.phero .ba-wrap--page .ba{width:min(280px,70vw);transform:rotateY(-14deg) rotateX(7deg) rotateZ(-6deg)}}
 @media (prefers-reduced-motion:reduce){.phero .ba-wrap--page .ba,.phero .ba-wrap--page .ba::after{animation:none}}
+/* Postipaketti: tyytyväinen asiakas – sydämet nousevat, kun paketti palaa */
+.post__hearts{position:absolute;left:24px;top:-6px;width:0;height:0;pointer-events:none;z-index:3}
+.post__hearts i{position:absolute;left:-13px;top:0;width:26px;height:26px;color:#ff4d63;filter:drop-shadow(0 4px 8px rgba(255,77,99,.45));opacity:0;transform:translate(0,0) scale(.3)}
+.post__hearts svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.anim.play .post__hearts i{animation:heartUp 1.7s cubic-bezier(.2,.7,.3,1) calc(5.45s + var(--d)) forwards}
+@keyframes heartUp{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1;transform:translate(calc(var(--x)*.4),-14px) scale(var(--s))}100%{opacity:0;transform:translate(var(--x),-90px) scale(calc(var(--s)*.9))}}
+.anim.play .post__node--a svg{animation:happy .6s cubic-bezier(.3,1.6,.5,1) 5.4s 1}
+@keyframes happy{50%{transform:scale(1.15);background:rgba(255,90,110,.25)}}

@@ -338,7 +338,8 @@ POST_ANIM = (f'<div class="anim anim--post" data-anim role="img" aria-label="Pak
   f'<div class="post__node post__node--b">{ic("box")}<b>Posti</b></div>'
   f'<div class="post__node post__node--c">{ic("store")}<b>iGlobal</b></div>'
   f'<div class="post__mover"><span class="post__pkg">{ic("box")}</span></div>'
-  f'<span class="post__done">{ic("check")}Korjattu</span></div>'
+  f'<span class="post__done">{ic("check")}Korjattu</span>'
+  '<span class="post__hearts">' + ''.join(f'<i style="--x:{x}px;--d:{d}s;--s:{sc}">{ic("heart")}</i>' for x, d, sc in [(-14, 0, 1), (10, .18, .8), (-2, .36, 1.15), (18, .55, .7), (-20, .72, .85)]) + '</span></div>'
   '<div class="post__legend"><span><i class="out"></i>1–3 arkipäivää</span><span><i class="back"></i>Palautus samana päivänä</span></div></div>')
 
 BA_PHONE = ('<div class="ba-wrap ba-wrap--page"><div class="ba" style="--pos:50%">'
