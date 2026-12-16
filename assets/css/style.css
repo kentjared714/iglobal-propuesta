@@ -601,7 +601,9 @@ a.gres:hover{background:var(--red-50)}
 .catnav button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:0;background:none;border-radius:10px;font:inherit;font-weight:500;color:var(--fg);cursor:pointer;text-align:left;transition:background .2s,color .2s}
 .catnav button span{font-size:.78rem;color:var(--gray-400);font-weight:600}
 .catnav button.top{font-weight:700;margin-top:6px}.catnav button.sub{padding-left:26px;font-size:.93rem}
-.catnav button:hover{background:var(--bg)}
+.catnav button{transition:background .25s,color .25s,box-shadow .3s,transform .3s var(--ease)}
+@media (hover:hover){.catnav button:hover{background:var(--surface);color:var(--red);transform:translateX(4px);box-shadow:0 0 0 1px rgba(224,56,36,.30),0 12px 26px -16px rgba(224,56,36,.55)}
+.catnav button:hover span{color:var(--red)}}
 .catnav button[aria-pressed="true"]{background:var(--red-50);color:var(--red)}.catnav button[aria-pressed="true"] span{color:var(--red)}
 .condf{display:grid;gap:8px}.condf .check{color:var(--fg)}
 .shopx__bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
@@ -780,4 +782,29 @@ article.prod h3 a:hover{color:var(--red)}
 :root:not([data-theme=light]) .cta-band,:root:not([data-theme=light]) .finder__card{background:radial-gradient(80% 120% at 0% 0%,rgba(224,56,36,.14),transparent 55%),var(--surface)}
 :root:not([data-theme=light]) .card,:root:not([data-theme=light]) .brand,:root:not([data-theme=light]) .prod,:root:not([data-theme=light]) .review,:root:not([data-theme=light]) .step,:root:not([data-theme=light]) .rating{transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
 :root:not([data-theme=light]) .card:hover,:root:not([data-theme=light]) .brand:hover,:root:not([data-theme=light]) .prod:hover,:root:not([data-theme=light]) .review:hover{border-color:rgba(255,110,80,.55);box-shadow:0 0 0 1px rgba(224,56,36,.30),0 22px 50px -22px rgba(224,56,36,.45)}
+}
+
+/* Kosketusnäytöt: kortti korostuu, kun se on näytön keskellä tai sitä napautetaan */
+@media (hover:none){
+.card.is-lit,.card.is-tap{transform:translateY(-6px);box-shadow:var(--sh);border-color:transparent}
+.card.is-lit .card__ic,.card.is-tap .card__ic{background:var(--red);color:#fff;transform:rotate(-6deg)}
+.brand.is-lit,.brand.is-tap{border-color:var(--red);transform:translateY(-4px);box-shadow:var(--sh)}
+.brand.is-lit::after,.brand.is-tap::after{opacity:.08;transform:scale(1)}
+.prod.is-lit,.prod.is-tap{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(35,31,32,.35);border-color:transparent}
+.prod.is-lit .prod__img img,.prod.is-tap .prod__img img{transform:scale(1.05)}
+}
+@media (hover:none){
+[data-theme=dark] .card.is-lit,[data-theme=dark] .card.is-tap,[data-theme=dark] .brand.is-lit,[data-theme=dark] .brand.is-tap,[data-theme=dark] .prod.is-lit,[data-theme=dark] .prod.is-tap,[data-theme=dark] .review.is-lit,[data-theme=dark] .review.is-tap{border-color:rgba(255,110,80,.55);box-shadow:0 0 0 1px rgba(224,56,36,.30),0 22px 50px -22px rgba(224,56,36,.45)}
+}
+@media (hover:none) and (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .card.is-lit,:root:not([data-theme=light]) .card.is-tap,:root:not([data-theme=light]) .brand.is-lit,:root:not([data-theme=light]) .brand.is-tap,:root:not([data-theme=light]) .prod.is-lit,:root:not([data-theme=light]) .prod.is-tap,:root:not([data-theme=light]) .review.is-lit,:root:not([data-theme=light]) .review.is-tap{border-color:rgba(255,110,80,.55);box-shadow:0 0 0 1px rgba(224,56,36,.30),0 22px 50px -22px rgba(224,56,36,.45)}
+}
+@media (hover:none) and (prefers-reduced-motion:reduce){.card.is-lit,.brand.is-lit,.prod.is-lit{transform:none}}
+@media (hover:hover){
+[data-theme=dark] .catnav button:hover{background:var(--surface-2);color:#fff;box-shadow:0 0 0 1px rgba(255,110,80,.55),0 14px 30px -16px rgba(224,56,36,.6)}
+[data-theme=dark] .catnav button:hover span{color:#ff9a8a}
+}
+@media (hover:hover) and (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .catnav button:hover{background:var(--surface-2);color:#fff;box-shadow:0 0 0 1px rgba(255,110,80,.55),0 14px 30px -16px rgba(224,56,36,.6)}
+:root:not([data-theme=light]) .catnav button:hover span{color:#ff9a8a}
 }

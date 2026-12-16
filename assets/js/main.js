@@ -17,6 +17,19 @@
   };
   const T = s => LANG === 'sv' ? (SVD[s] || String(s).replace(/-sarja$/, '-serien')) : s;
 
+  /* Kosketusnäytöt (puhelin, tabletti): kortti korostuu näytön keskellä ja napautettaessa */
+  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    const SEL = '.card,.brand,.prod,.review';
+    const io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('is-lit', en.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    const scan = () => document.querySelectorAll(SEL).forEach(el => { if (!el.dataset.lit) { el.dataset.lit = 1; io.observe(el); } });
+    scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('touchstart', e => {
+      const c = e.target.closest(SEL); if (!c) return;
+      document.querySelectorAll('.is-tap').forEach(x => x !== c && x.classList.remove('is-tap'));
+      c.classList.add('is-tap'); clearTimeout(c._tap); c._tap = setTimeout(() => c.classList.remove('is-tap'), 1600);
+    }, { passive: true });
+  }
+
   /* Teema: automaattinen (laitteen mukaan) → vaalea → tumma */
   const THEMES = ['auto', 'light', 'dark'];
   document.addEventListener('click', e => {
