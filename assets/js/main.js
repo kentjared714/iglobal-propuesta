@@ -124,6 +124,16 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(loop, 800);
   });
 
+  /* Hero: puhelin kallistuu hiiren mukaan (vain hiirellä) */
+  const heroBa = $('.hero .ba'), hero = $('.hero');
+  if (heroBa && hero && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      heroBa.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); heroBa.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('mouseleave', () => { heroBa.style.setProperty('--ry', '0deg'); heroBa.style.setProperty('--rx', '0deg'); });
+  }
+
   /* Carousel */
   $$('[data-carousel]').forEach(wrap => {
     const track = $('.reviews', wrap);
