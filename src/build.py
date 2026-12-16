@@ -206,9 +206,8 @@ __ALTERNATES__
 </main>
 {footer()}
 <script src="assets/js/prices.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/shop-data.js"></script>
-<script src="assets/js/shop.js"></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
 {extra_js}
 </body>
 </html>

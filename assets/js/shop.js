@@ -29,9 +29,18 @@ async function igLoadLive() {
   } catch (e) { clearTimeout(tm); console.warn('iGlobal Shop: Supabase ei vastaa, käytetään kopiota.', e); return null; }
 }
 
+const igLoadStatic = () => new Promise(res => {
+  if (window.IG_SHOP) return res(window.IG_SHOP);
+  const sc = document.createElement('script');
+  sc.src = (['sv', 'en'].includes(document.documentElement.lang) ? '../' : '') + 'assets/js/shop-data.js';
+  sc.onload = () => res(window.IG_SHOP); sc.onerror = () => res(null); document.head.append(sc);
+});
 (async () => {
-  const LIVE = await igLoadLive();
-  const D = LIVE || window.IG_SHOP; if (!D) return;
+  // Tuotetiedot ladataan vain sivuilla, jotka niitä tarvitsevat (kauppa, etusivun nosto tai ei-tyhjä ostoskori)
+  let cartLen = 0; try { cartLen = (JSON.parse(localStorage.getItem('ig_cart')) || []).length; } catch {}
+  const needs = document.querySelector('#shop-app, #kauppa') || cartLen;
+  const LIVE = needs ? await igLoadLive() : null;
+  const D = LIVE || (needs ? await igLoadStatic() : { cats: [], items: [], all: [] }); if (!D) return;
   if (!D.all) D.all = D.items;
   if (LIVE) D.items = D.all.filter(p => p.stock > 0);
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
