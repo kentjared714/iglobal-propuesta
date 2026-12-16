@@ -17,6 +17,17 @@
   };
   const T = s => LANG === 'sv' ? (SVD[s] || String(s).replace(/-sarja$/, '-serien')) : s;
 
+  /* Teema: automaattinen (laitteen mukaan) → vaalea → tumma */
+  const THEMES = ['auto', 'light', 'dark'];
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-theme-toggle]')) return;
+    const root = document.documentElement, cur = root.getAttribute('data-theme-pref') || 'auto';
+    const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+    root.setAttribute('data-theme-pref', next);
+    if (next === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+    try { next === 'auto' ? localStorage.removeItem('ig_theme') : localStorage.setItem('ig_theme', next); } catch {}
+  });
+
   /* Header shadow */
   const header = $('.header');
   const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 10);

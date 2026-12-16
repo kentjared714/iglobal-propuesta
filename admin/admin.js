@@ -42,6 +42,7 @@
     'Muutoshistoria': 'Ändringslogg', 'Kuka muutti mitä ja milloin.': 'Vem ändrade vad och när.', 'Hae nimellä tai käyttäjällä…': 'Sök på namn eller användare…',
     'Ei vielä muutoksia.': 'Inga ändringar ännu.', 'Verkkokauppa (asiakas)': 'Webbutiken (kund)', 'lisäsi': 'lade till', 'poisti': 'tog bort', 'muutti': 'ändrade',
     'Tuote': 'Produkt', 'Tilaus': 'Beställning', 'Näkyvyys': 'Synlighet', 'Logo': 'Logo',
+    'Teema': 'Tema', 'Automaattinen': 'Automatiskt', 'Vaalea': 'Ljust', 'Tumma': 'Mörkt',
     'Pakollinen': 'Obligatorisk', 'Avaa verkkokauppa': 'Öppna webbutiken', 'Ladataan…': 'Laddar…', 'Kuvan lataus epäonnistui': 'Bilduppladdningen misslyckades',
   };
   const FI = { pending: 'Uusi', paid: 'Maksettu', processing: 'Käsittelyssä', shipped: 'Lähetetty', completed: 'Valmis', cancelled: 'Peruttu',
@@ -93,7 +94,7 @@
   /* ---------- Kirjautuminen ---------- */
   function loginView(msg = '') {
     app.innerHTML = `<div class="login"><form class="login__card" novalidate>
-      <img src="../assets/img/logo.png" alt="iGlobal Solution" width="160" height="40">
+      <img class="logo-l" src="../assets/img/logo.png" alt="iGlobal Solution" width="160" height="40"><img class="logo-d" src="../assets/img/logo-white.png" alt="iGlobal Solution" width="160" height="40">
       <h1>${T('Hallintapaneeli')}</h1>
       ${msg ? `<p class="login__err">${esc(msg)}</p>` : ''}
       <label class="f"><span>${T('Sähköposti')}</span><input class="in" type="email" name="email" autocomplete="username" required></label>
@@ -110,7 +111,20 @@
     });
     f.email.focus();
   }
-  const langSwitch = () => `<div class="lang">${['fi', 'sv'].map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l === 'fi' ? 'Suomi' : 'Svenska'}</button>`).join('')}</div>`;
+  /* Teema: automaattinen → vaalea → tumma (sama asetus kuin verkkosivuilla) */
+  const THEMES = { auto: ['Automaattinen', '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>'],
+    light: ['Vaalea', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+    dark: ['Tumma', '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'] };
+  const themePref = () => document.documentElement.getAttribute('data-theme-pref') || 'auto';
+  const themeBtn = () => { const [t, i] = THEMES[themePref()]; return `<button type="button" class="theme" data-theme-toggle title="${T('Teema')}: ${T(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${i}</svg>${T(t)}</button>`; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const keys = Object.keys(THEMES), next = keys[(keys.indexOf(themePref()) + 1) % keys.length], root = document.documentElement;
+    root.setAttribute('data-theme-pref', next); next === 'auto' ? root.removeAttribute('data-theme') : root.setAttribute('data-theme', next);
+    try { next === 'auto' ? localStorage.removeItem('ig_theme') : localStorage.setItem('ig_theme', next); } catch {}
+    b.outerHTML = themeBtn();
+  });
+  const langSwitch = () => `<div class="lang">${['fi', 'sv'].map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l === 'fi' ? 'Suomi' : 'Svenska'}</button>`).join('')}${themeBtn()}</div>`;
   document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b) return; lang = b.dataset.lang; localStorage.setItem('ig_admin_lang', lang); document.documentElement.lang = lang; st.user ? shell() : loginView(); });
   document.documentElement.lang = lang;
 
@@ -119,7 +133,7 @@
     if (!st.user) return loginView();
     const { data: ok, error } = await sb.rpc('is_staff');
     if (error || !ok) {
-      app.innerHTML = `<div class="login"><div class="login__card"><img src="../assets/img/logo.png" alt="" width="160" height="40"><h1>${T('Ei käyttöoikeutta')}</h1><p>${T('Tililläsi ei ole oikeuksia hallintapaneeliin. Pyydä omistajaa lisäämään sinut.')}</p><button class="b" data-logout>${T('Kirjaudu ulos')}</button></div></div>`;
+      app.innerHTML = `<div class="login"><div class="login__card"><img class="logo-l" src="../assets/img/logo.png" alt="" width="160" height="40"><img class="logo-d" src="../assets/img/logo-white.png" alt="" width="160" height="40"><h1>${T('Ei käyttöoikeutta')}</h1><p>${T('Tililläsi ei ole oikeuksia hallintapaneeliin. Pyydä omistajaa lisäämään sinut.')}</p><button class="b" data-logout>${T('Kirjaudu ulos')}</button></div></div>`;
       return;
     }
     app.innerHTML = `<div class="boot">${T('Ladataan…')}</div>`;

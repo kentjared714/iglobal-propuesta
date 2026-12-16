@@ -65,6 +65,11 @@ def ic(n, cls=''):
 ARR = ic('arrow', 'arr')
 
 # ---------- Layout ----------
+THEME_BTN = ('<button class="theme-btn" type="button" data-theme-toggle aria-label="Vaihda teema" title="Vaihda teema">'
+  '<span class="t-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg> Auto</span>'
+  '<span class="t-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Vaalea</span>'
+  '<span class="t-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Tumma</span></button>')
+THEME_JS = "<script>(function(){var t;try{t=localStorage.getItem('ig_theme')}catch(e){}var d=document.documentElement;d.setAttribute('data-theme-pref',t||'auto');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)})()</script>"
 NAV = [('index.html', 'Etusivu'), ('huolto.html', 'Huolto'), ('tietokoneiden-huolto.html', 'PC/MAC huolto'),
        ('postipalvelu.html', 'Postipalvelu'), ('kauppa.html', 'Verkkokauppa'), ('tietoa-meista.html', 'Tietoa meistä'), ('ota-yhteytta.html', 'Ota yhteyttä')]
 
@@ -83,11 +88,12 @@ def header(cur):
   <div class="topbar__right">
     <span class="status" data-status><i></i><span>ma–pe 10–17</span></span>
     <a class="fb" href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{ic('fb')}</a>
+    {THEME_BTN}
     <a class="lang" href="__LANGHREF__" hreflang="sv" lang="sv"><img src="assets/img/sv.svg" alt="" width="16" height="10">Svenska</a>
   </div>
 </div></div>
 <header class="header"><div class="container">
-  <a class="logo" href="index.html" aria-label="iGlobal Solution – etusivu"><img src="assets/img/logo.png" alt="iGlobal Solution" width="160" height="40"></a>
+  <a class="logo" href="index.html" aria-label="iGlobal Solution – etusivu"><img class="logo-l" src="assets/img/logo.png" alt="iGlobal Solution" width="160" height="40"><img class="logo-d" src="assets/img/logo-white.png" alt="iGlobal Solution" width="160" height="40"></a>
   <nav class="nav" aria-label="Päävalikko">
     <a href="index.html"{cls('index.html')}>Etusivu</a>
     <div class="nav__drop{huolto_cur}">
@@ -116,7 +122,7 @@ def header(cur):
 <div class="drawer" id="drawer" aria-hidden="false">
   <div class="drawer__bg" data-drawer-close></div>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Valikko">
-    <div class="drawer__head"><img src="assets/img/logo.png" alt="iGlobal Solution"><button class="icon-btn" data-drawer-close aria-label="Sulje valikko">{ic('x')}</button></div>
+    <div class="drawer__head"><img class="logo-l" src="assets/img/logo.png" alt="iGlobal Solution"><img class="logo-d" src="assets/img/logo-white.png" alt="iGlobal Solution"><button class="icon-btn" data-drawer-close aria-label="Sulje valikko">{ic('x')}</button></div>
     <nav>
       <a href="index.html">Etusivu</a>
       <details><summary>Huolto {ic('down')}</summary><div><a href="huolto.html"><b>Kaikki</b></a>{drawer_brands}<a href="tietokoneiden-huolto.html">PC/MAC huolto</a></div></details>
@@ -130,6 +136,7 @@ def header(cur):
       <a class="btn btn--ghost-dark" href="{MOBILE_TEL}">{ic('phone')} {MOBILE}</a>
       <a class="btn btn--ghost-dark" href="mailto:{EMAIL}">{ic('mail')} {EMAIL}</a>
       <a class="btn btn--ghost-dark" href="{MAPS}" target="_blank" rel="noopener">{ic('pin')} Vieraile meillä</a>
+      {THEME_BTN}
     </div>
   </div>
 </div>'''
@@ -178,6 +185,8 @@ def page(fname, title, desc, body, cur=None, extra_js=''):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E03824">
+<meta name="color-scheme" content="light dark">
+{THEME_JS}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="assets/img/iGlobal-Solution-yritys-1.jpg">
 <link rel="alternate" hreflang="fi" href="{fname}"><link rel="alternate" hreflang="sv" href="sv/{fname}">
 <link rel="icon" href="assets/img/cropped-favicon2-192x192.png" sizes="192x192">
@@ -528,7 +537,7 @@ def build_brand(b):
              ('zap', 'Nopea ja tehokas palvelu', 'Nykyään älypuhelin on asia, jota ilman ei halua olla erityisen pitkän aikaa. Pyrimme palvelemaan asiakkaitamme aina mahdollisimman nopeasti ja tehokkaasti, lyhyellä odotusajalla – jopa ilman ennakkovarausta.'),
              ('search', 'Jatkuva markkinoiden seuraus', 'Seuraamme jatkuvasti alan kehitystä: tulevia puhelinmalleja, eri mallien tyypillisiä ongelma-alueita ja korkealaatuisten varaosien saatavuutta.')]
     fcards = ''.join(f'<div class="card reveal reveal-d{i}"><div class="card__ic">{ic(icn)}</div><h3>{t.capitalize() if t.isupper() else t}</h3><p>{p}</p></div>' for i, (icn, t, p) in enumerate(feats))
-    others = ''.join(f'<a class="chip" style="background:#fff;border:1px solid var(--line)" href="huolto-{o}.html">{PRICES[o]["name"]}</a>' for o in ORDER if o != b)
+    others = ''.join(f'<a class="chip" style="background:var(--surface);border:1px solid var(--line)" href="huolto-{o}.html">{PRICES[o]["name"]}</a>' for o in ORDER if o != b)
     body = phero([('huolto.html', 'Huolto'), (None, name)], 'Huolto ja korjaus', f'{name} huolto ja korjaus Pietarsaaressa',
                  f'Laadukkaat varaosat, 12 kk takuu ja korjaus usein jo saman päivän aikana – ilman ajanvarausta. {nmodels(b)} mallia hinnastossa.',
                  img=img, chips=[('zap', 'Usein valmis tunnissa'), ('shield', '12 kk takuu'), ('search', 'Ilmainen vianselvitys')],

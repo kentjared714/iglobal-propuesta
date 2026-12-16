@@ -3,6 +3,10 @@ Exakta strängar i SV; mönster i RULES. Egennamn, varumärken och siffror lämn
 import re
 
 SV = {
+    'Vaihda teema': 'Byt tema',
+    'Vaalea': 'Ljust',
+    'Tumma': 'Mörkt',
+    'Auto': 'Auto',
     'Esittelyversio:': 'Demoversion:',
     'Kaikki tietokoneet': 'Alla datorer',
     'Kassa': 'Kassa',
