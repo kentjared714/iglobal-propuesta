@@ -761,3 +761,23 @@ article.prod h3 a:hover{color:var(--red)}
 :root:not([data-theme=light]) .footer{background:#161213;border-top:1px solid #2e2728}:root:not([data-theme=light]) .topbar{background:#120f10}
 :root:not([data-theme=light]) .brand-ph{background:linear-gradient(135deg,#2b2425,#4a1c14)}
 }
+
+/* Tumma teema: harmaammat kortit, hillitty punainen hehku, reunan hehku hoverissa */
+:root[data-theme=dark]{--surface:#221c1d;--surface-2:#2b2425;--zebra:#262021;--line:#3a3233}
+[data-theme=dark] .section--white{background:#141112}
+[data-theme=dark] .hero,[data-theme=dark] .phero{background:radial-gradient(70% 80% at 88% 8%,rgba(224,56,36,.30) 0%,rgba(224,56,36,.08) 40%,transparent 65%),linear-gradient(180deg,#221b1c,#181314)}
+[data-theme=dark] .section--dark{background:radial-gradient(60% 120% at 50% 0%,rgba(224,56,36,.16),transparent 70%),linear-gradient(180deg,#261f20,#1d1718)}
+[data-theme=dark] .shop,[data-theme=dark] .calc,[data-theme=dark] .finder__result,[data-theme=dark] .code-box{background:radial-gradient(90% 90% at 100% 0%,rgba(224,56,36,.20),transparent 60%),#272021}
+[data-theme=dark] .cta-band,[data-theme=dark] .finder__card{background:radial-gradient(80% 120% at 0% 0%,rgba(224,56,36,.14),transparent 55%),var(--surface)}
+[data-theme=dark] .card,[data-theme=dark] .brand,[data-theme=dark] .prod,[data-theme=dark] .review,[data-theme=dark] .step,[data-theme=dark] .rating{transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
+[data-theme=dark] .card:hover,[data-theme=dark] .brand:hover,[data-theme=dark] .prod:hover,[data-theme=dark] .review:hover{border-color:rgba(255,110,80,.55);box-shadow:0 0 0 1px rgba(224,56,36,.30),0 22px 50px -22px rgba(224,56,36,.45)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--surface:#221c1d;--surface-2:#2b2425;--zebra:#262021;--line:#3a3233}
+:root:not([data-theme=light]) .section--white{background:#141112}
+:root:not([data-theme=light]) .hero,:root:not([data-theme=light]) .phero{background:radial-gradient(70% 80% at 88% 8%,rgba(224,56,36,.30) 0%,rgba(224,56,36,.08) 40%,transparent 65%),linear-gradient(180deg,#221b1c,#181314)}
+:root:not([data-theme=light]) .section--dark{background:radial-gradient(60% 120% at 50% 0%,rgba(224,56,36,.16),transparent 70%),linear-gradient(180deg,#261f20,#1d1718)}
+:root:not([data-theme=light]) .shop,:root:not([data-theme=light]) .calc,:root:not([data-theme=light]) .finder__result,:root:not([data-theme=light]) .code-box{background:radial-gradient(90% 90% at 100% 0%,rgba(224,56,36,.20),transparent 60%),#272021}
+:root:not([data-theme=light]) .cta-band,:root:not([data-theme=light]) .finder__card{background:radial-gradient(80% 120% at 0% 0%,rgba(224,56,36,.14),transparent 55%),var(--surface)}
+:root:not([data-theme=light]) .card,:root:not([data-theme=light]) .brand,:root:not([data-theme=light]) .prod,:root:not([data-theme=light]) .review,:root:not([data-theme=light]) .step,:root:not([data-theme=light]) .rating{transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
+:root:not([data-theme=light]) .card:hover,:root:not([data-theme=light]) .brand:hover,:root:not([data-theme=light]) .prod:hover,:root:not([data-theme=light]) .review:hover{border-color:rgba(255,110,80,.55);box-shadow:0 0 0 1px rgba(224,56,36,.30),0 22px 50px -22px rgba(224,56,36,.45)}
+}
