@@ -832,20 +832,28 @@ article.prod h3 a:hover{color:var(--red)}
 
 /* ===== Hero: puhelin 3D-kulmassa, isompi ja rajattu ===== */
 .hero .ba-wrap{perspective:1700px;justify-self:end;margin:-40px -40px -260px 0;z-index:1}
-.hero .ba{width:min(520px,44vw);--ry:0deg;--rx:0deg;transform:rotateY(calc(-26deg + var(--ry))) rotateX(calc(12deg + var(--rx))) rotateZ(-11deg);transform-origin:50% 40%;transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(-50px 70px 70px rgba(0,0,0,.6)) drop-shadow(0 0 70px rgba(224,56,36,.28));animation:phoneIn 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero .ba{width:min(520px,44vw);transform:rotateY(-26deg) rotateX(12deg) rotateZ(-11deg);transform-origin:50% 40%;filter:none;will-change:transform;animation:phoneIn 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero .ba-wrap::before{content:"";position:absolute;left:-10%;right:0;top:25%;bottom:-5%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent),radial-gradient(closest-side,rgba(224,56,36,.25),transparent 80%);transform:translate(-8%,6%) rotate(-11deg);pointer-events:none}
 @keyframes phoneIn{from{opacity:0;transform:translate3d(160px,60px,0) rotateY(-55deg) rotateX(22deg) rotateZ(-16deg)}}
-.hero .ba::after{content:"";position:absolute;inset:2.5% 5%;border-radius:12% / 6%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 47%,rgba(255,255,255,.04) 53%,transparent 60%);background-size:260% 100%;mix-blend-mode:screen;animation:sheen 7s ease-in-out 1.6s infinite}
+.hero .ba::after{content:"";position:absolute;inset:2.5% 5%;border-radius:12% / 6%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 47%,rgba(255,255,255,.04) 53%,transparent 60%);background-size:260% 100%;animation:sheen 7s ease-in-out 1.6s infinite}
 @keyframes sheen{0%,55%{background-position:140% 0}100%{background-position:-40% 0}}
 .hero .ba__handle{width:3px;background:linear-gradient(#fff,#ffd9cf 50%,#fff);box-shadow:0 0 14px rgba(255,255,255,.9),0 0 46px rgba(255,120,80,.85)}
-.hero .ba__handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:140px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,130,90,.32),transparent);filter:blur(10px);pointer-events:none}
+.hero .ba__handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:140px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,130,90,.28),transparent);pointer-events:none}
 .hero .ba__lbl{top:9%}.hero .ba__lbl--l{left:4%}.hero .ba__lbl--r{right:auto;left:62%}
 .hero .float-card{z-index:2}
 .hero .float-card--1{left:-20%;bottom:36%}
 .hero .float-card--2{right:auto;left:-14%;top:30%}
 @media (max-width:1000px){
   .hero .ba-wrap{justify-self:center;margin:0 auto -200px}
-  .hero .ba{width:min(380px,80vw);transform:rotateY(calc(-16deg + var(--ry))) rotateX(calc(8deg + var(--rx))) rotateZ(-7deg)}
+  .hero .ba{width:min(380px,80vw);transform:rotateY(-16deg) rotateX(8deg) rotateZ(-7deg)}
   .hero .float-card--1{left:-36%;bottom:40%}.hero .float-card--2{left:-30%;top:18%}
 }
 @media (prefers-reduced-motion:reduce){.hero .ba,.hero .ba::after{animation:none}}
 @media (max-width:620px){.hero .float-card{display:none}}
+/* Mobiili: estä vaakasuuntainen ylivuoto kaupan sivupalkissa */
+@media (max-width:900px){.shopx{grid-template-columns:minmax(0,1fr)}.shopx__side,.shopx__main,.shopx__group{min-width:0}.catnav{max-width:100vw}}
+@media (max-width:900px){.hero .container,.phero .container,.grid-2,.cols-2,.visit,.shop{grid-template-columns:minmax(0,1fr)}.hero .container>*,.grid-2>*{min-width:0}}
+@media (max-width:420px){.code-box{flex-wrap:wrap}.code-box>*{min-width:0}.hero .ba-wrap{max-width:100%}}
+.tabs{max-width:100%}
+@media (max-width:420px){.tabs{display:flex}.tabs button{flex:1;padding-inline:10px;font-size:.86rem;justify-content:center;white-space:nowrap}.form-grid{grid-template-columns:minmax(0,1fr)}.form-grid>*,.form-card{min-width:0}.field label{overflow-wrap:anywhere}}
+@media (max-width:420px){.btn{white-space:normal;text-align:center}.form-card .btn{width:100%;justify-content:center}}

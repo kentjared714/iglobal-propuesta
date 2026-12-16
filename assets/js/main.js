@@ -118,21 +118,13 @@
     const r = $('input', ba);
     const set = v => ba.style.setProperty('--pos', v + '%');
     r.addEventListener('input', () => set(r.value));
-    let auto = true, t = 0;
-    const loop = () => { if (!auto) return; t += .012; const v = 50 + Math.sin(t) * 28; r.value = v; set(v); requestAnimationFrame(loop); };
+    let auto = true, t = 0, vis = true, raf = 0;
+    const loop = () => { raf = 0; if (!auto || !vis) return; t += .012; const v = 50 + Math.sin(t) * 28; r.value = v; set(v.toFixed(1)); raf = requestAnimationFrame(loop); };
     ['pointerdown', 'focus', 'keydown'].forEach(ev => r.addEventListener(ev, () => auto = false));
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(loop, 800);
+    // Animaatio pysähtyy, kun puhelin ei ole näkyvissä (kevyempi sivu)
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && auto && !raf) raf = requestAnimationFrame(loop); }).observe(ba);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { if (!raf) raf = requestAnimationFrame(loop); }, 800);
   });
-
-  /* Hero: puhelin kallistuu hiiren mukaan (vain hiirellä) */
-  const heroBa = $('.hero .ba'), hero = $('.hero');
-  if (heroBa && hero && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hero.addEventListener('mousemove', e => {
-      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      heroBa.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); heroBa.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
-    });
-    hero.addEventListener('mouseleave', () => { heroBa.style.setProperty('--ry', '0deg'); heroBa.style.setProperty('--rx', '0deg'); });
-  }
 
   /* Carousel */
   $$('[data-carousel]').forEach(wrap => {
