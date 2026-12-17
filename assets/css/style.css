@@ -1080,3 +1080,5 @@ main > .hero:first-child,main > .phero:first-child{margin-top:-86px;padding-top:
 :root:not([data-theme=light]) .drawer__panel{border-color:rgba(255,255,255,.08);box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
 :root:not([data-theme=light]) .drawer__head .icon-btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 }
+/* Sama ruudukkotausta kuin etusivulla myös animaatiosivujen otsikoissa (puhelinhuolto, PC/MAC, postipalvelu) */
+.phero:has(.anim,.ba-wrap--page)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
