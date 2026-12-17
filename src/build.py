@@ -364,15 +364,8 @@ def build_index():
       <div><b>0 €</b><span>vianselvitys</span></div>
     </div>
   </div>
-  <div class="ba-wrap">
-    <div class="ba" style="--pos:50%">
-      <img src="assets/img/front1-512x1024.webp" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">
-      <img class="ba__after" src="assets/img/front2-512x1024.webp" alt="Korjattu puhelimen näyttö" width="512" height="1024">
-      <span class="ba__sheen" aria-hidden="true"><i></i></span>
-      <div class="ba__handle"></div>
-      <span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Vertaa ennen ja jälkeen">
-    </div>
+  <div class="hero-3d">
+    <video class="hero-3d__vid" src="assets/video/hero-phone.mp4" poster="assets/img/hero-phone-poster.jpg" width="640" height="640" muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="float-card float-card--1"><span class="ic">{ic('zap')}</span><div><b>Valmis ~1 h</b>Drop-off korjaukset</div></div>
     <div class="float-card float-card--2"><span class="ic">{ic('shield')}</span><div><b>12 kk takuu</b>Laatuvaraosat</div></div>
   </div>
@@ -818,7 +811,7 @@ def to_lang(out, fname, lang):
         return f'{k}="{html.escape(t)}"' if t is not None else m.group(0)
     s = re.sub(r'\b(' + '|'.join(SV_ATTRS) + r')="([^"]*)"', attr, s)
     s = s.replace('<html lang="fi">', f'<html lang="{lang}">')
-    s = re.sub(r'(src|href|content)="assets/', r'\1="../assets/', s)
+    s = re.sub(r'(src|href|content|poster)="assets/', r'\1="../assets/', s)
     s = s.replace('href="https://fonts', 'href="https://fonts')
     def back(m):
         sc = scripts[int(m.group(1))]
