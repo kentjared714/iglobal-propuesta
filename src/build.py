@@ -7,6 +7,11 @@ from sv import tr as sv_tr
 from en import tr as en_tr
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def ver(rel):
+    """Cache-busting: hash corto del archivo (GitHub Pages cachea 10 min)."""
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
 PRICES = json.loads(re.search(r'window\.IG_PRICES=(.*);', (ROOT / 'assets/js/prices.js').read_text()).group(1))
 esc = html.escape
 
@@ -194,7 +199,7 @@ __ALTERNATES__
 <link rel="apple-touch-icon" href="assets/img/cropped-favicon2-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ver('assets/css/style.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -205,9 +210,9 @@ __ALTERNATES__
 {body}
 </main>
 {footer()}
-<script src="assets/js/prices.js"></script>
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/shop.js" defer></script>
+<script src="assets/js/prices.js?v={ver('assets/js/prices.js')}"></script>
+<script src="assets/js/main.js?v={ver('assets/js/main.js')}" defer></script>
+<script src="assets/js/shop.js?v={ver('assets/js/shop.js')}" defer></script>
 {extra_js}
 </body>
 </html>
@@ -365,7 +370,7 @@ def build_index():
     </div>
   </div>
   <div class="hero-3d">
-    <video class="hero-3d__vid" src="assets/video/hero-phone.mp4" poster="assets/img/hero-phone-poster.jpg" width="640" height="640" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video class="hero-3d__vid" src="assets/video/hero-phone.mp4?v={ver('assets/video/hero-phone.mp4')}" poster="assets/img/hero-phone-poster.jpg" width="640" height="640" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-hidden="true"></video>
     <div class="float-card float-card--1"><span class="ic">{ic('zap')}</span><div><b>Valmis ~1 h</b>Drop-off korjaukset</div></div>
     <div class="float-card float-card--2"><span class="ic">{ic('shield')}</span><div><b>12 kk takuu</b>Laatuvaraosat</div></div>
   </div>
