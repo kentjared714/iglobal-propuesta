@@ -342,8 +342,8 @@ POST_ANIM = (f'<div class="anim anim--post" data-anim role="img" aria-label="Pak
   '<div class="post__legend"><span><i class="out"></i>1–3 arkipäivää</span><span><i class="back"></i>Palautus samana päivänä</span></div></div>')
 
 BA_PHONE = ('<div class="ba-wrap ba-wrap--page"><div class="ba" style="--pos:50%">'
-  '<img src="assets/img/front1-512x1024.webp" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">'
-  '<img class="ba__after" src="assets/img/front2-512x1024.webp" alt="Korjattu puhelimen näyttö" width="512" height="1024">'
+  '<img src="assets/img/phone-broken.svg" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">'
+  '<img class="ba__after" src="assets/img/phone-fixed.svg" alt="Korjattu puhelimen näyttö" width="512" height="1024">'
   '<span class="ba__sheen" aria-hidden="true"><i></i></span><div class="ba__handle"></div><span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>'
   '<input type="range" min="0" max="100" value="50" aria-label="Vertaa ennen ja jälkeen"></div></div>')
 
@@ -366,8 +366,8 @@ def build_index():
   </div>
   <div class="ba-wrap">
     <div class="ba" style="--pos:50%">
-      <img src="assets/img/front1-512x1024.webp" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">
-      <img class="ba__after" src="assets/img/front2-512x1024.webp" alt="Korjattu puhelimen näyttö" width="512" height="1024">
+      <img src="assets/img/phone-broken.svg" alt="Rikkinäinen puhelimen näyttö" width="512" height="1024">
+      <img class="ba__after" src="assets/img/phone-fixed.svg" alt="Korjattu puhelimen näyttö" width="512" height="1024">
       <span class="ba__sheen" aria-hidden="true"><i></i></span>
       <div class="ba__handle"></div>
       <span class="ba__lbl ba__lbl--l">Ennen</span><span class="ba__lbl ba__lbl--r">Jälkeen</span>
@@ -461,7 +461,7 @@ def build_index():
     </div>
     <div class="shop__vis">
       <div class="ribbon"><b>Klo 14 mennessä</b><br>lähtee samana päivänä</div>
-      <img src="assets/img/front2-512x1024.webp" alt="" loading="lazy" width="512" height="1024"><img src="assets/img/front2-512x1024.webp" alt="" loading="lazy" width="512" height="1024">
+      <img src="assets/img/phone-fixed.svg" alt="" loading="lazy" width="512" height="1024"><img src="assets/img/phone-fixed.svg" alt="" loading="lazy" width="512" height="1024">
     </div>
   </div>
 </div></section>
