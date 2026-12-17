@@ -93,7 +93,8 @@ PENDIENTE.md         Lista de pendientes / ideas
 - Portada: escaparate con los 8 móviles más nuevos (en vivo).
 
 ### Panel de administración (`/admin/`)
-- Login Supabase Auth (email + contraseña). Idiomas **Suomi / Svenska / English** + tema.
+- Login Supabase Auth (email + contraseña) + **verificación en dos pasos obligatoria (TOTP)**: la primera vez muestra QR para registrar la app (Google/Microsoft Authenticator); después pide el código de 6 dígitos en cada login. `is_staff()`/`is_owner()` exigen `aal2`, así que sin el código la base de datos no deja leer pedidos ni modificar nada. Si el dueño pierde el móvil: `delete from auth.mfa_factors where user_id = (select id from auth.users where email = '...')` y vuelve a registrar.
+- Idiomas **Suomi / Svenska / English** + tema.
 - Secciones: **Tuotteet** (lista, filtros, crear/editar con nombre FI/SV, descripción FI/SV, specs FI/SV «Nombre: valor», estado, categoría, marca, precio/oferta/IVA, stock, fotos a Storage), **Kategoriat & merkit**, **Varasto** (+/−), **Tilaukset** (estados, detalle; «Peruttu» devuelve stock), **edición en bloque** (stock fijo/±, precio ±%, descuento %, quitar descuento, mostrar/ocultar), **Muutoshistoria** (historial quién/qué/cuándo, solo dueño).
 - Contador del menú «Varasto» = productos agotados.
 
@@ -109,7 +110,7 @@ PENDIENTE.md         Lista de pendientes / ideas
 - **RLS:** visitantes leen solo productos/categorías activos, marcas e imágenes; escribir solo `staff`; pedidos solo `staff`; historial solo `owner`. Storage bucket `product-images` (lectura pública, escritura staff).
 - **Datos:** 82 productos importados de iglobalshop.fi (12 categorías, 4 marcas). Imágenes = URLs de GitHub Pages. Accesorios con **stock provisional 10** (ajustar con datos reales).
 - **Usuarios:** solo la cuenta del usuario como **owner** (creada por él en Authentication → Users).
-- **Pruebas con usuario temporal:** crear `qa-test@iglobal.invalid` por SQL (auth.users + auth.identities + staff), probar y **borrarlo después** (y limpiar datos/pedidos/historial de prueba; reiniciar `order_number` si hace falta). Nunca usar la contraseña del usuario.
+- **Pruebas con usuario temporal:** como el panel exige 2FA, la prueba lee la clave del QR y genera el código con `pyotp`; el entorno cambia de IP entre peticiones → el panel reintenta `mfa_ip_address_mismatch` hasta 4 veces. Para repetir el registro, borrar sus filas de `auth.mfa_factors`. Crear `qa-test@iglobal.invalid` por SQL (auth.users + auth.identities + staff), probar y **borrarlo después** (y limpiar datos/pedidos/historial de prueba; reiniciar `order_number` si hace falta). Nunca usar la contraseña del usuario.
 
 ---
 
@@ -137,9 +138,10 @@ PENDIENTE.md         Lista de pendientes / ideas
 ## 8. Pendiente / ideas (ver también PENDIENTE.md)
 
 - **Foto real** de un iPhone moderno roto/reparado (de Ken) para modernizar la animación del teléfono.
+- Activar «Leaked password protection» en Supabase (Auth → Passwords): requiere plan Pro.
 - Pago real (cuentas de Ken: Klarna / PayPal / Trustly) y correos de confirmación de pedidos.
 - Stock real de accesorios.
-- Panel fase 2 (cuando Ken lo pida): atributos dinámicos por categoría, resumen de ventas del día, importar/exportar CSV, verificación en dos pasos, ruta del panel menos obvia.
+- Panel fase 2 (cuando Ken lo pida): atributos dinámicos por categoría, resumen de ventas del día, importar/exportar CSV, ruta del panel menos obvia.
 - Redondeo de precios con descuento (el usuario dijo que no importa por ahora).
 - Programa de caja interno (TPV, «iGlobal Kassa») – idea para después, si Ken acepta.
 - Posible: dominio propio, conectar con su WooCommerce, decidir camino 1/2/3 con Ken.

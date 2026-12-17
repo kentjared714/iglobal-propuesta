@@ -11,7 +11,7 @@ Criterio: moderno, serio y profesional; sin saturar (no aplicar todo con la mism
 
 ## Otras ideas anotadas
 - Panel: redondeo de precios con descuento – el usuario dijo que no importa por ahora.
-- Panel fase 2: atributos dinámicos (campos propios por categoría), resumen de ventas, CSV, verificación en dos pasos.
+- Panel fase 2: atributos dinámicos (campos propios por categoría), resumen de ventas, CSV. (✅ verificación en dos pasos hecha)
 - Tienda: pago real (Klarna/PayPal/Trustly del dueño) y correos de confirmación.
 - Stock de accesorios: 10 uds. provisionales, ajustar con datos reales.
 
