@@ -75,11 +75,13 @@ async function order(b: any) {
   const no = Number(b.order_number), email = clip(b.email, 200);
   if (!no || !isEmail(email)) return { ok: false, error: 'INVALID', status: 400 };
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-  const { data: o } = await sb.from('orders').select('*, order_items(*)').eq('order_number', no).eq('customer_email', email)
+  const { data: o, error: oe } = await sb.from('orders').select('*, order_items(*)').eq('order_number', no).eq('customer_email', email)
     .is('notified_at', null).gte('created_at', since).maybeSingle();
+  if (oe) throw oe;
   if (!o) return { ok: true }; // jo ilmoitettu, vanha tai väärä → ei mitään
   // Merkitään ensin, jotta sama tilaus ei lähde kahdesti.
-  const { data: claimed } = await sb.from('orders').update({ notified_at: new Date().toISOString() }).eq('id', o.id).is('notified_at', null).select('id');
+  const { data: claimed, error: ce } = await sb.from('orders').update({ notified_at: new Date().toISOString() }).eq('id', o.id).is('notified_at', null).select('id');
+  if (ce) throw ce;
   if (!claimed?.length) return { ok: true };
   const items = o.order_items.map((i: any) => `<tr><td style="padding:6px 0">${esc(i.quantity)} × ${esc(i.product_name)}</td><td style="padding:6px 0;text-align:right">${eur(i.unit_price * i.quantity)}</td></tr>`).join('');
   const addr = o.shipping_address ? `${o.shipping_address.street}, ${o.shipping_address.zip} ${o.shipping_address.city}` : '–';
