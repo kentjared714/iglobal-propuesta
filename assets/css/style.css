@@ -1088,3 +1088,10 @@ main > .hero:first-child,main > .phero:first-child{margin-top:-86px;padding-top:
 .form-ok .ok-mail{display:none}
 .form-ok.via-mail .ok-api{display:none}
 .form-ok.via-mail .ok-mail{display:block}
+
+/* Puhelinhuolto: teléfono centrado en su columna y algo más grande (solo escritorio) */
+@media (min-width:901px){
+  .phero__img:has(.ba){justify-self:stretch;display:grid;place-items:center}
+  .phero .ba-wrap--page{justify-self:center;margin:-30px auto -110px;left:-18px}
+  .phero .ba-wrap--page .ba{width:min(370px,28vw)}
+}
