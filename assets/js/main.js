@@ -122,21 +122,6 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => cio && cio.observe(el));
 
-  /* Hero 3D video: plays only while visible; poster only with reduced motion */
-  $$('.hero-3d').forEach(w => {
-    const v = $('video', w);
-    w.classList.add('on');
-    if (!v) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.pause(); return; }
-    v.muted = true; v.defaultMuted = true;
-    let vis = true;
-    // iOS low-power mode / strict autoplay: retry on the first touch or click
-    const kick = () => { if (vis && v.paused) play(); };
-    const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => { ['touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, kick, { once: true, passive: true })); }); };
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; vis ? play() : v.pause(); }, { threshold: .15 }).observe(w);
-    else play();
-  });
-
   /* Before / after slider */
   $$('.ba').forEach(ba => {
     const r = $('input', ba);

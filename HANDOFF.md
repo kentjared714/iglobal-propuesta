@@ -128,11 +128,7 @@ PENDIENTE.md         Lista de pendientes / ideas
 - Plan gratis de Spline: marca de agua en exportación web, sin créditos IA, 20 llamadas/día al MCP.
 - **MCP de Spline ya conectado en el Claude Code del Mac del usuario** (Spline Desktop, versión Intel). Solo funciona en sesiones que corren en su Mac (terminal `claude` o Remote Control), no en la nube. Mantener Spline abierto con la escena.
 
-- **Estado (17.12.2026):** escena «móvil en despiece» (estilo iPhone 18 Pro Max: meseta de cámara de lado a lado, 3 lentes) en un archivo Spline nuevo; grupos `Phone` > `Display/Frame/Battery/Board/Back`, timeline `Explode` (6 s, bucle), cámara `Camera`, softboxes de estudio. Render del usuario `~/Downloads/iphone18.mp4` (800×800) → recortado con Swift/AVFoundation (sin ffmpeg) a `assets/video/hero-phone.mp4` (640×640, ~0,68 MB) + póster `assets/img/hero-phone-poster.jpg`.
-- **Portada:** `.hero-3d` sustituye al antes/después (este sigue en Puhelinhuolto); vídeo muted/loop/playsinline, bordes con `mask-image`, se pausa fuera de pantalla (main.js), con «reducir movimiento» solo póster.
-- **Pendiente:** el render tiene la trasera en dos colores (naranja + panel granate; el cambio a Burgundy `#7a2232` no se aplicó a `Back Glass`/`Back Plateau`), `Softbox Rim` sale en cuadro, móvil pequeño en el render → recolocar cámara, redondear cantos, re-renderizar a 1000–1200 px y sustituir el MP4.
-- **Volver atrás:** la versión anterior a este cambio es el commit `eed150f` (tag `antes-video-portada`). Para revertir: `git revert <commit del vídeo>` y push.
-- Gotcha: en el Mac, `AVAssetWriter` escribiendo dentro del repo deja un archivo `.sb-…` y el MP4 vacío (sandbox); escribir en el scratchpad y copiar.
+- **17.12.2026 – vídeo en portada probado y retirado:** se publicó el vídeo 3D del despiece en la cabecera (commits `476581b`, `4fc7419`) y el usuario pidió volver al antes/después porque el resultado «no es tan impresionante». Revertido; la escena sigue en Spline y el MP4 está en el historial de git. Se mantiene el cache-busting `?v=hash` en CSS/JS (función `ver()` en build.py).
 
 ## 6. Información de la tienda original (para el futuro)
 

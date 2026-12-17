@@ -1088,15 +1088,3 @@ main > .hero:first-child,main > .phero:first-child{margin-top:-86px;padding-top:
 .form-ok .ok-mail{display:none}
 .form-ok.via-mail .ok-api{display:none}
 .form-ok.via-mail .ok-mail{display:block}
-
-/* Portada: vídeo 3D (Spline) en lugar del antes/después */
-.hero-3d{position:relative;justify-self:end;width:min(600px,46vw);margin:-40px -40px -80px 0;z-index:1}
-.hero-3d__vid{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);opacity:0;transform:translateY(24px) scale(.96);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.hero-3d.on .hero-3d__vid{opacity:1;transform:none}
-.hero-3d .float-card--1{left:-6%;bottom:18%}
-.hero-3d .float-card--2{right:-4%;left:auto;top:22%}
-@media (max-width:1000px){
-  .hero-3d{justify-self:center;width:min(440px,92vw);margin:-10px auto -40px}
-  .hero-3d .float-card--1{left:-4%;bottom:14%}.hero-3d .float-card--2{right:-2%;top:16%}
-}
-@media (prefers-reduced-motion:reduce){.hero-3d__vid{transition:none;opacity:1;transform:none}}
