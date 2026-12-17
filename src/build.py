@@ -612,9 +612,10 @@ def build_posti():
   {f('vari','Puhelimen väri', req=False)}
   {f('kuvaus','Vian kuvaus','textarea', ph='Esim. "Hei, puhelimeni putosi lattialle ja näyttö halkesi."', full=True, prefill='kuvaus')}
   <label class="check full"><input type="checkbox" required> <span>Hyväksyn, että tietojani käytetään huoltotilauksen käsittelyyn (<a class="link" href="https://www.iglobal.fi/tietosuojaseloste/" target="_blank" rel="noopener">tietosuojaseloste</a>).</span></label>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="full"><button class="btn btn--lg" type="submit">Lähetä huoltolomake {ARR}</button></div>
 </form>
-<div class="form-ok"><div class="ic">{ic('check')}</div><h3>Kiitos! Lomake on valmis lähetettäväksi.</h3><p class="muted">Sähköpostiohjelmasi avautui valmiilla viestillä – paina siellä <b>Lähetä</b>. Pakkaa sitten laite ja vie se postiin rahtikoodilla <b>655074</b>.</p></div>'''
+<div class="form-ok"><div class="ic">{ic('check')}</div><div class="ok-api"><h3>Kiitos! Huoltolomake on lähetetty.</h3><p class="muted">Pakkaa nyt laite ja vie se postiin rahtikoodilla <b>655074</b>. Ilmoitamme, kun korjaus on valmis.</p></div><div class="ok-mail"><h3>Kiitos! Lomake on valmis lähetettäväksi.</h3><p class="muted">Sähköpostiohjelmasi avautui valmiilla viestillä – paina siellä <b>Lähetä</b>. Pakkaa sitten laite ja vie se postiin rahtikoodilla <b>655074</b>.</p></div></div>'''
     body = phero([(None, 'Postipalvelu')], 'Postipalvelu', 'Lähetä puhelimesi korjattavaksi – ilmaiseksi.',
                  'Nopeasti ja helposti maksuttoman postipalvelumme kautta! Korjaamme puhelimesi normaalisti 1–3 arkipäivässä.',
                  img=POST_ANIM,
@@ -728,9 +729,10 @@ def build_contact():
   <div class="field full"><label for="c-puh">Puhelinnumero</label><input class="input" id="c-puh" name="puhelin" type="tel" data-label="Puhelin" autocomplete="tel" placeholder="Mikäli haluat että soitamme sinulle takaisin"></div>
   <div class="field full"><label for="c-viesti">Viesti <span class="req">*</span></label><textarea class="textarea" id="c-viesti" name="viesti" data-label="Viesti" required></textarea><span class="err">Kirjoita viesti.</span></div>
   <label class="check full"><input type="checkbox" required> <span>Hyväksyn tietojeni käsittelyn yhteydenottoa varten (<a class="link" href="https://www.iglobal.fi/tietosuojaseloste/" target="_blank" rel="noopener">tietosuojaseloste</a>).</span></label>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="full"><button class="btn btn--lg" type="submit">Lähetä {ARR}</button></div>
 </form>
-<div class="form-ok"><div class="ic">{ic('check')}</div><h3>Kiitos viestistäsi!</h3><p class="muted">Sähköpostiohjelmasi avautui valmiilla viestillä – paina siellä <b>Lähetä</b>. Vastaamme arkisin mahdollisimman pian.</p></div>'''
+<div class="form-ok"><div class="ic">{ic('check')}</div><div class="ok-api"><h3>Kiitos viestistäsi!</h3><p class="muted">Viestisi on lähetetty. Vastaamme arkisin mahdollisimman pian.</p></div><div class="ok-mail"><h3>Kiitos viestistäsi!</h3><p class="muted">Sähköpostiohjelmasi avautui valmiilla viestillä – paina siellä <b>Lähetä</b>. Vastaamme arkisin mahdollisimman pian.</p></div></div>'''
     cards = [('phone', 'Soita huoltoon', PHONE, PHONE_TEL), ('mail', 'Sähköposti', EMAIL, f'mailto:{EMAIL}'), ('pin', 'Osoite', f'{ADDR}, {CITY}', MAPS), ('clock', 'Aukioloajat', 'Ma–pe 10–17', None)]
     cc = ''.join(f'<{"a" if h else "div"} class="card reveal reveal-d{i}" {f"href={h}" if h else ""}{" target=_blank rel=noopener" if h and h.startswith("http") else ""}><div class="card__ic">{ic(a)}</div><small class="muted" style="font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem">{t}</small><h3 style="margin-top:4px">{v}</h3></{"a" if h else "div"}>' for i, (a, t, v, h) in enumerate(cards))
     body = phero([(None, 'Ota yhteyttä')], 'Ota yhteyttä', 'Miten voimme auttaa?',

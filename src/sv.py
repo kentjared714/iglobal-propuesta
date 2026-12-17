@@ -306,6 +306,10 @@ SV = {
 'tietosuojaseloste': 'dataskyddsbeskrivning',
 'Lähetä': 'Skicka',
 'Kiitos viestistäsi!': 'Tack för ditt meddelande!',
+'Viestisi on lähetetty. Vastaamme arkisin mahdollisimman pian.': 'Ditt meddelande har skickats. Vi svarar så snart som möjligt på vardagar.',
+'Kiitos! Huoltolomake on lähetetty.': 'Tack! Serviceformuläret har skickats.',
+'Pakkaa nyt laite ja vie se postiin rahtikoodilla': 'Packa nu enheten och lämna in den på posten med fraktkoden',
+'. Ilmoitamme, kun korjaus on valmis.': '. Vi meddelar dig när reparationen är klar.',
 'Sähköpostiohjelmasi avautui valmiilla viestillä – paina siellä': 'Ditt e-postprogram öppnades med ett färdigt meddelande – tryck där på',
 '. Vastaamme arkisin mahdollisimman pian.': '. Vi svarar så snart som möjligt på vardagar.',
 # --- postipalvelu / posttjänst ---

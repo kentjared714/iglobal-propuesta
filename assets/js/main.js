@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const EMAIL = 'info@iglobal.fi';
+  const MAIL_FN = 'https://owymajwaojfxtewmqstb.supabase.co/functions/v1/send-mail', T0 = Date.now();
   const P = window.IG_PRICES || {};
   const eur = n => n.toLocaleString('fi-FI') + ' €';
   /* i18n: sivu on suomeksi tai ruotsiksi (html lang) */
@@ -282,7 +283,7 @@
   $$('form[data-mail]').forEach(form => {
     // prefill from query
     $$('[data-prefill]', form).forEach(el => { const v = prm.get(el.dataset.prefill); if (v) el.value = v; });
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       let ok = true;
       $$('[required]', form).forEach(el => {
@@ -290,9 +291,20 @@
         f && f.classList.toggle('invalid', bad); if (bad && ok) { el.focus(); ok = false; }
       });
       if (!ok) return;
-      const lines = $$('[name]', form).filter(el => el.type !== 'checkbox' && el.value).map(el => `${el.dataset.label || el.name}: ${el.value}`);
-      const subj = form.dataset.mail;
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const els = $$('[name]', form).filter(el => el.type !== 'checkbox' && el.name !== 'website' && el.value.trim());
+      const lines = els.map(el => `${el.dataset.label || el.name}: ${el.value}`);
+      const subj = form.dataset.mail, val = n => (form.elements[n]?.value || '').trim();
+      const btn = $('button[type=submit]', form); btn.disabled = true;
+      let sent = false;
+      try { // Lähetys palvelimen kautta (Supabase Edge Function → sähköposti). Jos se ei onnistu, avataan sähköpostiohjelma.
+        const r = await fetch(MAIL_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+          type: 'contact', subject: subj, name: val('nimi'), email: val('email'), phone: val('puhelin'), hp: val('website'), elapsed: Date.now() - T0,
+          fields: els.map(el => ({ label: el.dataset.label || el.name, value: el.value })) }) });
+        sent = r.ok && (await r.json()).ok;
+      } catch {}
+      btn.disabled = false;
+      if (!sent) location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      form.nextElementSibling?.classList.toggle('via-mail', !sent);
       form.classList.add('sent');
       form.nextElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });

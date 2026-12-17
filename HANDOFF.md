@@ -114,6 +114,13 @@ PENDIENTE.md         Lista de pendientes / ideas
 
 ---
 
+## 5b. Emails y antibots
+- **Edge Function `send-mail`** (código en `supabase/functions/send-mail/index.ts`, desplegada con verify_jwt=false): `type:'contact'` (formularios de contacto y postipalvelu → guarda en `contact_messages` y envía email a la tienda con reply-to del cliente) y `type:'order'` (tras `place_order` → aviso a la tienda y, si hay `MAIL_FROM`, confirmación al cliente; `orders.notified_at` evita duplicados).
+- **Secretos necesarios** (Supabase → Edge Functions → Secrets): `RESEND_API_KEY`, `NOTIFY_EMAIL` (en demo = el correo de la cuenta de Resend del usuario; sin dominio verificado Resend solo envía a ese correo), opcional `MAIL_FROM` (cuando se verifique iglobal.fi en Resend → activa confirmaciones al cliente).
+- Si el envío falla, el formulario abre el correo del visitante (mailto) como antes; el pedido se guarda igual.
+- **Antibots:** `place_order` rechaza con `RATE_LIMIT` (>3 pedidos/10 min o >10/24 h por IP, >5 pendientes/24 h por email; IP guardada como hash en `orders.client_ip_hash`). Formularios: campo trampa oculto `website`, mínimo 3 s desde la carga, máx. 3 mensajes/10 min por IP. Futuro: Cloudflare Turnstile.
+- En este entorno la IP de salida cambia en cada petición: para probar el límite, simular con `set_config('request.headers', ...)` dentro de un bloque que termine en error (rollback).
+
 ## 6. Información de la tienda original (para el futuro)
 
 - iglobalshop.fi = **WordPress + WooCommerce**, tema Rey + Elementor Pro, WPML (FI/SV), hosting LiteSpeed.
