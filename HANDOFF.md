@@ -123,6 +123,11 @@ PENDIENTE.md         Lista de pendientes / ideas
 - **Antibots:** `place_order` rechaza con `RATE_LIMIT` (>3 pedidos/10 min o >10/24 h por IP, >5 pendientes/24 h por email; IP guardada como hash en `orders.client_ip_hash`). Formularios: campo trampa oculto `website`, mínimo 3 s desde la carga, máx. 3 mensajes/10 min por IP. Futuro: Cloudflare Turnstile.
 - En este entorno la IP de salida cambia en cada petición: para probar el límite, simular con `set_config('request.headers', ...)` dentro de un bloque que termine en error (rollback).
 
+## 5c. Spline (animaciones 3D) – siguiente paso
+- Idea: animación 3D para la portada (inspirada en el cubo de resend.com, hecho con Spline). Recomendado exportarla como **vídeo corto** (300 KB–1 MB) en vez de 3D en vivo (~2,8 MB + CPU), por rendimiento en equipos modestos.
+- Plan gratis de Spline: marca de agua en exportación web, sin créditos IA, 20 llamadas/día al MCP.
+- **MCP de Spline ya conectado en el Claude Code del Mac del usuario** (Spline Desktop, versión Intel). Solo funciona en sesiones que corren en su Mac (terminal `claude` o Remote Control), no en la nube. Mantener Spline abierto con la escena.
+
 ## 6. Información de la tienda original (para el futuro)
 
 - iglobalshop.fi = **WordPress + WooCommerce**, tema Rey + Elementor Pro, WPML (FI/SV), hosting LiteSpeed.
