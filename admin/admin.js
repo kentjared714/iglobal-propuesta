@@ -58,6 +58,8 @@
   Object.assign(EN, { 'Yleiskatsaus': 'Overview', 'Viestit': 'Messages', 'Myynti tänään': 'Sales today', 'Myynti tässä kuussa': 'Sales this month', 'Viime kuussa': 'Last month', 'Avoimet tilaukset': 'Open orders', 'odottaa käsittelyä': 'waiting to be handled', 'Uudet viestit': 'New messages', 'vastaamatta': 'unanswered', 'tilausta': 'orders', 'tilaus': 'order', 'Myynti, viimeiset 30 päivää': 'Sales, last 30 days', 'Perutut tilaukset eivät ole mukana.': 'Cancelled orders are not included.', 'Näytä taulukkona': 'Show as table', 'Viimeisimmät tilaukset': 'Latest orders', 'Myydyimmät, 30 päivää': 'Best sellers, 30 days', 'Täydennettävä varasto': 'Stock to refill', 'Varasto kunnossa.': 'Stock is fine.', 'Ei myyntiä tällä jaksolla.': 'No sales in this period.', 'Näytä kaikki': 'Show all', 'Käsittelemättömät': 'Unhandled', 'Käsitellyt': 'Handled', 'Merkitse käsitellyksi': 'Mark as handled', 'Palauta käsittelemättömiin': 'Mark as unhandled', 'Vastaa': 'Reply', 'Sähköposti-ilmoitus ei lähtenyt': 'Email notification was not sent', 'Ei viestejä.': 'No messages.', 'Yhteydenotot ja huoltopyynnöt verkkosivuilta.': 'Contact and repair requests from the website.' });
   Object.assign(SV, { 'Kategorian kentät': 'Kategorins fält', 'Muut tiedot (suomi)': 'Övriga uppgifter (finska)', 'Muut tiedot (ruotsi)': 'Övriga uppgifter (svenska)', 'Suomeksi': 'På finska', 'Ruotsiksi': 'På svenska', 'sama kuin suomeksi': 'samma som på finska', 'Valitse kategoria, niin sen omat kentät tulevat näkyviin.': 'Välj en kategori så visas dess egna fält.', 'Tyhjiä kenttiä ei näytetä verkkokaupassa.': 'Tomma fält visas inte i webbutiken.', 'Tuotekentät': 'Produktfält', 'Nämä kentät kysytään, kun kategoriaan lisätään tuote.': 'De här fälten efterfrågas när en produkt läggs till i kategorin.', 'Yläkategoriasta': 'Från huvudkategorin', 'Lisää kenttä': 'Lägg till fält', 'Siirrä ylös': 'Flytta upp', 'Kentän nimen muuttaminen ei muuta jo tallennettuja tuotteita.': 'Att byta namn på ett fält ändrar inte redan sparade produkter.', 'Kentät': 'Fält' });
   Object.assign(EN, { 'Kategorian kentät': 'Category fields', 'Muut tiedot (suomi)': 'Other details (Finnish)', 'Muut tiedot (ruotsi)': 'Other details (Swedish)', 'Suomeksi': 'In Finnish', 'Ruotsiksi': 'In Swedish', 'sama kuin suomeksi': 'same as Finnish', 'Valitse kategoria, niin sen omat kentät tulevat näkyviin.': 'Choose a category to see its own fields.', 'Tyhjiä kenttiä ei näytetä verkkokaupassa.': 'Empty fields are not shown in the shop.', 'Tuotekentät': 'Product fields', 'Nämä kentät kysytään, kun kategoriaan lisätään tuote.': 'These fields are asked for when a product is added to the category.', 'Yläkategoriasta': 'From the parent category', 'Lisää kenttä': 'Add field', 'Siirrä ylös': 'Move up', 'Kentän nimen muuttaminen ei muuta jo tallennettuja tuotteita.': 'Renaming a field does not change products already saved.', 'Kentät': 'Fields' });
+  Object.assign(SV, { 'Nimi (englanti)': 'Namn (engelska)', 'Kuvaus (englanti)': 'Beskrivning (engelska)', 'Automaattinen käännös, jos tyhjä': 'Översätts automatiskt om fältet är tomt', 'Nouto myymälästä': 'Hämta i butiken', 'Posti – Smart XXS / noutopiste': 'Posti – Smart XXS / utlämningsställe', 'Posti – kotiinkuljetus': 'Posti – hemleverans', 'Matkahuolto – noutopiste': 'Matkahuolto – utlämningsställe', 'Matkahuolto – kotiinkuljetus': 'Matkahuolto – hemleverans', 'kortti': 'kort', 'lasku': 'faktura', 'osamaksu': 'delbetalning' });
+  Object.assign(EN, { 'Nimi (englanti)': 'Name (English)', 'Kuvaus (englanti)': 'Description (English)', 'Automaattinen käännös, jos tyhjä': 'Translated automatically if empty', 'Nouto myymälästä': 'Pick up in store', 'Posti – Smart XXS / noutopiste': 'Posti – Smart XXS / pickup point', 'Posti – kotiinkuljetus': 'Posti – home delivery', 'Matkahuolto – noutopiste': 'Matkahuolto – pickup point', 'Matkahuolto – kotiinkuljetus': 'Matkahuolto – home delivery', 'kortti': 'card', 'lasku': 'invoice', 'osamaksu': 'instalments' });
   const T = s => lang === 'sv' ? (SV[s] || FI[s] || s) : lang === 'en' ? (EN[s] || FI[s] || s) : (FI[s] || s);
   const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'completed', 'cancelled'];
   const CONDS = ['new', 'unopened', 'like_new', 'excellent', 'good', 'fair'];
@@ -87,8 +89,17 @@
   const st = { user: null, view: location.hash.slice(1) || 'home', cats: [], brands: [], products: [], orders: [], messages: [], mf: 'new', q: '', fcat: '', fvis: 'all', lowOnly: false, ostat: '', role: 'staff', sel: new Set(), hist: [], hent: '', hq: '' };
   const VIEWS_ALL = [['home', 'Yleiskatsaus', 'home'], ['products', 'Tuotteet', 'box'], ['catalog', 'Kategoriat & merkit', 'tag'], ['stock', 'Varasto', 'stack'], ['orders', 'Tilaukset', 'cart'], ['messages', 'Viestit', 'mail'], ['history', 'Muutoshistoria', 'clock']];
   const views = () => VIEWS_ALL.filter(v => v[0] !== 'history' || st.role === 'owner');
-  const catName = c => c ? (lang === 'sv' && c.name_sv ? c.name_sv : c.name) : '';
-  const pName = p => lang === 'sv' && p.name_sv ? p.name_sv : p.name;
+  /* Nimet valitulla kielellä: en = tietokannan name_en tai automaattinen käännös */
+  const byLang = o => lang === 'sv' ? o.name_sv || o.name : lang === 'en' ? o.name_en || IG_EN.text(o.name) : o.name;
+  const catName = c => c ? byLang(c) : '';
+  const pName = byLang;
+  const fName = f => lang === 'sv' ? f.sv || f.fi : lang === 'en' ? f.en || IG_EN.spec(f.fi) : f.fi;
+  /* Tilausrivin / historian nimi on tallennettu suomeksi → haetaan nykyinen nimi, muuten käännetään */
+  const savedName = (name, id) => { const o = st.products.find(p => id ? p.id === id : p.name === name) || (id ? null : st.cats.find(c => c.name === name)); return o && o.name === name ? byLang(o) : lang === 'en' ? IG_EN.text(name) : name; };
+  /* Lomakkeiden otsikot ja kentät tulevat asiakkaan kielellä → näytetään paneelin kielellä */
+  const FORM = [['Yhteydenotto verkkosivuilta', 'Kontakt via webbplatsen', 'Contact via the website'], ['Huoltolomake – postipalvelu', 'Serviceformulär – posttjänst', 'Service form – mail-in service'], ['Nimi', 'Namn', 'Name'], ['Sähköposti', 'E-post', 'Email'], ['Puhelin', 'Telefon', 'Phone'], ['Viesti', 'Meddelande', 'Message'],
+    ['Etu- ja sukunimi', 'För- och efternamn', 'First and last name'], ['Puhelinnumero', 'Telefonnummer', 'Phone number'], ['Osoite (katu, postinumero ja paikkakunta)', 'Adress (gatunamn, postnummer och ort)', 'Address (street, postcode and town)'], ['Puhelimen merkki ja malli', 'Telefonens märke och modell', 'Phone brand and model'], ['Puhelimen väri', 'Telefonens färg', 'Phone colour'], ['Vian kuvaus', 'Felbeskrivning', 'Fault description']];
+  const formText = s => (FORM.find(r => r.includes(s)) || [])[{ fi: 0, sv: 1, en: 2 }[lang]] || s || '';
   const imgUrl = path => /^https?:/.test(path) ? path : sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 
   async function load(which = ['cats', 'brands', 'products', 'orders', 'messages']) {
@@ -223,7 +234,7 @@
         <a class="side__logo" href="#home"><img src="../assets/img/logo-white.png" alt="iGlobal Solution" width="150" height="38"><span>Admin</span></a>
         <nav class="side__nav">${navHTML()}</nav>
         <div class="side__foot">
-          <a class="side__shop" href="../kauppa.html" target="_blank" rel="noopener">${ic('ext')} ${T('Avaa verkkokauppa')}</a>
+          <a class="side__shop" href="../${lang === 'fi' ? '' : lang + '/'}kauppa.html" target="_blank" rel="noopener">${ic('ext')} ${T('Avaa verkkokauppa')}</a>
           ${langSwitch()}
           <div class="side__user"><span title="${esc(st.user.email)}">${esc(st.user.email)}</span><button class="ib" data-logout aria-label="${T('Kirjaudu ulos')}" title="${T('Kirjaudu ulos')}">${ic('out')}</button></div>
         </div>
@@ -269,7 +280,7 @@
     const dl = k => `${+k.slice(8)}.${+k.slice(5, 7)}.`;
     const max = Math.max(...days.map(d => d.v)), top = max > 0 ? niceMax(max) : 0;
     const best = {};
-    sales.filter(o => o.day >= days[0].k).forEach(o => o.order_items.forEach(i => { const b = best[i.product_id || i.product_name] ||= { name: i.product_name, q: 0, v: 0 }; b.q += i.quantity; b.v += i.unit_price * i.quantity; }));
+    sales.filter(o => o.day >= days[0].k).forEach(o => o.order_items.forEach(i => { const b = best[i.product_id || i.product_name] ||= { name: savedName(i.product_name, i.product_id), q: 0, v: 0 }; b.q += i.quantity; b.v += i.unit_price * i.quantity; }));
     const bl = Object.values(best).sort((a, b) => b.v - a.v).slice(0, 5), low = st.products.filter(isLow).sort((a, b) => a.stock - b.stock);
     const tile = (l, v, s, href) => `<a class="kpi" href="#${href}"><span>${T(l)}</span><b>${v}</b><small>${s}</small></a>`;
     const panel = (t, body, href) => `<section class="card"><div class="card__h"><h2>${T(t)}</h2>${href ? `<a class="more" href="#${href}">${T('Näytä kaikki')}</a>` : ''}</div>${body}</section>`;
@@ -314,8 +325,8 @@
     const list = st.messages.filter(F[st.mf]);
     m.innerHTML = head(T('Viestit'), T('Yhteydenotot ja huoltopyynnöt verkkosivuilta.')) + `
       <div class="bar"><div class="seg seg--wrap">${[['new', 'Käsittelemättömät'], ['done', 'Käsitellyt'], ['all', 'Kaikki']].map(([k, t]) => `<button data-mf="${k}" aria-pressed="${st.mf === k}">${T(t)} <em>${st.messages.filter(F[k]).length}</em></button>`).join('')}</div></div>
-      <div class="msgs">${list.map(x => `<article class="card msg ${x.handled_at ? 'msg--done' : ''}"><header><div><h2>${esc(x.name)}</h2><small>${esc(x.subject || '')} · ${date(x.created_at)}</small></div>${x.emailed_at ? '' : `<span class="pill pill--warn">${T('Sähköposti-ilmoitus ei lähtenyt')}</span>`}</header>
-        <dl>${(Array.isArray(x.fields) ? x.fields : []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="msgs">${list.map(x => `<article class="card msg ${x.handled_at ? 'msg--done' : ''}"><header><div><h2>${esc(x.name)}</h2><small>${esc(formText(x.subject))} · ${date(x.created_at)}</small></div>${x.emailed_at ? '' : `<span class="pill pill--warn">${T('Sähköposti-ilmoitus ei lähtenyt')}</span>`}</header>
+        <dl>${(Array.isArray(x.fields) ? x.fields : []).map(([k, v]) => `<div><dt>${esc(formText(k))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         <footer><a class="b b--p b--sm" href="mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Re: ' + (x.subject || 'iGlobal Solution'))}">${ic('mail')} ${T('Vastaa')}</a>${x.phone ? `<a class="b b--sm" href="tel:${esc(x.phone.replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>` : ''}<button class="b b--sm" data-done="${x.id}">${T(x.handled_at ? 'Palauta käsittelemättömiin' : 'Merkitse käsitellyksi')}</button></footer></article>`).join('')}</div>
       ${list.length ? '' : `<div class="card"><div class="empty">${ic('mail')}<p>${T('Ei viestejä.')}</p></div></div>`}`;
     m.onclick = async e => {
@@ -353,7 +364,7 @@
     };
     const draw = () => {
       const q = st.q.toLowerCase(), sub = st.fcat ? new Set([st.fcat, ...catTree().filter(c => c.path.includes(st.fcat)).map(c => c.id)]) : null;
-      const list = shown = st.products.filter(p => (!q || [p.name, p.name_sv, p.sku].join(' ').toLowerCase().includes(q)) && (!sub || sub.has(p.category_id)) && (st.fvis === 'all' || (st.fvis === 'on') === p.is_active));
+      const list = shown = st.products.filter(p => (!q || [p.name, p.name_sv, pName(p), p.sku].join(' ').toLowerCase().includes(q)) && (!sub || sub.has(p.category_id)) && (st.fvis === 'all' || (st.fvis === 'on') === p.is_active));
       $('#pt').innerHTML = list.map(p => {
         const c = st.cats.find(x => x.id === p.category_id), b = st.brands.find(x => x.id === p.brand_id), im = p.product_images[0];
         return `<tr data-edit="${p.id}" class="${st.sel.has(p.id) ? 'is-sel' : ''}"><td class="cb" data-stop><input type="checkbox" data-sel="${p.id}" ${st.sel.has(p.id) ? 'checked' : ''} aria-label="${T('Valitse')}: ${esc(pName(p))}"></td><td class="th">${im ? `<img src="${esc(imgUrl(im.url))}" alt="" loading="lazy">` : `<span>${ic('img')}</span>`}</td>
@@ -460,7 +471,7 @@
       fields = fieldsOf(f.category_id.value);
       const a = fi.slice(), b = sv.slice();
       box.innerHTML = fields.length ? `<div class="cf__h"><span></span><small>${T('Suomeksi')}</small><small>${T('Ruotsiksi')}</small></div>` + fields.map((fd, i) => {
-        const v = take(a, fd.fi), w = take(b, fd.sv || fd.fi), lbl = esc(lang === 'sv' ? fd.sv || fd.fi : fd.fi);
+        const v = take(a, fd.fi), w = take(b, fd.sv || fd.fi), lbl = esc(fName(fd));
         return `<div class="cf__r"><b>${lbl}</b><input class="in" data-ff="${i}" list="cf-${i}" autocomplete="off" value="${esc(v)}" aria-label="${lbl} – ${T('Suomeksi')}"><input class="in" data-fs="${i}" autocomplete="off" value="${esc(w === v ? '' : w)}" placeholder="${T('sama kuin suomeksi')}" aria-label="${lbl} – ${T('Ruotsiksi')}"><datalist id="cf-${i}">${[...usedValues(fd).keys()].map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>`;
       }).join('') + `<small class="hint">${T('Tyhjiä kenttiä ei näytetä verkkokaupassa.')}</small>` : `<p class="hint">${T('Valitse kategoria, niin sen omat kentät tulevat näkyviin.')}</p>`;
       f.specs.value = specsText(a); f.specs_sv.value = specsText(b);
@@ -482,6 +493,7 @@
     const body = `<div class="grid2">
       ${fld(req('Nimi (suomi)'), `<input class="in" name="name" required value="${esc(p.name)}">`)}
       ${fld(T('Nimi (ruotsi)'), `<input class="in" name="name_sv" value="${esc(p.name_sv)}">`)}
+      ${fld(T('Nimi (englanti)'), `<input class="in" name="name_en" value="${esc(p.name_en)}" placeholder="${esc(p.name ? IG_EN.text(p.name) : T('Automaattinen käännös, jos tyhjä'))}">`, 'full')}
       ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9\\-]+" value="${esc(p.slug)}">`)}
       ${fld(T('SKU'), `<input class="in" name="sku" value="${esc(p.sku)}">`)}
       ${fld(T('Kategoria'), `<select class="in sel" name="category_id"><option value="">${T('Ei valittu')}</option>${catTree().map(c => `<option value="${c.id}" ${p.category_id === c.id ? 'selected' : ''}>${'— '.repeat(c.depth)}${esc(catName(c))}</option>`).join('')}</select>`)}
@@ -494,19 +506,20 @@
       <label class="chk"><input type="checkbox" name="is_active" ${p.is_active ? 'checked' : ''}> ${T('Näkyy verkkokaupassa')}</label>
       ${fld(T('Kuvaus (suomi)'), `<textarea class="in" name="description" rows="4">${esc(p.description)}</textarea>`, 'full')}
       ${fld(T('Kuvaus (ruotsi)'), `<textarea class="in" name="description_sv" rows="4">${esc(p.description_sv)}</textarea>`, 'full')}
+      ${fld(T('Kuvaus (englanti)'), `<textarea class="in" name="description_en" rows="4" placeholder="${esc(p.description ? p.description.split('\n').map(IG_EN.line).join('\n') : T('Automaattinen käännös, jos tyhjä'))}">${esc(p.description_en)}</textarea>`, 'full')}
       <div class="f full"><span>${T('Kategorian kentät')}</span><div class="cf" id="cf"></div></div>
-      ${fld(T('Muut tiedot (suomi)'), `<textarea class="in" name="specs" rows="3" placeholder="${T('Muisti: 128 GB')}"></textarea>`)}
-      ${fld(T('Muut tiedot (ruotsi)'), `<textarea class="in" name="specs_sv" rows="3" placeholder="${T('Minne: 128 GB')}"></textarea>`)}
+      ${fld(T('Muut tiedot (suomi)'), `<textarea class="in" name="specs" rows="3" placeholder="SSD: 512 GB"></textarea>`)}
+      ${fld(T('Muut tiedot (ruotsi)'), `<textarea class="in" name="specs_sv" rows="3" placeholder="SSD: 512 GB"></textarea>`)}
       <small class="hint full">${T('Yksi tieto per rivi, muodossa Nimi: arvo.')}</small>
       <div class="f full"><span>${T('Kuvat')}</span><div class="imgs" id="imgs"></div><small class="hint">${T('JPG, PNG tai WebP, enintään 5 Mt.')}</small></div>
     </div>`;
     const d = dialog(isNew ? T('Uusi tuote') : T('Muokkaa tuotetta'), body, async f => {
       const [specs, specs_sv] = readSpecs();
       const row = {
-        name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, slug: f.slug.value.trim(), sku: f.sku.value.trim() || null,
+        name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, name_en: f.name_en.value.trim() || null, slug: f.slug.value.trim(), sku: f.sku.value.trim() || null,
         category_id: f.category_id.value || null, brand_id: f.brand_id.value || null, condition: f.condition.value || null,
         stock: parseInt(f.stock.value, 10) || 0, price: num(f.price.value), sale_price: num(f.sale_price.value), vat_rate: num(f.vat_rate.value),
-        is_active: f.is_active.checked, description: f.description.value.trim() || null, description_sv: f.description_sv.value.trim() || null,
+        is_active: f.is_active.checked, description: f.description.value.trim() || null, description_sv: f.description_sv.value.trim() || null, description_en: f.description_en.value.trim() || null,
         specs, specs_sv,
       };
       const r = isNew ? await sb.from('products').insert(row).select().single() : await sb.from('products').update(row).eq('id', p.id).select().single();
@@ -554,7 +567,7 @@
     const cats = catTree();
     m.innerHTML = head(T('Kategoriat & merkit'), '') + `<div class="cols">
       <section class="card"><div class="card__h"><h2>${T('Kategoriat')}</h2><button class="b b--p b--sm" data-newcat>${ic('plus')} ${T('Lisää kategoria')}</button></div>
-        ${cats.length ? `<ul class="lst">${cats.map(c => `<li style="--d:${c.depth}"><div><b>${esc(c.name)}</b>${c.name_sv ? `<small>${esc(c.name_sv)}</small>` : ''}</div>${fieldsOf(c.id).length ? `<small class="cnt cnt--f">${T('Kentät')}: ${fieldsOf(c.id).length}</small>` : ''}
+        ${cats.length ? `<ul class="lst">${cats.map(c => `<li style="--d:${c.depth}"><div><b>${esc(catName(c))}</b></div>${fieldsOf(c.id).length ? `<small class="cnt cnt--f">${T('Kentät')}: ${fieldsOf(c.id).length}</small>` : ''}
           <span class="cnt">${st.products.filter(p => p.category_id === c.id).length}</span>${c.is_active ? '' : `<span class="pill">${T('Piilotettu')}</span>`}
           <button class="ib" data-cat="${c.id}" aria-label="${T('Muokkaa')}">${ic('edit')}</button></li>`).join('')}</ul>` : empty(T('Ei vielä kategorioita.'))}</section>
       <section class="card"><div class="card__h"><h2>${T('Merkit')}</h2><button class="b b--p b--sm" data-newbrand>${ic('plus')} ${T('Lisää merkki')}</button></div>
@@ -574,13 +587,14 @@
     const d = dialog(isNew ? T('Lisää kategoria') : T('Muokkaa kategoriaa'), `<div class="grid2">
       ${fld(req('Nimi (suomi)'), `<input class="in" name="name" required value="${esc(c.name)}">`)}
       ${fld(T('Nimi (ruotsi)'), `<input class="in" name="name_sv" value="${esc(c.name_sv)}">`)}
+      ${fld(T('Nimi (englanti)'), `<input class="in" name="name_en" value="${esc(c.name_en)}" placeholder="${T('Automaattinen käännös, jos tyhjä')}">`, 'full')}
       ${fld(T('Yläkategoria'), `<select class="in sel" name="parent_id"><option value="">${T('Ei yläkategoriaa')}</option>${catTree().filter(x => !desc.has(x.id)).map(x => `<option value="${x.id}" ${c.parent_id === x.id ? 'selected' : ''}>${'— '.repeat(x.depth)}${esc(catName(x))}</option>`).join('')}</select>`)}
       ${fld(T('Järjestys'), `<input class="in" name="sort_order" type="number" step="1" value="${c.sort_order}">`)}
       ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9\\-]+" value="${esc(c.slug)}">`, 'full')}
       <label class="chk"><input type="checkbox" name="is_active" ${c.is_active ? 'checked' : ''}> ${T('Näkyvä')}</label>
       <div class="f full"><span>${T('Tuotekentät')}</span><small class="hint">${T('Nämä kentät kysytään, kun kategoriaan lisätään tuote.')} ${T('Kentän nimen muuttaminen ei muuta jo tallennettuja tuotteita.')}</small><p class="cfe__inh" id="cfi"></p><div class="cfe" id="cfe"></div></div></div>`, async f => {
-      const row = { name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, parent_id: f.parent_id.value || null, sort_order: parseInt(f.sort_order.value, 10) || 0, slug: f.slug.value.trim(), is_active: f.is_active.checked,
-        fields: own.map(x => ({ fi: x.fi.trim(), sv: x.sv.trim() || x.fi.trim() })).filter((x, i, a) => x.fi && a.findIndex(y => y.fi === x.fi) === i) };
+      const row = { name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, name_en: f.name_en.value.trim() || null, parent_id: f.parent_id.value || null, sort_order: parseInt(f.sort_order.value, 10) || 0, slug: f.slug.value.trim(), is_active: f.is_active.checked,
+        fields: own.map(x => ({ fi: x.fi.trim(), sv: (x.sv || '').trim() || x.fi.trim(), ...((x.en || '').trim() ? { en: x.en.trim() } : {}) })).filter((x, i, a) => x.fi && a.findIndex(y => y.fi === x.fi) === i) };
       const r = isNew ? await sb.from('categories').insert(row) : await sb.from('categories').update(row).eq('id', c.id);
       if (r.error) throw r.error; await load(['cats']); shell();
     }, isNew ? null : async () => {
@@ -590,9 +604,9 @@
     }, T('Poistetaanko kategoria? Sen tuotteet ja alakategoriat jäävät ilman yläkategoriaa.'));
     autoslug(c);
     const box = $('#cfe', d), par = $('form', d).parent_id;
-    const inh = () => { const l = fieldsOf(par.value); $('#cfi', d).innerHTML = l.length ? `<b>${T('Yläkategoriasta')}:</b> ${l.map(x => esc(lang === 'sv' ? x.sv : x.fi)).join(', ')}` : ''; };
+    const inh = () => { const l = fieldsOf(par.value); $('#cfi', d).innerHTML = l.length ? `<b>${T('Yläkategoriasta')}:</b> ${l.map(x => esc(fName(x))).join(', ')}` : ''; };
     const draw = focus => {
-      box.innerHTML = own.map((x, i) => `<div class="cfe__r"><input class="in" data-k="fi" data-i="${i}" value="${esc(x.fi)}" placeholder="${T('Nimi (suomi)')}" aria-label="${T('Nimi (suomi)')}"><input class="in" data-k="sv" data-i="${i}" value="${esc(x.sv)}" placeholder="${T('Nimi (ruotsi)')}" aria-label="${T('Nimi (ruotsi)')}"><button type="button" class="ib" data-up="${i}" ${i ? '' : 'disabled'} aria-label="${T('Siirrä ylös')}" title="${T('Siirrä ylös')}">${ic('up')}</button><button type="button" class="ib" data-rm="${i}" aria-label="${T('Poista')}" title="${T('Poista')}">${ic('x')}</button></div>`).join('') + `<button type="button" class="b b--sm" data-add>${ic('plus')} ${T('Lisää kenttä')}</button>`;
+      box.innerHTML = own.map((x, i) => `<div class="cfe__r"><input class="in" data-k="fi" data-i="${i}" value="${esc(x.fi)}" placeholder="${T('Nimi (suomi)')}" aria-label="${T('Nimi (suomi)')}"><input class="in" data-k="sv" data-i="${i}" value="${esc(x.sv)}" placeholder="${T('Nimi (ruotsi)')}" aria-label="${T('Nimi (ruotsi)')}"><input class="in" data-k="en" data-i="${i}" value="${esc(x.en)}" placeholder="${T('Nimi (englanti)')}" aria-label="${T('Nimi (englanti)')}"><button type="button" class="ib" data-up="${i}" ${i ? '' : 'disabled'} aria-label="${T('Siirrä ylös')}" title="${T('Siirrä ylös')}">${ic('up')}</button><button type="button" class="ib" data-rm="${i}" aria-label="${T('Poista')}" title="${T('Poista')}">${ic('x')}</button></div>`).join('') + `<button type="button" class="b b--sm" data-add>${ic('plus')} ${T('Lisää kenttä')}</button>`;
       if (focus != null) $(`[data-k="fi"][data-i="${focus}"]`, box)?.focus();
     };
     box.addEventListener('input', e => { own[+e.target.dataset.i][e.target.dataset.k] = e.target.value; });
@@ -600,7 +614,7 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.up) { const i = +b.dataset.up; [own[i - 1], own[i]] = [own[i], own[i - 1]]; draw(); }
       else if (b.dataset.rm) { own.splice(+b.dataset.rm, 1); draw(); }
-      else { own.push({ fi: '', sv: '' }); draw(own.length - 1); }
+      else { own.push({ fi: '', sv: '', en: '' }); draw(own.length - 1); }
     });
     par.addEventListener('change', inh); inh(); draw();
   }
@@ -655,7 +669,7 @@
 
   /* ---------- Muutoshistoria (vain omistaja) ---------- */
   const ENT = { products: 'Tuote', categories: 'Kategoria', brands: 'Merkki', orders: 'Tilaus' };
-  const FLD = { name: 'Nimi', name_sv: 'Nimi (ruotsi)', slug: 'Osoite (slug)', sku: 'SKU', price: 'Hinta', sale_price: 'Tarjoushinta (€)', vat_rate: 'ALV %', stock: 'Varasto',
+  const FLD = { name: 'Nimi', name_sv: 'Nimi (ruotsi)', name_en: 'Nimi (englanti)', description_en: 'Kuvaus (englanti)', slug: 'Osoite (slug)', sku: 'SKU', price: 'Hinta', sale_price: 'Tarjoushinta (€)', vat_rate: 'ALV %', stock: 'Varasto',
     is_active: 'Näkyvyys', condition: 'Kunto', category_id: 'Kategoria', brand_id: 'Merkki', description: 'Kuvaus (suomi)', description_sv: 'Kuvaus (ruotsi)',
     specs: 'Tekniset tiedot (suomi)', specs_sv: 'Tekniset tiedot (ruotsi)', parent_id: 'Yläkategoria', sort_order: 'Järjestys', fields: 'Tuotekentät', status: 'Tila', notes: 'Lisätiedot', logo_url: 'Logo' };
   function fmtVal(k, v) {
@@ -679,12 +693,12 @@
     st.hist = data;
     const draw = () => {
       const q = st.hq.toLowerCase();
-      const list = st.hist.filter(h => (!st.hent || h.entity === st.hent) && (!q || [h.label, h.user_email].join(' ').toLowerCase().includes(q)));
+      const list = st.hist.filter(h => (!st.hent || h.entity === st.hent) && (!q || [h.label, savedName(h.label), h.user_email].join(' ').toLowerCase().includes(q)));
       $('#hl').innerHTML = list.length ? `<ul class="hist">${list.map(h => {
         const who = h.user_email || T('Verkkokauppa (asiakas)');
         const what = h.action === 'insert' ? T('lisäsi') : h.action === 'delete' ? T('poisti') : T('muutti');
         const ch = h.changes ? Object.entries(h.changes).map(([k, [a, b]]) => `<li><span>${T(FLD[k] || k)}</span> ${fmtVal(k, a)} <i>→</i> <b>${fmtVal(k, b)}</b></li>`).join('') : '';
-        return `<li class="hist__i hist__i--${h.action}"><div class="hist__h"><time>${date(h.at)}</time><span><b>${esc(who)}</b> ${what} ${T(ENT[h.entity] || h.entity).toLowerCase()} <b>${esc(h.label || '')}</b></span></div>${ch ? `<ul class="hist__c">${ch}</ul>` : ''}</li>`;
+        return `<li class="hist__i hist__i--${h.action}"><div class="hist__h"><time>${date(h.at)}</time><span><b>${esc(who)}</b> ${what} ${T(ENT[h.entity] || h.entity).toLowerCase()} <b>${esc(savedName(h.label || ''))}</b></span></div>${ch ? `<ul class="hist__c">${ch}</ul>` : ''}</li>`;
       }).join('')}</ul>` : `<div class="empty">${ic('clock')}<p>${T('Ei vielä muutoksia.')}</p></div>`;
     };
     $('#hq').addEventListener('input', e => { st.hq = e.target.value; draw(); });
@@ -701,7 +715,7 @@
       <div class="card"><div class="tw"><table class="tbl"><thead><tr><th>#</th><th>${T('Päivä')}</th><th>${T('Asiakas')}</th><th>${T('Toimitus')}</th><th class="r">${T('Summa')}</th><th>${T('Tila')}</th></tr></thead><tbody id="ot"></tbody></table></div><div id="oe"></div></div>`;
     const draw = () => {
       const list = st.orders.filter(o => !st.ostat || o.status === st.ostat);
-      $('#ot').innerHTML = list.map(o => `<tr data-order="${o.id}"><td><b>${o.order_number}</b></td><td>${date(o.created_at)}</td><td>${esc(o.customer_name)}<small>${esc(o.customer_email)}</small></td><td>${esc(o.shipping_method || '')}</td><td class="r"><b>${eur(o.total)}</b></td><td><span class="st st--${o.status}">${T(o.status)}</span></td></tr>`).join('');
+      $('#ot').innerHTML = list.map(o => `<tr data-order="${o.id}"><td><b>${o.order_number}</b></td><td>${date(o.created_at)}</td><td>${esc(o.customer_name)}<small>${esc(o.customer_email)}</small></td><td>${esc(T(o.shipping_method || ''))}</td><td class="r"><b>${eur(o.total)}</b></td><td><span class="st st--${o.status}">${T(o.status)}</span></td></tr>`).join('');
       $('#oe').innerHTML = list.length ? '' : st.orders.length ? empty(T('Ei hakutuloksia.')) : `<div class="empty">${ic('cart')}<p><b>${T('Ei vielä tilauksia.')}</b><br>${T('Tilaukset näkyvät täällä, kun verkkokauppa on kytketty tietokantaan.')}</p></div>`;
       $('.tw', m).hidden = !list.length;
     };
@@ -717,9 +731,9 @@
     dialog(`${T('Tilaus')} #${o.order_number}`, `<div class="od">
       <div class="od__grid"><div><small>${T('Päivä')}</small><b>${date(o.created_at)}</b></div><div><small>${T('Asiakas')}</small><b>${esc(o.customer_name)}</b></div>
         <div><small>${T('Sähköposti')}</small><a href="mailto:${esc(o.customer_email)}">${esc(o.customer_email)}</a></div><div><small>${T('Puhelin')}</small>${o.customer_phone ? `<a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a>` : '–'}</div>
-        <div><small>${T('Toimitus')}</small><b>${esc(o.shipping_method || '–')}</b>${addr ? `<span>${esc(addr)}</span>` : ''}</div><div><small>${T('Maksu')}</small><b>${esc(o.payment_provider || '–')}</b>${o.payment_reference ? `<span>${esc(o.payment_reference)}</span>` : ''}</div></div>
+        <div><small>${T('Toimitus')}</small><b>${esc(T(o.shipping_method || '–'))}</b>${addr ? `<span>${esc(addr)}</span>` : ''}</div><div><small>${T('Maksu')}</small><b>${esc(o.payment_provider || '–')}</b>${o.payment_reference ? `<span>${esc(T(o.payment_reference))}</span>` : ''}</div></div>
       <h3>${T('Tuotteet tilauksessa')}</h3>
-      <ul class="od__items">${o.order_items.map(i => `<li><span>${i.quantity} × ${esc(i.product_name)}</span><b>${eur(i.unit_price * i.quantity)}</b></li>`).join('')}
+      <ul class="od__items">${o.order_items.map(i => `<li><span>${i.quantity} × ${esc(savedName(i.product_name, i.product_id))}</span><b>${eur(i.unit_price * i.quantity)}</b></li>`).join('')}
         <li><span>${T('Toimitus')}</span><b>${eur(o.shipping_cost)}</b></li><li class="tot"><span>${T('Yhteensä')}</span><b>${eur(o.total)}</b></li></ul>
       ${o.notes ? `<h3>${T('Lisätiedot')}</h3><p>${esc(o.notes)}</p>` : ''}
       ${fld(T('Päivitä tila'), `<select class="in sel" name="status">${STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${T(s)}</option>`).join('')}</select>`)}</div>`, async f => {

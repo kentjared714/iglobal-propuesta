@@ -24,3 +24,4 @@ Uuden käyttäjän lisääminen: Supabase → Authentication → Users → Add u
 - `audit_log`: triggerit tallentavat jokaisen tuotteen, kategorian, merkin ja tilauksen muutoksen (kuka, milloin, vanha → uusi). Vain omistaja (`staff.role = 'owner'`) näkee historian.
 - `categories.fields` (jsonb): kategorian omat tuotekentät `[{"fi","sv"}]`; arvot tallentuvat tuotteen `specs` / `specs_sv` -sarakkeisiin.
 - `contact_messages.handled_at`: milloin viesti merkittiin käsitellyksi paneelissa.
+- `products.name_en`, `products.description_en`, `categories.name_en` ja `fields[].en`: englanninkieliset tekstit; tyhjänä käännetään automaattisesti (`assets/js/i18n-en.js`).

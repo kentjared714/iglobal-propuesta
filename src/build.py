@@ -775,7 +775,7 @@ SV_PASS = set()
 EN_MISSING = set()
 EN_PASS = set()
 REPAIRS_EN = {'Näytön vaihto': 'Screen replacement', 'Akun vaihto': 'Battery replacement', 'Kameralinssi': 'Camera lens', 'Rungon vaihto': 'Frame replacement', 'Takalasi': 'Back glass', 'Takakamera': 'Rear camera', 'Etukamera': 'Front camera', 'Voluuminappi': 'Volume button', 'Kaiutin': 'Speaker', 'Korvakaiutin': 'Earpiece speaker', 'Latauspää': 'Charging port'}
-COLORS_EN = {'Valkoinen': 'White', 'Mustansininen': 'Deep Blue', 'Musta': 'Black', 'Pinkki': 'Pink', 'Grafiitti': 'Graphite', 'Kulta': 'Gold', 'Sininen': 'Blue', 'Punainen': 'Red', 'Vihreä': 'Green', 'Violetti': 'Purple', 'Hopea': 'Silver', 'Harmaa': 'Grey', 'Keltainen': 'Yellow', 'Liila': 'Lilac', 'Panssarilasi': 'Screen protector', 'Suojakuori': 'Case', 'Latauskaapeli': 'Charging cable', 'Laturi': 'Charger', 'Pelitietokone': 'Gaming PC', 'Kannettava': 'Laptop'}
+COLORS_EN = {'Vaaleanpunainen': 'Light Pink', 'Valkoinen': 'White', 'Mustansininen': 'Deep Blue', 'Musta': 'Black', 'Pinkki': 'Pink', 'Grafiitti': 'Graphite', 'Kulta': 'Gold', 'Sininen': 'Blue', 'Punainen': 'Red', 'Vihreä': 'Green', 'Violetti': 'Purple', 'Hopea': 'Silver', 'Harmaa': 'Grey', 'Keltainen': 'Yellow', 'Liila': 'Lilac', 'Panssarilasi': 'Screen protector', 'Suojakuori': 'Case', 'Latauskaapeli': 'Charging cable', 'Laturi': 'Charger', 'Pelitietokone': 'Gaming PC', 'Kannettava': 'Laptop'}
 COND_EN = {'Erinomainen': 'Excellent', 'Hyvä': 'Good', 'Avaamaton': 'Unopened', 'Uudenveroinen': 'Like new', 'Uusi': 'New'}
 def en_name(n):
     for a, c in COLORS_EN.items(): n = re.sub(r'\b' + a + r'\b', c, n)
@@ -827,6 +827,7 @@ def to_lang(out, fname, lang):
     s = s.replace('href="https://fonts', 'href="https://fonts')
     def back(m):
         sc = scripts[int(m.group(1))]
+        if lang == 'en' and 'assets/js/shop.js' in sc: sc = f'<script src="assets/js/i18n-en.js?v={ver("assets/js/i18n-en.js")}" defer></script>\n' + sc
         sc = sc.replace('src="assets/', 'src="../assets/').replace('iGlobal Solution kartalla', 'iGlobal Solution på kartan' if lang == 'sv' else 'iGlobal Solution on the map')
         return sc
     s = re.sub(r'\x00(\d+)\x00', back, s)
@@ -836,6 +837,6 @@ if __name__ == '__main__':
     build_index(); build_shop(); build_huolto(); build_posti(); build_pc(); build_about(); build_contact()
     for b in ORDER: build_brand(b)
     adm = ROOT / 'admin/index.html'  # paneelin CSS/JS: sama ?v=hash
-    adm.write_text(re.sub(r'(href|src)="(admin\.css|admin\.js|supabase\.js)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={ver("admin/" + m[2])}"', adm.read_text()))
+    adm.write_text(re.sub(r'(href|src)="(\.\./assets/js/i18n-en\.js|admin\.css|admin\.js|supabase\.js)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={ver((ROOT / "admin" / m[2]).resolve().relative_to(ROOT))}"', adm.read_text()))
     if SV_MISSING: print('SV puuttuu:', *sorted(SV_MISSING), sep='\n  ')
     if EN_MISSING: print('EN missing:', *sorted(EN_MISSING), sep='\n  ')
