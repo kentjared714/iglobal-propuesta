@@ -11,7 +11,7 @@ Criterio: moderno, serio y profesional; sin saturar (no aplicar todo con la mism
 
 ## Otras ideas anotadas
 - Panel: redondeo de precios con descuento – el usuario dijo que no importa por ahora.
-- Panel fase 2: atributos dinámicos (campos propios por categoría), importar/exportar CSV. (✅ verificación en dos pasos, resumen de ventas y mensajes hechos)
+- Panel fase 2: importar/exportar (el usuario prefiere Excel, no CSV). Campos por categoría: hechos, a prueba (ver HANDOFF para deshacer). (✅ verificación en dos pasos, resumen de ventas y mensajes hechos)
 - Confirmar con Ken el horario del 24.12 y 31.12 (ahora: 24 cerrado, 31 normal).
 - Revisar el nombre sueco de «Apple iPhone 16 Panssarilasi (Full Cover)»: dice «iPhone 16 Plus».
 - Ordenar `style.css` (reglas repetidas acumuladas)

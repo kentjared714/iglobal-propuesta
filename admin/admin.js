@@ -56,6 +56,8 @@
   const EN = {"Kirjaudu sisään": "Sign in", "Sähköposti": "Email", "Salasana": "Password", "Kirjaudu": "Sign in", "Hallintapaneeli": "Admin panel", "Väärä sähköposti tai salasana.": "Wrong email or password.", "Kirjaudu ulos": "Sign out", "Ei käyttöoikeutta": "No access", "Tililläsi ei ole oikeuksia hallintapaneeliin. Pyydä omistajaa lisäämään sinut.": "Your account has no access to the admin panel. Ask the owner to add you.", "Tuotteet": "Products", "Kategoriat & merkit": "Categories & brands", "Varasto": "Stock", "Tilaukset": "Orders", "Uusi tuote": "New product", "Hae tuotteita…": "Search products…", "Kaikki kategoriat": "All categories", "Kaikki": "All", "Näkyvissä": "Visible", "Piilotettu": "Hidden", "Nimi": "Name", "Kategoria": "Category", "Merkki": "Brand", "Hinta": "Price", "Tila": "Status", "Muokkaa": "Edit", "Poista": "Delete", "Ei vielä tuotteita.": "No products yet.", "Lisää ensimmäinen tuote": "Add the first product", "Ei hakutuloksia.": "No results.", "Muokkaa tuotetta": "Edit product", "Nimi (suomi)": "Name (Finnish)", "Nimi (ruotsi)": "Name (Swedish)", "Osoite (slug)": "URL (slug)", "SKU": "SKU", "Kunto": "Condition", "Ei valittu": "Not selected", "Normaalihinta (€)": "Regular price (€)", "Tarjoushinta (€)": "Sale price (€)", "ALV %": "VAT %", "Varastossa (kpl)": "In stock (pcs)", "Näkyy verkkokaupassa": "Visible in the online shop", "Kuvaus (suomi)": "Description (Finnish)", "Kuvaus (ruotsi)": "Description (Swedish)", "Kuvat": "Images", "Lisää kuvia": "Add images", "JPG, PNG tai WebP, enintään 5 Mt.": "JPG, PNG or WebP, max 5 MB.", "Tallenna": "Save", "Peruuta": "Cancel", "Tallennettu": "Saved", "Poistettu": "Deleted", "Täytä pakolliset kentät.": "Fill in the required fields.", "Poistetaanko": "Delete", "Kategoriat": "Categories", "Merkit": "Brands", "Lisää kategoria": "Add category", "Lisää merkki": "Add brand", "Yläkategoria": "Parent category", "Ei yläkategoriaa": "No parent category", "Järjestys": "Order", "Ei vielä kategorioita.": "No categories yet.", "Ei vielä merkkejä.": "No brands yet.", "Poistetaanko kategoria? Sen tuotteet ja alakategoriat jäävät ilman yläkategoriaa.": "Delete the category? Its products and subcategories will be left without a category.", "Poistetaanko merkki? Sen tuotteet jäävät ilman merkkiä.": "Delete the brand? Its products will be left without a brand.", "Poistetaanko tuote? Aiemmat tilaukset säilyvät.": "Delete the product? Past orders are kept.", "Muokkaa kategoriaa": "Edit category", "Muokkaa merkkiä": "Edit brand", "Näkyvä": "Visible", "Vähissä": "Low", "Loppu": "Sold out", "OK": "OK", "Näytä vain vähissä olevat": "Show only low stock", "Varastoarvo": "Stock value", "tuotetta": "products", "kpl": "pcs", "Varasto päivitetty": "Stock updated", "Tilaus": "Order", "Päivä": "Date", "Asiakas": "Customer", "Toimitus": "Delivery", "Summa": "Amount", "Puhelin": "Phone", "Osoite": "Address", "Ei vielä tilauksia.": "No orders yet.", "Tilaukset näkyvät täällä, kun verkkokauppa on kytketty tietokantaan.": "Orders appear here once the online shop is connected to the database.", "Tuotteet tilauksessa": "Products in the order", "Lisätiedot": "Notes", "Maksu": "Payment", "Päivitä tila": "Update status", "Yhteensä": "Total", "pending": "New", "paid": "Paid", "processing": "Processing", "shipped": "Shipped", "completed": "Completed", "cancelled": "Cancelled", "new": "New", "unopened": "Unopened", "like_new": "Like new", "excellent": "Excellent", "good": "Good", "fair": "Fair", "Tekniset tiedot (suomi)": "Specifications (Finnish)", "Tekniset tiedot (ruotsi)": "Specifications (Swedish)", "Muisti: 128 GB": "Muisti: 128 GB", "Minne: 128 GB": "Minne: 128 GB", "Yksi tieto per rivi, muodossa Nimi: arvo.": "One item per line, in the form Name: value.", "Valitse kaikki": "Select all", "Valitse": "Select", "valittu": "selected", "Arvo": "Value", "Käytä": "Apply", "Tyhjennä valinta": "Clear selection", "Aseta varasto": "Set stock", "Lisää / vähennä varastoa": "Add / remove stock", "Muuta hintaa": "Change price", "Aseta alennus": "Set discount", "Poista alennus": "Remove discount", "Näytä verkkokaupassa": "Show in the online shop", "Piilota verkkokaupasta": "Hide from the online shop", "Anna arvo.": "Enter a value.", "Arvo ei kelpaa tähän toimintoon.": "The value is not valid for this action.", "tuotetta päivitetty": "products updated", "Muutoshistoria": "Change history", "Kuka muutti mitä ja milloin.": "Who changed what and when.", "Hae nimellä tai käyttäjällä…": "Search by name or user…", "Ei vielä muutoksia.": "No changes yet.", "Verkkokauppa (asiakas)": "Online shop (customer)", "lisäsi": "added", "poisti": "deleted", "muutti": "changed", "Tuote": "Product", "Näkyvyys": "Visibility", "Logo": "Logo", "Teema": "Theme", "Automaattinen": "Automatic", "Vaalea": "Light", "Tumma": "Dark", "Pakollinen": "Required", "Avaa verkkokauppa": "Open the online shop", "Ladataan…": "Loading…", "Kuvan lataus epäonnistui": "Image upload failed", "Kaksivaiheinen tunnistus": "Two-step verification", "Syötä todennussovelluksen 6-numeroinen koodi.": "Enter the 6-digit code from your authenticator app.", "Koodi": "Code", "Vahvista": "Verify", "Väärä koodi. Yritä uudelleen.": "Wrong code. Try again.", "Ota kaksivaiheinen tunnistus käyttöön": "Turn on two-step verification", "Hallintapaneeli vaatii kaksivaiheisen tunnistuksen.": "The admin panel requires two-step verification.", "Skannaa QR-koodi todennussovelluksella (esim. Google Authenticator tai Microsoft Authenticator) ja syötä sen näyttämä koodi.": "Scan the QR code with an authenticator app (e.g. Google Authenticator or Microsoft Authenticator) and enter the code it shows.", "Etkö voi skannata? Syötä tämä avain sovellukseen:": "Can't scan? Enter this key in the app:"};
   Object.assign(SV, { 'Yleiskatsaus': 'Översikt', 'Viestit': 'Meddelanden', 'Myynti tänään': 'Försäljning i dag', 'Myynti tässä kuussa': 'Försäljning denna månad', 'Viime kuussa': 'Förra månaden', 'Avoimet tilaukset': 'Öppna beställningar', 'odottaa käsittelyä': 'väntar på hantering', 'Uudet viestit': 'Nya meddelanden', 'vastaamatta': 'obesvarade', 'tilausta': 'beställningar', 'tilaus': 'beställning', 'Myynti, viimeiset 30 päivää': 'Försäljning, senaste 30 dagarna', 'Perutut tilaukset eivät ole mukana.': 'Avbrutna beställningar räknas inte med.', 'Näytä taulukkona': 'Visa som tabell', 'Viimeisimmät tilaukset': 'Senaste beställningarna', 'Myydyimmät, 30 päivää': 'Mest sålda, 30 dagar', 'Täydennettävä varasto': 'Lager att fylla på', 'Varasto kunnossa.': 'Lagret är i ordning.', 'Ei myyntiä tällä jaksolla.': 'Ingen försäljning under perioden.', 'Näytä kaikki': 'Visa alla', 'Käsittelemättömät': 'Ohanterade', 'Käsitellyt': 'Hanterade', 'Merkitse käsitellyksi': 'Markera som hanterad', 'Palauta käsittelemättömiin': 'Markera som ohanterad', 'Vastaa': 'Svara', 'Sähköposti-ilmoitus ei lähtenyt': 'E-postaviseringen skickades inte', 'Ei viestejä.': 'Inga meddelanden.', 'Yhteydenotot ja huoltopyynnöt verkkosivuilta.': 'Kontakter och servicebegäranden från webbplatsen.' });
   Object.assign(EN, { 'Yleiskatsaus': 'Overview', 'Viestit': 'Messages', 'Myynti tänään': 'Sales today', 'Myynti tässä kuussa': 'Sales this month', 'Viime kuussa': 'Last month', 'Avoimet tilaukset': 'Open orders', 'odottaa käsittelyä': 'waiting to be handled', 'Uudet viestit': 'New messages', 'vastaamatta': 'unanswered', 'tilausta': 'orders', 'tilaus': 'order', 'Myynti, viimeiset 30 päivää': 'Sales, last 30 days', 'Perutut tilaukset eivät ole mukana.': 'Cancelled orders are not included.', 'Näytä taulukkona': 'Show as table', 'Viimeisimmät tilaukset': 'Latest orders', 'Myydyimmät, 30 päivää': 'Best sellers, 30 days', 'Täydennettävä varasto': 'Stock to refill', 'Varasto kunnossa.': 'Stock is fine.', 'Ei myyntiä tällä jaksolla.': 'No sales in this period.', 'Näytä kaikki': 'Show all', 'Käsittelemättömät': 'Unhandled', 'Käsitellyt': 'Handled', 'Merkitse käsitellyksi': 'Mark as handled', 'Palauta käsittelemättömiin': 'Mark as unhandled', 'Vastaa': 'Reply', 'Sähköposti-ilmoitus ei lähtenyt': 'Email notification was not sent', 'Ei viestejä.': 'No messages.', 'Yhteydenotot ja huoltopyynnöt verkkosivuilta.': 'Contact and repair requests from the website.' });
+  Object.assign(SV, { 'Kategorian kentät': 'Kategorins fält', 'Muut tiedot (suomi)': 'Övriga uppgifter (finska)', 'Muut tiedot (ruotsi)': 'Övriga uppgifter (svenska)', 'Suomeksi': 'På finska', 'Ruotsiksi': 'På svenska', 'sama kuin suomeksi': 'samma som på finska', 'Valitse kategoria, niin sen omat kentät tulevat näkyviin.': 'Välj en kategori så visas dess egna fält.', 'Tyhjiä kenttiä ei näytetä verkkokaupassa.': 'Tomma fält visas inte i webbutiken.', 'Tuotekentät': 'Produktfält', 'Nämä kentät kysytään, kun kategoriaan lisätään tuote.': 'De här fälten efterfrågas när en produkt läggs till i kategorin.', 'Yläkategoriasta': 'Från huvudkategorin', 'Lisää kenttä': 'Lägg till fält', 'Siirrä ylös': 'Flytta upp', 'Kentän nimen muuttaminen ei muuta jo tallennettuja tuotteita.': 'Att byta namn på ett fält ändrar inte redan sparade produkter.', 'Kentät': 'Fält' });
+  Object.assign(EN, { 'Kategorian kentät': 'Category fields', 'Muut tiedot (suomi)': 'Other details (Finnish)', 'Muut tiedot (ruotsi)': 'Other details (Swedish)', 'Suomeksi': 'In Finnish', 'Ruotsiksi': 'In Swedish', 'sama kuin suomeksi': 'same as Finnish', 'Valitse kategoria, niin sen omat kentät tulevat näkyviin.': 'Choose a category to see its own fields.', 'Tyhjiä kenttiä ei näytetä verkkokaupassa.': 'Empty fields are not shown in the shop.', 'Tuotekentät': 'Product fields', 'Nämä kentät kysytään, kun kategoriaan lisätään tuote.': 'These fields are asked for when a product is added to the category.', 'Yläkategoriasta': 'From the parent category', 'Lisää kenttä': 'Add field', 'Siirrä ylös': 'Move up', 'Kentän nimen muuttaminen ei muuta jo tallennettuja tuotteita.': 'Renaming a field does not change products already saved.', 'Kentät': 'Fields' });
   const T = s => lang === 'sv' ? (SV[s] || FI[s] || s) : lang === 'en' ? (EN[s] || FI[s] || s) : (FI[s] || s);
   const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'completed', 'cancelled'];
   const CONDS = ['new', 'unopened', 'like_new', 'excellent', 'good', 'fair'];
@@ -74,6 +76,7 @@
     stack: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', cart: '<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
     home: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
     img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   };
@@ -428,13 +431,58 @@
   /* ---------- Tuotelomake ---------- */
   const specsText = a => (a || []).map(([k, v]) => `${k}: ${v}`).join('\n');
   const parseSpecs = t => t.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; }).filter(([k, v]) => v);
+  /* ---------- Kategorian omat kentät ----------
+     Kategoria määrittää vain kenttien nimet (categories.fields); arvot tallentuvat tuotteen specs / specs_sv -tietoihin. */
+  const fieldsOf = id => { // yläkategorian kentät ensin, sitten omat
+    const out = [], seen = new Set(), chain = [];
+    for (let c = st.cats.find(x => x.id === id); c && !chain.includes(c); c = st.cats.find(x => x.id === c.parent_id)) chain.unshift(c);
+    chain.forEach(c => (c.fields || []).forEach(f => { if (!seen.has(f.fi)) { seen.add(f.fi); out.push(f); } }));
+    return out;
+  };
+  /* Aiemmin käytetyt arvot ehdotuksiksi: suomi → ruotsi */
+  const usedValues = fd => {
+    const m = new Map();
+    st.products.forEach(p => { const a = (p.specs || []).find(s => s[0] === fd.fi); if (a && !m.has(a[1])) m.set(a[1], (p.specs_sv || []).find(s => s[0] === fd.sv)?.[1] || a[1]); });
+    return m;
+  };
+  function specEditor(box, f, p) {
+    let fi = (p.specs || []).map(x => [...x]), sv = (p.specs_sv || []).map(x => [...x]), fields = [];
+    const take = (arr, k) => { const i = arr.findIndex(x => x[0] === k); return i < 0 ? '' : arr.splice(i, 1)[0][1]; };
+    const read = () => { // lomake → [nimi, arvo] -listat; tyhjä ruotsi = sama kuin suomeksi
+      const a = [], b = [];
+      fields.forEach((fd, i) => {
+        const v = $(`[data-ff="${i}"]`, box).value.trim(), w = $(`[data-fs="${i}"]`, box).value.trim() || v;
+        if (v) a.push([fd.fi, v]); if (w) b.push([fd.sv || fd.fi, w]);
+      });
+      return [[...a, ...parseSpecs(f.specs.value)], [...b, ...parseSpecs(f.specs_sv.value)]];
+    };
+    const draw = () => {
+      fields = fieldsOf(f.category_id.value);
+      const a = fi.slice(), b = sv.slice();
+      box.innerHTML = fields.length ? `<div class="cf__h"><span></span><small>${T('Suomeksi')}</small><small>${T('Ruotsiksi')}</small></div>` + fields.map((fd, i) => {
+        const v = take(a, fd.fi), w = take(b, fd.sv || fd.fi), lbl = esc(lang === 'sv' ? fd.sv || fd.fi : fd.fi);
+        return `<div class="cf__r"><b>${lbl}</b><input class="in" data-ff="${i}" list="cf-${i}" autocomplete="off" value="${esc(v)}" aria-label="${lbl} – ${T('Suomeksi')}"><input class="in" data-fs="${i}" autocomplete="off" value="${esc(w === v ? '' : w)}" placeholder="${T('sama kuin suomeksi')}" aria-label="${lbl} – ${T('Ruotsiksi')}"><datalist id="cf-${i}">${[...usedValues(fd).keys()].map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>`;
+      }).join('') + `<small class="hint">${T('Tyhjiä kenttiä ei näytetä verkkokaupassa.')}</small>` : `<p class="hint">${T('Valitse kategoria, niin sen omat kentät tulevat näkyviin.')}</p>`;
+      f.specs.value = specsText(a); f.specs_sv.value = specsText(b);
+    };
+    box.addEventListener('change', e => { // tuttu arvo → ruotsinnos valmiiksi
+      const i = e.target.dataset.ff; if (i == null) return;
+      const s = $(`[data-fs="${i}"]`, box), w = usedValues(fields[i]).get(e.target.value.trim());
+      if (!s.value.trim() || s.dataset.auto) { s.value = w && w !== e.target.value.trim() ? w : ''; s.dataset.auto = '1'; }
+    });
+    box.addEventListener('input', e => { if (e.target.dataset.fs != null) delete e.target.dataset.auto; });
+    f.category_id.addEventListener('change', () => { [fi, sv] = read(); draw(); });
+    draw();
+    return read;
+  }
+
   function productForm(p) {
     const isNew = !p; p = p || { is_active: true, vat_rate: 25.5, stock: 1, product_images: [] };
     const images = p.product_images.map(i => ({ ...i })), removed = [], added = [];
     const body = `<div class="grid2">
       ${fld(req('Nimi (suomi)'), `<input class="in" name="name" required value="${esc(p.name)}">`)}
       ${fld(T('Nimi (ruotsi)'), `<input class="in" name="name_sv" value="${esc(p.name_sv)}">`)}
-      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9-]+" value="${esc(p.slug)}">`)}
+      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9\\-]+" value="${esc(p.slug)}">`)}
       ${fld(T('SKU'), `<input class="in" name="sku" value="${esc(p.sku)}">`)}
       ${fld(T('Kategoria'), `<select class="in sel" name="category_id"><option value="">${T('Ei valittu')}</option>${catTree().map(c => `<option value="${c.id}" ${p.category_id === c.id ? 'selected' : ''}>${'— '.repeat(c.depth)}${esc(catName(c))}</option>`).join('')}</select>`)}
       ${fld(T('Merkki'), `<select class="in sel" name="brand_id"><option value="">${T('Ei valittu')}</option>${st.brands.map(b => `<option value="${b.id}" ${p.brand_id === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>`)}
@@ -446,18 +494,20 @@
       <label class="chk"><input type="checkbox" name="is_active" ${p.is_active ? 'checked' : ''}> ${T('Näkyy verkkokaupassa')}</label>
       ${fld(T('Kuvaus (suomi)'), `<textarea class="in" name="description" rows="4">${esc(p.description)}</textarea>`, 'full')}
       ${fld(T('Kuvaus (ruotsi)'), `<textarea class="in" name="description_sv" rows="4">${esc(p.description_sv)}</textarea>`, 'full')}
-      ${fld(T('Tekniset tiedot (suomi)'), `<textarea class="in" name="specs" rows="5" placeholder="${T('Muisti: 128 GB')}">${esc(specsText(p.specs))}</textarea>`, 'full')}
-      ${fld(T('Tekniset tiedot (ruotsi)'), `<textarea class="in" name="specs_sv" rows="5" placeholder="${T('Minne: 128 GB')}">${esc(specsText(p.specs_sv))}</textarea>`, 'full')}
+      <div class="f full"><span>${T('Kategorian kentät')}</span><div class="cf" id="cf"></div></div>
+      ${fld(T('Muut tiedot (suomi)'), `<textarea class="in" name="specs" rows="3" placeholder="${T('Muisti: 128 GB')}"></textarea>`)}
+      ${fld(T('Muut tiedot (ruotsi)'), `<textarea class="in" name="specs_sv" rows="3" placeholder="${T('Minne: 128 GB')}"></textarea>`)}
       <small class="hint full">${T('Yksi tieto per rivi, muodossa Nimi: arvo.')}</small>
       <div class="f full"><span>${T('Kuvat')}</span><div class="imgs" id="imgs"></div><small class="hint">${T('JPG, PNG tai WebP, enintään 5 Mt.')}</small></div>
     </div>`;
     const d = dialog(isNew ? T('Uusi tuote') : T('Muokkaa tuotetta'), body, async f => {
+      const [specs, specs_sv] = readSpecs();
       const row = {
         name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, slug: f.slug.value.trim(), sku: f.sku.value.trim() || null,
         category_id: f.category_id.value || null, brand_id: f.brand_id.value || null, condition: f.condition.value || null,
         stock: parseInt(f.stock.value, 10) || 0, price: num(f.price.value), sale_price: num(f.sale_price.value), vat_rate: num(f.vat_rate.value),
         is_active: f.is_active.checked, description: f.description.value.trim() || null, description_sv: f.description_sv.value.trim() || null,
-        specs: parseSpecs(f.specs.value), specs_sv: parseSpecs(f.specs_sv.value),
+        specs, specs_sv,
       };
       const r = isNew ? await sb.from('products').insert(row).select().single() : await sb.from('products').update(row).eq('id', p.id).select().single();
       if (r.error) throw r.error;
@@ -481,6 +531,7 @@
       await load(['products']); shell();
     }, T('Poistetaanko tuote? Aiemmat tilaukset säilyvät.'));
     const f = $('form', d);
+    const readSpecs = specEditor($('#cf', d), f, p);
     let slugTouched = !isNew;
     f.slug.addEventListener('input', () => slugTouched = true);
     f.name.addEventListener('input', () => { if (!slugTouched) f.slug.value = slugify(f.name.value); });
@@ -503,7 +554,7 @@
     const cats = catTree();
     m.innerHTML = head(T('Kategoriat & merkit'), '') + `<div class="cols">
       <section class="card"><div class="card__h"><h2>${T('Kategoriat')}</h2><button class="b b--p b--sm" data-newcat>${ic('plus')} ${T('Lisää kategoria')}</button></div>
-        ${cats.length ? `<ul class="lst">${cats.map(c => `<li style="--d:${c.depth}"><div><b>${esc(c.name)}</b>${c.name_sv ? `<small>${esc(c.name_sv)}</small>` : ''}</div>
+        ${cats.length ? `<ul class="lst">${cats.map(c => `<li style="--d:${c.depth}"><div><b>${esc(c.name)}</b>${c.name_sv ? `<small>${esc(c.name_sv)}</small>` : ''}</div>${fieldsOf(c.id).length ? `<small class="cnt cnt--f">${T('Kentät')}: ${fieldsOf(c.id).length}</small>` : ''}
           <span class="cnt">${st.products.filter(p => p.category_id === c.id).length}</span>${c.is_active ? '' : `<span class="pill">${T('Piilotettu')}</span>`}
           <button class="ib" data-cat="${c.id}" aria-label="${T('Muokkaa')}">${ic('edit')}</button></li>`).join('')}</ul>` : empty(T('Ei vielä kategorioita.'))}</section>
       <section class="card"><div class="card__h"><h2>${T('Merkit')}</h2><button class="b b--p b--sm" data-newbrand>${ic('plus')} ${T('Lisää merkki')}</button></div>
@@ -519,14 +570,17 @@
   function catForm(c) {
     const isNew = !c; c = c || { is_active: true, sort_order: 0 };
     const desc = new Set(isNew ? [] : [c.id, ...catTree().filter(x => x.path.includes(c.id)).map(x => x.id)]);
-    dialog(isNew ? T('Lisää kategoria') : T('Muokkaa kategoriaa'), `<div class="grid2">
+    const own = (c.fields || []).map(x => ({ ...x }));
+    const d = dialog(isNew ? T('Lisää kategoria') : T('Muokkaa kategoriaa'), `<div class="grid2">
       ${fld(req('Nimi (suomi)'), `<input class="in" name="name" required value="${esc(c.name)}">`)}
       ${fld(T('Nimi (ruotsi)'), `<input class="in" name="name_sv" value="${esc(c.name_sv)}">`)}
       ${fld(T('Yläkategoria'), `<select class="in sel" name="parent_id"><option value="">${T('Ei yläkategoriaa')}</option>${catTree().filter(x => !desc.has(x.id)).map(x => `<option value="${x.id}" ${c.parent_id === x.id ? 'selected' : ''}>${'— '.repeat(x.depth)}${esc(catName(x))}</option>`).join('')}</select>`)}
       ${fld(T('Järjestys'), `<input class="in" name="sort_order" type="number" step="1" value="${c.sort_order}">`)}
-      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9-]+" value="${esc(c.slug)}">`, 'full')}
-      <label class="chk"><input type="checkbox" name="is_active" ${c.is_active ? 'checked' : ''}> ${T('Näkyvä')}</label></div>`, async f => {
-      const row = { name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, parent_id: f.parent_id.value || null, sort_order: parseInt(f.sort_order.value, 10) || 0, slug: f.slug.value.trim(), is_active: f.is_active.checked };
+      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9\\-]+" value="${esc(c.slug)}">`, 'full')}
+      <label class="chk"><input type="checkbox" name="is_active" ${c.is_active ? 'checked' : ''}> ${T('Näkyvä')}</label>
+      <div class="f full"><span>${T('Tuotekentät')}</span><small class="hint">${T('Nämä kentät kysytään, kun kategoriaan lisätään tuote.')} ${T('Kentän nimen muuttaminen ei muuta jo tallennettuja tuotteita.')}</small><p class="cfe__inh" id="cfi"></p><div class="cfe" id="cfe"></div></div></div>`, async f => {
+      const row = { name: f.name.value.trim(), name_sv: f.name_sv.value.trim() || null, parent_id: f.parent_id.value || null, sort_order: parseInt(f.sort_order.value, 10) || 0, slug: f.slug.value.trim(), is_active: f.is_active.checked,
+        fields: own.map(x => ({ fi: x.fi.trim(), sv: x.sv.trim() || x.fi.trim() })).filter((x, i, a) => x.fi && a.findIndex(y => y.fi === x.fi) === i) };
       const r = isNew ? await sb.from('categories').insert(row) : await sb.from('categories').update(row).eq('id', c.id);
       if (r.error) throw r.error; await load(['cats']); shell();
     }, isNew ? null : async () => {
@@ -535,12 +589,26 @@
       await load(['cats', 'products']); shell();
     }, T('Poistetaanko kategoria? Sen tuotteet ja alakategoriat jäävät ilman yläkategoriaa.'));
     autoslug(c);
+    const box = $('#cfe', d), par = $('form', d).parent_id;
+    const inh = () => { const l = fieldsOf(par.value); $('#cfi', d).innerHTML = l.length ? `<b>${T('Yläkategoriasta')}:</b> ${l.map(x => esc(lang === 'sv' ? x.sv : x.fi)).join(', ')}` : ''; };
+    const draw = focus => {
+      box.innerHTML = own.map((x, i) => `<div class="cfe__r"><input class="in" data-k="fi" data-i="${i}" value="${esc(x.fi)}" placeholder="${T('Nimi (suomi)')}" aria-label="${T('Nimi (suomi)')}"><input class="in" data-k="sv" data-i="${i}" value="${esc(x.sv)}" placeholder="${T('Nimi (ruotsi)')}" aria-label="${T('Nimi (ruotsi)')}"><button type="button" class="ib" data-up="${i}" ${i ? '' : 'disabled'} aria-label="${T('Siirrä ylös')}" title="${T('Siirrä ylös')}">${ic('up')}</button><button type="button" class="ib" data-rm="${i}" aria-label="${T('Poista')}" title="${T('Poista')}">${ic('x')}</button></div>`).join('') + `<button type="button" class="b b--sm" data-add>${ic('plus')} ${T('Lisää kenttä')}</button>`;
+      if (focus != null) $(`[data-k="fi"][data-i="${focus}"]`, box)?.focus();
+    };
+    box.addEventListener('input', e => { own[+e.target.dataset.i][e.target.dataset.k] = e.target.value; });
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.up) { const i = +b.dataset.up; [own[i - 1], own[i]] = [own[i], own[i - 1]]; draw(); }
+      else if (b.dataset.rm) { own.splice(+b.dataset.rm, 1); draw(); }
+      else { own.push({ fi: '', sv: '' }); draw(own.length - 1); }
+    });
+    par.addEventListener('change', inh); inh(); draw();
   }
   function brandForm(b) {
     const isNew = !b; b = b || {};
     dialog(isNew ? T('Lisää merkki') : T('Muokkaa merkkiä'), `<div class="grid2">
       ${fld(req('Nimi'), `<input class="in" name="name" required value="${esc(b.name)}">`)}
-      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9-]+" value="${esc(b.slug)}">`)}</div>`, async f => {
+      ${fld(req('Osoite (slug)'), `<input class="in" name="slug" required pattern="[a-z0-9\\-]+" value="${esc(b.slug)}">`)}</div>`, async f => {
       const row = { name: f.name.value.trim(), slug: f.slug.value.trim() };
       const r = isNew ? await sb.from('brands').insert(row) : await sb.from('brands').update(row).eq('id', b.id);
       if (r.error) throw r.error; await load(['brands']); shell();
@@ -589,7 +657,7 @@
   const ENT = { products: 'Tuote', categories: 'Kategoria', brands: 'Merkki', orders: 'Tilaus' };
   const FLD = { name: 'Nimi', name_sv: 'Nimi (ruotsi)', slug: 'Osoite (slug)', sku: 'SKU', price: 'Hinta', sale_price: 'Tarjoushinta (€)', vat_rate: 'ALV %', stock: 'Varasto',
     is_active: 'Näkyvyys', condition: 'Kunto', category_id: 'Kategoria', brand_id: 'Merkki', description: 'Kuvaus (suomi)', description_sv: 'Kuvaus (ruotsi)',
-    specs: 'Tekniset tiedot (suomi)', specs_sv: 'Tekniset tiedot (ruotsi)', parent_id: 'Yläkategoria', sort_order: 'Järjestys', status: 'Tila', notes: 'Lisätiedot', logo_url: 'Logo' };
+    specs: 'Tekniset tiedot (suomi)', specs_sv: 'Tekniset tiedot (ruotsi)', parent_id: 'Yläkategoria', sort_order: 'Järjestys', fields: 'Tuotekentät', status: 'Tila', notes: 'Lisätiedot', logo_url: 'Logo' };
   function fmtVal(k, v) {
     if (v == null || v === '') return '–';
     if (k === 'price' || k === 'sale_price' || k === 'total' || k === 'shipping_cost') return eur(v);

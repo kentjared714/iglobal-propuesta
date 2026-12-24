@@ -22,3 +22,5 @@ Uuden käyttäjän lisääminen: Supabase → Authentication → Users → Add u
 ## Massamuokkaus ja muutoshistoria
 - `bulk_update_products(ids, action, value)`: varasto (aseta / ±), hinta ±%, alennus %, poista alennus, näytä / piilota. RLS pätee (vain henkilökunta).
 - `audit_log`: triggerit tallentavat jokaisen tuotteen, kategorian, merkin ja tilauksen muutoksen (kuka, milloin, vanha → uusi). Vain omistaja (`staff.role = 'owner'`) näkee historian.
+- `categories.fields` (jsonb): kategorian omat tuotekentät `[{"fi","sv"}]`; arvot tallentuvat tuotteen `specs` / `specs_sv` -sarakkeisiin.
+- `contact_messages.handled_at`: milloin viesti merkittiin käsitellyksi paneelissa.

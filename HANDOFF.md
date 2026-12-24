@@ -101,6 +101,8 @@ PENDIENTE.md         Lista de pendientes / ideas
 - Contador del menú «Varasto» = productos agotados.
 - **24.12.2026 – Yleiskatsaus** (pantalla inicial): ventas de hoy/mes, pedidos abiertos, mensajes nuevos, gráfico de 30 días, últimos pedidos, más vendidos, stock por reponer (usados: solo si 0; resto: ≤ 3). Los pedidos cancelados no cuentan.
 - **24.12.2026 – Viestit**: mensajes de los formularios (`contact_messages`), con responder / marcar como tratado (`handled_at`) y aviso si el email no salió. El personal no puede leer `ip_hash` ni editar otra cosa (permisos por columna).
+- **24.12.2026 – Campos por categoría (a prueba):** `categories.fields` = `[{"fi":"Muisti","sv":"Minne"}]`; las subcategorías heredan los del padre. Se editan en Kategoriat → lápiz. Los valores se guardan como siempre en `products.specs`/`specs_sv`; lo que no encaja queda en «Muut tiedot». Sugerencias y sueco automático salen de los productos existentes.
+  - **Para deshacerlo:** `git revert` del commit «Kategorioiden omat tuotekentät» (versión anterior: `fd288ab`), push a `main`, y opcional `alter table public.categories drop column fields;`. No se pierde ningún dato de productos.
 - Pedidos y mensajes se recargan al abrir esas vistas o volver a la pestaña. `build.py` pone `?v=hash` también en `admin/index.html`.
 - **Probar el panel sin tocar la base real:** simular Supabase con `page.route` + sesión falsa en localStorage (JWT con `aal:aal2`); probar permisos en SQL con un bloque `do $$ … raise exception` (se deshace solo).
 
