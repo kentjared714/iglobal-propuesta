@@ -501,7 +501,7 @@ form.sent+.form-ok{display:block}
 /* Global search */
 .gsearch{position:relative;max-width:640px}
 .gsearch .input{padding:1.1em 1.2em 1.1em 52px;font-size:1.08rem;border-radius:999px;background:var(--surface);border-color:transparent;box-shadow:var(--sh-lg)}
-.gsearch svg{position:absolute;left:20px;top:28px;transform:translateY(-50%);width:20px;color:var(--gray)}
+.gsearch>svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;color:var(--gray)}
 #gresults{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--surface);border-radius:20px;box-shadow:var(--sh-lg);overflow:hidden;z-index:20;color:var(--fg)}
 .gres{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
 a.gres:hover{background:var(--red-50)}
@@ -1094,4 +1094,29 @@ main > .hero:first-child,main > .phero:first-child{margin-top:-86px;padding-top:
   .phero__img:has(.ba){justify-self:stretch;display:grid;place-items:center}
   .phero .ba-wrap--page{justify-self:center;margin:-30px auto -110px;left:-18px}
   .phero .ba-wrap--page .ba{width:min(370px,28vw)}
+}
+
+/* Puhelin: tiiviimmät otsikkoalueet */
+@media (max-width:900px){.mbar{transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s}.mbar--off{transform:translateY(calc(100% + 20px));visibility:hidden}}
+@media (max-width:620px){
+  .hero .container{padding-block:26px 90px;gap:26px}
+  .hero .eyebrow,.phero .eyebrow{margin-bottom:.7rem}
+  .hero h1{font-size:2.35rem;margin-bottom:.8rem}
+  .hero__lead{font-size:1.05rem;line-height:1.5;margin-bottom:1.3rem}
+  .hero .hero__ctas{flex-wrap:nowrap;gap:10px;margin-bottom:1.3rem}
+  .hero .hero__ctas .btn{padding:.95em .6em;font-size:.95rem;white-space:nowrap;gap:.45em}
+  .hero__trust{flex-wrap:nowrap;justify-content:space-between;gap:12px;padding-top:1rem}
+  .hero__trust b{font-size:1.2rem;white-space:nowrap}.hero__trust div>span{font-size:.74rem;line-height:1.35}
+  .phero .container{padding-block:26px 40px;gap:26px}
+  .phero .crumbs{margin-bottom:12px}
+  .phero h1{font-size:2rem;margin-bottom:.7rem}
+  .phero p.lead{font-size:1.02rem;line-height:1.5}
+  .phero--shop .container{padding-block:20px 24px}
+  .phero--shop h1{font-size:1.75rem;margin-bottom:0}.phero--shop .eyebrow,.phero--shop p.lead{display:none}
+  .phero--shop .chips-row{flex-wrap:nowrap;overflow-x:auto;margin:14px -20px 0;padding:0 20px;scrollbar-width:none}.phero--shop .chips-row::-webkit-scrollbar{display:none}
+  .phero--shop .chip{flex:none}
+  .phero--shop+.shop-sec{padding-top:18px}
+  .shopx__search .input{padding-block:.8em}
+  .condf{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.condf::-webkit-scrollbar{display:none}.condf .check{flex:none}
+  .shopx__bar{flex-wrap:nowrap;align-items:center;margin-bottom:14px}.shopx__bar h2{font-size:1.25rem}.shopx__sort>span{display:none}
 }

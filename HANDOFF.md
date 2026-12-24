@@ -82,6 +82,8 @@ PENDIENTE.md         Lista de pendientes / ideas
 - Animaciones de PC/Post: **una sola vez** al entrar en pantalla; respetan «reducir movimiento».
 - **Móvil/tablet:** las tarjetas (servicios, marcas, productos, reseñas) se iluminan **de una en una en cascada** al pasar por el centro de la pantalla (y al tocarlas). Las 01–03 se iluminan mientras están en el centro.
 - **Tienda:** categorías de la izquierda con efecto tipo tarjeta al pasar el ratón.
+- **Festivos finlandeses** (24.12.2026): `isHoliday()` en `main.js` → estado abierto/cerrado, tabla de horario y cuenta atrás de la tienda (`window.IG_NOW`). 24.12 cerrado y 31.12 normal = suposición, confirmar con Ken.
+- **Móvil** (24.12.2026): cabeceras compactas; la barra inferior se oculta mientras se ven los botones de la portada.
 - Cotizador rápido, tablas de precios por marca con buscador/filtro por serie y **calculadora** (descuentos: Apple −20 € combo 2+ reparaciones; otras marcas −10 € batería con pantalla; Xiaomi sin descuento), buscador global de modelos, estado «Abierto/Cerrado» (Europe/Helsinki, L–V 10–17), formularios con validación que abren el correo (mailto a info@iglobal.fi), mapa que se carga al pulsar, preguntas frecuentes, línea de tiempo, reseñas.
 - **Banner de cookies eliminado** (a petición del usuario).
 - **Rendimiento:** catálogo y Supabase solo se cargan en tienda, portada (escaparate) o si el carrito tiene productos; scripts `defer`; sin blur pesado; medido con CPU ×4.
@@ -97,6 +99,10 @@ PENDIENTE.md         Lista de pendientes / ideas
 - Idiomas **Suomi / Svenska / English** + tema.
 - Secciones: **Tuotteet** (lista, filtros, crear/editar con nombre FI/SV, descripción FI/SV, specs FI/SV «Nombre: valor», estado, categoría, marca, precio/oferta/IVA, stock, fotos a Storage), **Kategoriat & merkit**, **Varasto** (+/−), **Tilaukset** (estados, detalle; «Peruttu» devuelve stock), **edición en bloque** (stock fijo/±, precio ±%, descuento %, quitar descuento, mostrar/ocultar), **Muutoshistoria** (historial quién/qué/cuándo, solo dueño).
 - Contador del menú «Varasto» = productos agotados.
+- **24.12.2026 – Yleiskatsaus** (pantalla inicial): ventas de hoy/mes, pedidos abiertos, mensajes nuevos, gráfico de 30 días, últimos pedidos, más vendidos, stock por reponer (usados: solo si 0; resto: ≤ 3). Los pedidos cancelados no cuentan.
+- **24.12.2026 – Viestit**: mensajes de los formularios (`contact_messages`), con responder / marcar como tratado (`handled_at`) y aviso si el email no salió. El personal no puede leer `ip_hash` ni editar otra cosa (permisos por columna).
+- Pedidos y mensajes se recargan al abrir esas vistas o volver a la pestaña. `build.py` pone `?v=hash` también en `admin/index.html`.
+- **Probar el panel sin tocar la base real:** simular Supabase con `page.route` + sesión falsa en localStorage (JWT con `aal:aal2`); probar permisos en SQL con un bloque `do $$ … raise exception` (se deshace solo).
 
 ---
 

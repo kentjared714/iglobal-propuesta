@@ -835,5 +835,7 @@ def to_lang(out, fname, lang):
 if __name__ == '__main__':
     build_index(); build_shop(); build_huolto(); build_posti(); build_pc(); build_about(); build_contact()
     for b in ORDER: build_brand(b)
+    adm = ROOT / 'admin/index.html'  # paneelin CSS/JS: sama ?v=hash
+    adm.write_text(re.sub(r'(href|src)="(admin\.css|admin\.js|supabase\.js)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={ver("admin/" + m[2])}"', adm.read_text()))
     if SV_MISSING: print('SV puuttuu:', *sorted(SV_MISSING), sep='\n  ')
     if EN_MISSING: print('EN missing:', *sorted(EN_MISSING), sep='\n  ')

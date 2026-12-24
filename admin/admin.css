@@ -219,3 +219,39 @@ textarea.in{resize:vertical;min-height:90px}
 .mfa__key{font-size:.85rem}
 .mfa__key code{display:inline-block;margin-top:4px;padding:4px 8px;border-radius:8px;background:var(--red-50);color:var(--fg);font-size:.85rem;word-break:break-all;user-select:all}
 .mfa__code{font-size:1.4rem;letter-spacing:.35em;text-align:center}
+
+/* Yleiskatsaus */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{background:var(--surface);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border:1.5px solid transparent;box-shadow:0 1px 2px rgba(20,17,19,.05),0 4px 16px rgba(20,17,19,.04);transition:border-color .15s}
+.kpi:hover{border-color:var(--red)}
+.kpi span{font-size:.85rem;font-weight:600;color:var(--gray)}.kpi b{font-family:var(--f-h);font-size:1.7rem;letter-spacing:-.02em}.kpi small{color:var(--gray);font-size:.8rem}
+.card__h small{color:var(--gray);font-size:.8rem}.more{font-size:.85rem;font-weight:600;color:var(--red);white-space:nowrap}
+.chart{margin-bottom:20px}
+.chart__b{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:44px 20px 14px}
+.chart__y{display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:.75rem;color:var(--gray);margin:-.6em 0;white-space:nowrap}
+.chart__p{position:relative;height:190px;display:flex;border-bottom:1px solid var(--sand);background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.chart__c{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 1px;outline-offset:0}
+.chart__c i{display:block;width:100%;max-width:22px;background:var(--red);border-radius:4px 4px 0 0}
+.chart__c:hover{background:var(--hover)}
+.chart__t{position:absolute;bottom:calc(100% + 4px);transform:translateX(-50%);background:var(--inv);color:var(--inv-fg);border-radius:10px;padding:5px 10px;font-size:.78rem;white-space:nowrap;pointer-events:none;display:flex;gap:8px}
+.chart__x{grid-column:2;position:relative;height:24px;font-size:.75rem;color:var(--gray)}.chart__x span{position:absolute;top:6px;transform:translateX(-50%)}
+.chart__d{padding:0 20px 14px;font-size:.85rem}.chart__d summary{cursor:pointer;color:var(--gray);font-weight:600}
+.cols--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rows{list-style:none;margin:0;padding:4px 0}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);font-size:.9rem}
+.rows li:last-child{border-bottom:0}.rows li>span{min-width:0;overflow-wrap:anywhere}.rows b{white-space:nowrap}
+.rows small{display:block;color:var(--gray);font-size:.78rem;margin-top:2px}.rows [data-order]{cursor:pointer}.rows [data-order]:hover{background:var(--hover)}
+.none{margin:0;padding:26px 20px;color:var(--gray);font-size:.9rem}
+
+/* Viestit */
+.msgs{display:grid;gap:14px}
+.msg{padding:18px 20px}.msg--done{opacity:.72}
+.msg header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.msg h2{font-size:1.05rem}.msg small{color:var(--gray)}
+.msg dl{margin:14px 0;display:grid;gap:8px;font-size:.92rem}.msg dl div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+.msg dt{color:var(--gray)}.msg dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg footer{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:1150px){.kpis{grid-template-columns:1fr 1fr}.cols--3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.kpis{gap:10px}.kpi{padding:14px}.kpi b{font-size:1.3rem}.msg dl div{grid-template-columns:1fr;gap:0}.chart__b{padding-inline:14px}.chart .card__h{flex-wrap:wrap}}
+
+/* Tyhjä ilmoitus ei saa näkyä ruudun alareunassa */
+.toast{visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s}.toast.show{visibility:visible}

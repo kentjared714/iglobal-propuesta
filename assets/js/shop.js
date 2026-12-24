@@ -226,9 +226,8 @@ const igLoadStatic = () => new Promise(res => {
 
   /* ---------- Lähtölaskenta: klo 14 mennessä tilatut lähtevät samana päivänä ---------- */
   const shipLeft = () => {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Helsinki', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-    if (['Sat', 'Sun'].includes(p.weekday)) return null;
-    const left = 14 * 60 - (+p.hour * 60 + +p.minute); return left > 0 ? left : null;
+    const now = window.IG_NOW(); if (!now.isOpen(0)) return null; // viikonloput ja pyhät
+    const left = 14 * 60 - now.min; return left > 0 ? left : null;
   };
 
   /* ---------- Tuotesivu ---------- */

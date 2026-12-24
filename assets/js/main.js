@@ -10,7 +10,7 @@
   const LANG = ['sv', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fi';
   const END = {
     'Näytön vaihto':'Screen replacement','Akun vaihto':'Battery replacement','Kameralinssi':'Camera lens','Rungon vaihto':'Frame replacement','Takalasi':'Back glass','Takakamera':'Rear camera','Etukamera':'Front camera','Voluuminappi':'Volume button','Kaiutin':'Speaker','Korvakaiutin':'Earpiece speaker','Latauspää':'Charging port',
-    'Avoinna nyt · sulkeutuu klo 17':'Open now · closes at 17','Suljettu · avataan klo 10':'Closed · opens at 10','Suljettu · avataan huomenna klo 10':'Closed · opens tomorrow at 10','Suljettu · avataan ma klo 10':'Closed · opens Mon at 10',
+    'Avoinna nyt · sulkeutuu klo 17':'Open now · closes at 17','Suljettu · avataan klo 10':'Closed · opens at 10','Suljettu · avataan huomenna klo 10':'Closed · opens tomorrow at 10','Suljettu · avataan ma klo 10':'Closed · opens Mon at 10','Suljettu · pyhäpäivä':'Closed · public holiday',
     'Kopioitu: ':'Copied: ','Valitse merkki':'Choose brand','Valitse malli':'Choose model','Valitse korjaus':'Choose repair',' – ei saatavilla':' – not available',
     'Valitse malli taulukosta':'Choose a model in the table','Poista':'Remove','Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.':'Click a price in the table to add the repair to the estimate.',
     'Combohinta (2+ korjausta)':'Combo price (2+ repairs)','Akku −10 € näytön yhteydessä':'Battery −10 € with screen repair',
@@ -18,7 +18,7 @@
   };
   const SVD = {
     'Näytön vaihto':'Skärmbyte','Akun vaihto':'Batteribyte','Kameralinssi':'Kameralins','Rungon vaihto':'Rambyte','Takalasi':'Bakglas','Takakamera':'Bakre kamera','Etukamera':'Främre kamera','Voluuminappi':'Volymknapp','Kaiutin':'Högtalare','Korvakaiutin':'Samtalshögtalare','Latauspää':'Laddningsport',
-    'Avoinna nyt · sulkeutuu klo 17':'Öppet nu · stänger kl. 17','Suljettu · avataan klo 10':'Stängt · öppnar kl. 10','Suljettu · avataan huomenna klo 10':'Stängt · öppnar i morgon kl. 10','Suljettu · avataan ma klo 10':'Stängt · öppnar mån kl. 10',
+    'Avoinna nyt · sulkeutuu klo 17':'Öppet nu · stänger kl. 17','Suljettu · avataan klo 10':'Stängt · öppnar kl. 10','Suljettu · avataan huomenna klo 10':'Stängt · öppnar i morgon kl. 10','Suljettu · avataan ma klo 10':'Stängt · öppnar mån kl. 10','Suljettu · pyhäpäivä':'Stängt · helgdag',
     'Kopioitu: ':'Kopierat: ','Valitse merkki':'Välj märke','Valitse malli':'Välj modell','Valitse korjaus':'Välj reparation',' – ei saatavilla':' – finns inte',
     'Valitse malli taulukosta':'Välj modell i tabellen','Poista':'Ta bort','Klikkaa hintaa taulukossa lisätäksesi korjauksen arvioon.':'Klicka på ett pris i tabellen för att lägga till reparationen i uppskattningen.',
     'Combohinta (2+ korjausta)':'Kombipris (2+ reparationer)','Akku −10 € näytön yhteydessä':'Batteri −10 € med skärmbyte',
@@ -90,24 +90,49 @@
   $$('[data-drawer-close]').forEach(b => b.addEventListener('click', () => setDrawer(false)));
   addEventListener('keydown', e => e.key === 'Escape' && setDrawer(false));
 
-  /* Open-now status (Europe/Helsinki, ma–pe 10–17) */
-  const hel = () => {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Helsinki', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
-    const g = t => parts.find(p => p.type === t)?.value;
-    return { day: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), min: (+g('hour') % 24) * 60 + +g('minute') };
+  /* Suomen pyhäpäivät, jolloin liike on kiinni (viikonloput ovat aina kiinni) */
+  const isHoliday = (y, m, d) => {
+    if (['1-1', '1-6', '5-1', '12-6', '12-24', '12-25', '12-26'].includes(`${m}-${d}`)) return true;
+    if (m === 6 && d >= 19 && d <= 25 && new Date(Date.UTC(y, 5, d)).getUTCDay() === 5) return true; // juhannusaatto
+    // Pääsiäinen (gregoriaaninen algoritmi) → pitkäperjantai, 2. pääsiäispäivä, helatorstai
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - (b >> 2) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * (c >> 2) - h - c % 4) % 7, n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    const off = (Date.UTC(y, m - 1, d) - Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1)) / 864e5;
+    return [-2, 1, 39].includes(off);
   };
-  const { day, min } = hel();
-  const open = day >= 1 && day <= 5 && min >= 600 && min < 1020;
+  /* Nykyhetki Suomessa; isOpen(i) = onko liike auki i päivän päästä */
+  const hel = () => {
+    const g = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Helsinki', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(p => [p.type, +p.value]));
+    const at = i => new Date(Date.UTC(g.year, g.month - 1, g.day + i));
+    return { min: g.hour * 60 + g.minute, dow: i => at(i).getUTCDay(), isOpen: i => { const t = at(i), w = t.getUTCDay(); return w > 0 && w < 6 && !isHoliday(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); } };
+  };
+  window.IG_NOW = hel; // käytössä myös shop.js:ssä (lähtölaskenta)
+
+  /* Open-now status (Europe/Helsinki, ma–pe 10–17, pyhät kiinni) */
+  const { min, dow, isOpen } = hel(), day = dow(0), openDay = isOpen(0);
+  const open = openDay && min >= 600 && min < 1020;
   $$('[data-status]').forEach(el => {
     el.classList.toggle('is-open', open);
     let txt;
     if (open) txt = T('Avoinna nyt · sulkeutuu klo 17');
-    else if (day >= 1 && day <= 5 && min < 600) txt = T('Suljettu · avataan klo 10');
-    else if (day >= 1 && day <= 4) txt = T('Suljettu · avataan huomenna klo 10');
-    else txt = T('Suljettu · avataan ma klo 10');
+    else if (openDay && min < 600) txt = T('Suljettu · avataan klo 10');
+    else if (isOpen(1)) txt = T('Suljettu · avataan huomenna klo 10');
+    else {
+      let i = 2; while (!isOpen(i)) i++;
+      const DN = { fi: ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'], sv: ['sön', 'mån', 'tis', 'ons', 'tors', 'fre', 'lör'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] }[LANG];
+      txt = T('Suljettu · avataan ma klo 10').replace(DN[1], DN[dow(i)]);
+    }
     el.querySelector('span').textContent = txt;
   });
-  $$('.hours tr').forEach(tr => { if (+tr.dataset.d === day) tr.classList.add('today'); });
+  $$('.hours tr').forEach(tr => {
+    if (+tr.dataset.d !== day) return;
+    tr.classList.add('today');
+    if (day > 0 && day < 6 && !openDay) tr.lastElementChild.textContent = T('Suljettu · pyhäpäivä');
+  });
+
+  /* Puhelimen alapalkki: piilossa niin kauan kuin otsikon omat painikkeet näkyvät */
+  const mbar = $('.mbar'), heroCtas = $('.hero .hero__ctas');
+  if (mbar && heroCtas && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => mbar.classList.toggle('mbar--off', e.isIntersecting)).observe(heroCtas);
 
   /* Reveal on scroll */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px' }) : null;

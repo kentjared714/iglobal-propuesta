@@ -54,6 +54,8 @@
     new: 'Uusi', unopened: 'Avaamaton', like_new: 'Uudenveroinen', excellent: 'Erinomainen', good: 'Hyvä', fair: 'Kelvollinen' };
   let lang = localStorage.getItem('ig_admin_lang') || 'fi';
   const EN = {"Kirjaudu sisään": "Sign in", "Sähköposti": "Email", "Salasana": "Password", "Kirjaudu": "Sign in", "Hallintapaneeli": "Admin panel", "Väärä sähköposti tai salasana.": "Wrong email or password.", "Kirjaudu ulos": "Sign out", "Ei käyttöoikeutta": "No access", "Tililläsi ei ole oikeuksia hallintapaneeliin. Pyydä omistajaa lisäämään sinut.": "Your account has no access to the admin panel. Ask the owner to add you.", "Tuotteet": "Products", "Kategoriat & merkit": "Categories & brands", "Varasto": "Stock", "Tilaukset": "Orders", "Uusi tuote": "New product", "Hae tuotteita…": "Search products…", "Kaikki kategoriat": "All categories", "Kaikki": "All", "Näkyvissä": "Visible", "Piilotettu": "Hidden", "Nimi": "Name", "Kategoria": "Category", "Merkki": "Brand", "Hinta": "Price", "Tila": "Status", "Muokkaa": "Edit", "Poista": "Delete", "Ei vielä tuotteita.": "No products yet.", "Lisää ensimmäinen tuote": "Add the first product", "Ei hakutuloksia.": "No results.", "Muokkaa tuotetta": "Edit product", "Nimi (suomi)": "Name (Finnish)", "Nimi (ruotsi)": "Name (Swedish)", "Osoite (slug)": "URL (slug)", "SKU": "SKU", "Kunto": "Condition", "Ei valittu": "Not selected", "Normaalihinta (€)": "Regular price (€)", "Tarjoushinta (€)": "Sale price (€)", "ALV %": "VAT %", "Varastossa (kpl)": "In stock (pcs)", "Näkyy verkkokaupassa": "Visible in the online shop", "Kuvaus (suomi)": "Description (Finnish)", "Kuvaus (ruotsi)": "Description (Swedish)", "Kuvat": "Images", "Lisää kuvia": "Add images", "JPG, PNG tai WebP, enintään 5 Mt.": "JPG, PNG or WebP, max 5 MB.", "Tallenna": "Save", "Peruuta": "Cancel", "Tallennettu": "Saved", "Poistettu": "Deleted", "Täytä pakolliset kentät.": "Fill in the required fields.", "Poistetaanko": "Delete", "Kategoriat": "Categories", "Merkit": "Brands", "Lisää kategoria": "Add category", "Lisää merkki": "Add brand", "Yläkategoria": "Parent category", "Ei yläkategoriaa": "No parent category", "Järjestys": "Order", "Ei vielä kategorioita.": "No categories yet.", "Ei vielä merkkejä.": "No brands yet.", "Poistetaanko kategoria? Sen tuotteet ja alakategoriat jäävät ilman yläkategoriaa.": "Delete the category? Its products and subcategories will be left without a category.", "Poistetaanko merkki? Sen tuotteet jäävät ilman merkkiä.": "Delete the brand? Its products will be left without a brand.", "Poistetaanko tuote? Aiemmat tilaukset säilyvät.": "Delete the product? Past orders are kept.", "Muokkaa kategoriaa": "Edit category", "Muokkaa merkkiä": "Edit brand", "Näkyvä": "Visible", "Vähissä": "Low", "Loppu": "Sold out", "OK": "OK", "Näytä vain vähissä olevat": "Show only low stock", "Varastoarvo": "Stock value", "tuotetta": "products", "kpl": "pcs", "Varasto päivitetty": "Stock updated", "Tilaus": "Order", "Päivä": "Date", "Asiakas": "Customer", "Toimitus": "Delivery", "Summa": "Amount", "Puhelin": "Phone", "Osoite": "Address", "Ei vielä tilauksia.": "No orders yet.", "Tilaukset näkyvät täällä, kun verkkokauppa on kytketty tietokantaan.": "Orders appear here once the online shop is connected to the database.", "Tuotteet tilauksessa": "Products in the order", "Lisätiedot": "Notes", "Maksu": "Payment", "Päivitä tila": "Update status", "Yhteensä": "Total", "pending": "New", "paid": "Paid", "processing": "Processing", "shipped": "Shipped", "completed": "Completed", "cancelled": "Cancelled", "new": "New", "unopened": "Unopened", "like_new": "Like new", "excellent": "Excellent", "good": "Good", "fair": "Fair", "Tekniset tiedot (suomi)": "Specifications (Finnish)", "Tekniset tiedot (ruotsi)": "Specifications (Swedish)", "Muisti: 128 GB": "Muisti: 128 GB", "Minne: 128 GB": "Minne: 128 GB", "Yksi tieto per rivi, muodossa Nimi: arvo.": "One item per line, in the form Name: value.", "Valitse kaikki": "Select all", "Valitse": "Select", "valittu": "selected", "Arvo": "Value", "Käytä": "Apply", "Tyhjennä valinta": "Clear selection", "Aseta varasto": "Set stock", "Lisää / vähennä varastoa": "Add / remove stock", "Muuta hintaa": "Change price", "Aseta alennus": "Set discount", "Poista alennus": "Remove discount", "Näytä verkkokaupassa": "Show in the online shop", "Piilota verkkokaupasta": "Hide from the online shop", "Anna arvo.": "Enter a value.", "Arvo ei kelpaa tähän toimintoon.": "The value is not valid for this action.", "tuotetta päivitetty": "products updated", "Muutoshistoria": "Change history", "Kuka muutti mitä ja milloin.": "Who changed what and when.", "Hae nimellä tai käyttäjällä…": "Search by name or user…", "Ei vielä muutoksia.": "No changes yet.", "Verkkokauppa (asiakas)": "Online shop (customer)", "lisäsi": "added", "poisti": "deleted", "muutti": "changed", "Tuote": "Product", "Näkyvyys": "Visibility", "Logo": "Logo", "Teema": "Theme", "Automaattinen": "Automatic", "Vaalea": "Light", "Tumma": "Dark", "Pakollinen": "Required", "Avaa verkkokauppa": "Open the online shop", "Ladataan…": "Loading…", "Kuvan lataus epäonnistui": "Image upload failed", "Kaksivaiheinen tunnistus": "Two-step verification", "Syötä todennussovelluksen 6-numeroinen koodi.": "Enter the 6-digit code from your authenticator app.", "Koodi": "Code", "Vahvista": "Verify", "Väärä koodi. Yritä uudelleen.": "Wrong code. Try again.", "Ota kaksivaiheinen tunnistus käyttöön": "Turn on two-step verification", "Hallintapaneeli vaatii kaksivaiheisen tunnistuksen.": "The admin panel requires two-step verification.", "Skannaa QR-koodi todennussovelluksella (esim. Google Authenticator tai Microsoft Authenticator) ja syötä sen näyttämä koodi.": "Scan the QR code with an authenticator app (e.g. Google Authenticator or Microsoft Authenticator) and enter the code it shows.", "Etkö voi skannata? Syötä tämä avain sovellukseen:": "Can't scan? Enter this key in the app:"};
+  Object.assign(SV, { 'Yleiskatsaus': 'Översikt', 'Viestit': 'Meddelanden', 'Myynti tänään': 'Försäljning i dag', 'Myynti tässä kuussa': 'Försäljning denna månad', 'Viime kuussa': 'Förra månaden', 'Avoimet tilaukset': 'Öppna beställningar', 'odottaa käsittelyä': 'väntar på hantering', 'Uudet viestit': 'Nya meddelanden', 'vastaamatta': 'obesvarade', 'tilausta': 'beställningar', 'tilaus': 'beställning', 'Myynti, viimeiset 30 päivää': 'Försäljning, senaste 30 dagarna', 'Perutut tilaukset eivät ole mukana.': 'Avbrutna beställningar räknas inte med.', 'Näytä taulukkona': 'Visa som tabell', 'Viimeisimmät tilaukset': 'Senaste beställningarna', 'Myydyimmät, 30 päivää': 'Mest sålda, 30 dagar', 'Täydennettävä varasto': 'Lager att fylla på', 'Varasto kunnossa.': 'Lagret är i ordning.', 'Ei myyntiä tällä jaksolla.': 'Ingen försäljning under perioden.', 'Näytä kaikki': 'Visa alla', 'Käsittelemättömät': 'Ohanterade', 'Käsitellyt': 'Hanterade', 'Merkitse käsitellyksi': 'Markera som hanterad', 'Palauta käsittelemättömiin': 'Markera som ohanterad', 'Vastaa': 'Svara', 'Sähköposti-ilmoitus ei lähtenyt': 'E-postaviseringen skickades inte', 'Ei viestejä.': 'Inga meddelanden.', 'Yhteydenotot ja huoltopyynnöt verkkosivuilta.': 'Kontakter och servicebegäranden från webbplatsen.' });
+  Object.assign(EN, { 'Yleiskatsaus': 'Overview', 'Viestit': 'Messages', 'Myynti tänään': 'Sales today', 'Myynti tässä kuussa': 'Sales this month', 'Viime kuussa': 'Last month', 'Avoimet tilaukset': 'Open orders', 'odottaa käsittelyä': 'waiting to be handled', 'Uudet viestit': 'New messages', 'vastaamatta': 'unanswered', 'tilausta': 'orders', 'tilaus': 'order', 'Myynti, viimeiset 30 päivää': 'Sales, last 30 days', 'Perutut tilaukset eivät ole mukana.': 'Cancelled orders are not included.', 'Näytä taulukkona': 'Show as table', 'Viimeisimmät tilaukset': 'Latest orders', 'Myydyimmät, 30 päivää': 'Best sellers, 30 days', 'Täydennettävä varasto': 'Stock to refill', 'Varasto kunnossa.': 'Stock is fine.', 'Ei myyntiä tällä jaksolla.': 'No sales in this period.', 'Näytä kaikki': 'Show all', 'Käsittelemättömät': 'Unhandled', 'Käsitellyt': 'Handled', 'Merkitse käsitellyksi': 'Mark as handled', 'Palauta käsittelemättömiin': 'Mark as unhandled', 'Vastaa': 'Reply', 'Sähköposti-ilmoitus ei lähtenyt': 'Email notification was not sent', 'Ei viestejä.': 'No messages.', 'Yhteydenotot ja huoltopyynnöt verkkosivuilta.': 'Contact and repair requests from the website.' });
   const T = s => lang === 'sv' ? (SV[s] || FI[s] || s) : lang === 'en' ? (EN[s] || FI[s] || s) : (FI[s] || s);
   const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'completed', 'cancelled'];
   const CONDS = ['new', 'unopened', 'like_new', 'excellent', 'good', 'fair'];
@@ -71,6 +73,7 @@
     box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>', tag: '<path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     stack: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', cart: '<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    home: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
     img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   };
@@ -78,19 +81,20 @@
   const app = $('#app');
 
   /* ---------- Tila ---------- */
-  const st = { user: null, view: location.hash.slice(1) || 'products', cats: [], brands: [], products: [], orders: [], q: '', fcat: '', fvis: 'all', lowOnly: false, ostat: '', role: 'staff', sel: new Set(), hist: [], hent: '', hq: '' };
-  const VIEWS_ALL = [['products', 'Tuotteet', 'box'], ['catalog', 'Kategoriat & merkit', 'tag'], ['stock', 'Varasto', 'stack'], ['orders', 'Tilaukset', 'cart'], ['history', 'Muutoshistoria', 'clock']];
+  const st = { user: null, view: location.hash.slice(1) || 'home', cats: [], brands: [], products: [], orders: [], messages: [], mf: 'new', q: '', fcat: '', fvis: 'all', lowOnly: false, ostat: '', role: 'staff', sel: new Set(), hist: [], hent: '', hq: '' };
+  const VIEWS_ALL = [['home', 'Yleiskatsaus', 'home'], ['products', 'Tuotteet', 'box'], ['catalog', 'Kategoriat & merkit', 'tag'], ['stock', 'Varasto', 'stack'], ['orders', 'Tilaukset', 'cart'], ['messages', 'Viestit', 'mail'], ['history', 'Muutoshistoria', 'clock']];
   const views = () => VIEWS_ALL.filter(v => v[0] !== 'history' || st.role === 'owner');
   const catName = c => c ? (lang === 'sv' && c.name_sv ? c.name_sv : c.name) : '';
   const pName = p => lang === 'sv' && p.name_sv ? p.name_sv : p.name;
   const imgUrl = path => /^https?:/.test(path) ? path : sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 
-  async function load(which = ['cats', 'brands', 'products', 'orders']) {
+  async function load(which = ['cats', 'brands', 'products', 'orders', 'messages']) {
     const q = {
       cats: () => sb.from('categories').select('*').order('sort_order').order('name'),
       brands: () => sb.from('brands').select('*').order('name'),
       products: () => sb.from('products').select('*, product_images(id,url,sort_order)').order('created_at', { ascending: false }),
       orders: () => sb.from('orders').select('*, order_items(*)').order('created_at', { ascending: false }),
+      messages: () => sb.from('contact_messages').select('id,created_at,subject,name,email,phone,fields,emailed_at,handled_at').order('created_at', { ascending: false }).limit(500),
     };
     const res = await Promise.all(which.map(k => q[k]()));
     res.forEach((r, i) => { if (r.error) throw r.error; st[which[i]] = r.data; });
@@ -210,10 +214,10 @@
 
   /* ---------- Runko ---------- */
   function shell() {
-    if (!views().some(v => v[0] === st.view)) st.view = 'products';
+    if (!views().some(v => v[0] === st.view)) st.view = 'home';
     app.innerHTML = `<div class="adm">
       <aside class="side">
-        <a class="side__logo" href="#products"><img src="../assets/img/logo-white.png" alt="iGlobal Solution" width="150" height="38"><span>Admin</span></a>
+        <a class="side__logo" href="#home"><img src="../assets/img/logo-white.png" alt="iGlobal Solution" width="150" height="38"><span>Admin</span></a>
         <nav class="side__nav">${navHTML()}</nav>
         <div class="side__foot">
           <a class="side__shop" href="../kauppa.html" target="_blank" rel="noopener">${ic('ext')} ${T('Avaa verkkokauppa')}</a>
@@ -223,17 +227,103 @@
       </aside>
       <main class="main" id="main"></main>
     </div>`;
-    ({ products: productsView, catalog: catalogView, stock: stockView, orders: ordersView, history: historyView })[st.view]();
+    ({ home: homeView, messages: messagesView, products: productsView, catalog: catalogView, stock: stockView, orders: ordersView, history: historyView })[st.view]();
   }
   function navHTML() {
     const nOpen = st.orders.filter(o => ['pending', 'paid', 'processing'].includes(o.status)).length;
+    const nMsg = st.messages.filter(x => !x.handled_at).length;
     const nLow = st.products.filter(p => p.is_active && p.stock === 0).length;
-    return views().map(([k, t, i]) => `<a href="#${k}" aria-current="${st.view === k ? 'page' : 'false'}">${ic(i)}<span>${T(t)}</span>${k === 'orders' && nOpen ? `<em>${nOpen}</em>` : ''}${k === 'stock' && nLow ? `<em class="warn" title="${T('Loppu')}">${nLow}</em>` : ''}</a>`).join('');
+    return views().map(([k, t, i]) => `<a href="#${k}" aria-current="${st.view === k ? 'page' : 'false'}">${ic(i)}<span>${T(t)}</span>${k === 'orders' && nOpen ? `<em>${nOpen}</em>` : ''}${k === 'messages' && nMsg ? `<em>${nMsg}</em>` : ''}${k === 'stock' && nLow ? `<em class="warn" title="${T('Loppu')}">${nLow}</em>` : ''}</a>`).join('');
   }
   const refreshNav = () => { const n = $('.side__nav'); if (n) n.innerHTML = navHTML(); };
-  addEventListener('hashchange', () => { st.view = location.hash.slice(1); if (st.user) shell(); });
+  /* Tilaukset ja viestit tulevat verkkosivuilta → haetaan uudet, kun näkymä avataan tai välilehteen palataan */
+  const LIVE = ['home', 'orders', 'messages'];
+  async function refresh() {
+    if (!$('.adm') || !LIVE.includes(st.view)) return;
+    try { await load(['orders', 'messages', 'products']); } catch (e) { return console.error(e); }
+    if ($('.adm') && LIVE.includes(st.view) && !$('dialog[open]') && !$('details[open]')) shell();
+  }
+  addEventListener('hashchange', () => { st.view = location.hash.slice(1); if ($('.adm')) { shell(); refresh(); } });
+  document.addEventListener('visibilitychange', () => document.hidden || refresh());
   const head = (title, sub, actions = '') => `<header class="mh"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="mh__act">${actions}</div></header>`;
   const empty = (msg, btn = '') => `<div class="empty">${ic('box')}<p>${msg}</p>${btn}</div>`;
+
+  /* ---------- Yleiskatsaus ---------- */
+  const dayKey = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }); // VVVV-KK-PP Suomen ajassa
+  /* Käytetyt laitteet ovat yksittäiskappaleita → hälytys vasta kun loppu; muut tuotteet kun ≤ 3 kpl */
+  const isLow = p => p.is_active && (p.stock === 0 || (p.stock <= 3 && (!p.condition || p.condition === 'new')));
+  const nOrders = n => `${n} ${n === 1 ? T('tilaus') : T('tilausta')}`;
+  const niceMax = v => { const e = 10 ** Math.floor(Math.log10(v)); return [1, 2, 4, 5, 10].map(k => k * e).find(x => x >= v); };
+  function homeView() {
+    const m = $('#main'), today = dayKey(Date.now()), month = today.slice(0, 7);
+    const [y, mo] = month.split('-').map(Number), prev = mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, '0')}`;
+    const sales = st.orders.filter(o => o.status !== 'cancelled').map(o => ({ ...o, day: dayKey(o.created_at) }));
+    const sum = a => a.reduce((t, o) => t + Number(o.total), 0);
+    const tdy = sales.filter(o => o.day === today), mon = sales.filter(o => o.day.startsWith(month)), prv = sales.filter(o => o.day.startsWith(prev));
+    const open = st.orders.filter(o => ['pending', 'paid', 'processing'].includes(o.status)).length, msgs = st.messages.filter(x => !x.handled_at).length;
+    const t0 = Date.parse(today + 'T00:00:00Z');
+    const days = Array.from({ length: 30 }, (_, i) => { const k = new Date(t0 - (29 - i) * 864e5).toISOString().slice(0, 10), l = sales.filter(o => o.day === k); return { k, v: sum(l), n: l.length }; });
+    const dl = k => `${+k.slice(8)}.${+k.slice(5, 7)}.`;
+    const max = Math.max(...days.map(d => d.v)), top = max > 0 ? niceMax(max) : 0;
+    const best = {};
+    sales.filter(o => o.day >= days[0].k).forEach(o => o.order_items.forEach(i => { const b = best[i.product_id || i.product_name] ||= { name: i.product_name, q: 0, v: 0 }; b.q += i.quantity; b.v += i.unit_price * i.quantity; }));
+    const bl = Object.values(best).sort((a, b) => b.v - a.v).slice(0, 5), low = st.products.filter(isLow).sort((a, b) => a.stock - b.stock);
+    const tile = (l, v, s, href) => `<a class="kpi" href="#${href}"><span>${T(l)}</span><b>${v}</b><small>${s}</small></a>`;
+    const panel = (t, body, href) => `<section class="card"><div class="card__h"><h2>${T(t)}</h2>${href ? `<a class="more" href="#${href}">${T('Näytä kaikki')}</a>` : ''}</div>${body}</section>`;
+    const none = t => `<p class="none">${T(t)}</p>`;
+    m.innerHTML = head(T('Yleiskatsaus'), new Date().toLocaleDateString(lang === 'sv' ? 'sv-FI' : lang === 'en' ? 'en-GB' : 'fi-FI', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Helsinki' })) + `
+      <div class="kpis">
+        ${tile('Myynti tänään', eur(sum(tdy)), nOrders(tdy.length), 'orders')}
+        ${tile('Myynti tässä kuussa', eur(sum(mon)), `${nOrders(mon.length)} · ${T('Viime kuussa')} ${eur(sum(prv))}`, 'orders')}
+        ${tile('Avoimet tilaukset', open, T('odottaa käsittelyä'), 'orders')}
+        ${tile('Uudet viestit', msgs, T('vastaamatta'), 'messages')}
+      </div>
+      <section class="card chart"><div class="card__h"><h2>${T('Myynti, viimeiset 30 päivää')}</h2><small>${T('Perutut tilaukset eivät ole mukana.')}</small></div>
+        ${top ? `<div class="chart__b"><div class="chart__y" aria-hidden="true"><span>${eur(top)}</span><span>${eur(top / 2)}</span><span>0 €</span></div>
+          <div class="chart__p" role="img" aria-label="${T('Myynti, viimeiset 30 päivää')}">${days.map((d, i) => `<div class="chart__c" data-i="${i}" ${d.v ? 'tabindex="0"' : ''}><i style="height:${d.v / top * 100}%"></i></div>`).join('')}<div class="chart__t" hidden></div></div>
+          <div class="chart__x" aria-hidden="true">${[0, 7, 14, 21, 29].map(i => `<span style="left:${(i + .5) / 30 * 100}%">${dl(days[i].k)}</span>`).join('')}</div></div>
+          <details class="chart__d"><summary>${T('Näytä taulukkona')}</summary><ul class="rows">${days.filter(d => d.n).reverse().map(d => `<li><span>${dl(d.k)}<small>${nOrders(d.n)}</small></span><b>${eur(d.v)}</b></li>`).join('')}</ul></details>` : none('Ei myyntiä tällä jaksolla.')}
+      </section>
+      <div class="cols cols--3">
+        ${panel('Viimeisimmät tilaukset', st.orders.length ? `<ul class="rows">${st.orders.slice(0, 5).map(o => `<li data-order="${o.id}" tabindex="0" role="button"><span>#${o.order_number} ${esc(o.customer_name)}<small>${date(o.created_at)} · ${T(o.status)}</small></span><b>${eur(o.total)}</b></li>`).join('')}</ul>` : none('Ei vielä tilauksia.'), 'orders')}
+        ${panel('Myydyimmät, 30 päivää', bl.length ? `<ul class="rows">${bl.map(b => `<li><span>${esc(b.name)}<small>${b.q} ${T('kpl')}</small></span><b>${eur(b.v)}</b></li>`).join('')}</ul>` : none('Ei myyntiä tällä jaksolla.'))}
+        ${panel('Täydennettävä varasto', low.length ? `<ul class="rows">${low.slice(0, 5).map(p => `<li><span>${esc(pName(p))}</span><b class="pill ${p.stock ? 'pill--warn' : 'pill--bad'}">${p.stock ? `${p.stock} ${T('kpl')}` : T('Loppu')}</b></li>`).join('')}</ul>` : none('Varasto kunnossa.'), 'stock')}
+      </div>`;
+    const plot = $('.chart__p', m), tip = plot && $('.chart__t', plot);
+    if (plot) {
+      const show = e => {
+        const c = e.target.closest('.chart__c'); if (!c) return;
+        const d = days[+c.dataset.i]; tip.hidden = false;
+        tip.innerHTML = `<b>${eur(d.v)}</b><span>${dl(d.k)} · ${nOrders(d.n)}</span>`;
+        tip.style.left = Math.min(88, Math.max(12, (+c.dataset.i + .5) / 30 * 100)) + '%';
+      };
+      ['pointerover', 'focusin', 'click'].forEach(t => plot.addEventListener(t, show));
+      ['pointerleave', 'focusout'].forEach(t => plot.addEventListener(t, () => tip.hidden = true));
+    }
+    const openOrder = e => { const r = e.target.closest('[data-order]'); if (r) orderDetail(st.orders.find(o => o.id === r.dataset.order)); };
+    m.addEventListener('click', openOrder); m.addEventListener('keydown', e => e.key === 'Enter' && openOrder(e));
+  }
+
+  /* ---------- Viestit (yhteydenotto- ja huoltolomakkeet) ---------- */
+  function messagesView() {
+    const m = $('#main');
+    const F = { new: x => !x.handled_at, done: x => x.handled_at, all: () => true };
+    const list = st.messages.filter(F[st.mf]);
+    m.innerHTML = head(T('Viestit'), T('Yhteydenotot ja huoltopyynnöt verkkosivuilta.')) + `
+      <div class="bar"><div class="seg seg--wrap">${[['new', 'Käsittelemättömät'], ['done', 'Käsitellyt'], ['all', 'Kaikki']].map(([k, t]) => `<button data-mf="${k}" aria-pressed="${st.mf === k}">${T(t)} <em>${st.messages.filter(F[k]).length}</em></button>`).join('')}</div></div>
+      <div class="msgs">${list.map(x => `<article class="card msg ${x.handled_at ? 'msg--done' : ''}"><header><div><h2>${esc(x.name)}</h2><small>${esc(x.subject || '')} · ${date(x.created_at)}</small></div>${x.emailed_at ? '' : `<span class="pill pill--warn">${T('Sähköposti-ilmoitus ei lähtenyt')}</span>`}</header>
+        <dl>${(Array.isArray(x.fields) ? x.fields : []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <footer><a class="b b--p b--sm" href="mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Re: ' + (x.subject || 'iGlobal Solution'))}">${ic('mail')} ${T('Vastaa')}</a>${x.phone ? `<a class="b b--sm" href="tel:${esc(x.phone.replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>` : ''}<button class="b b--sm" data-done="${x.id}">${T(x.handled_at ? 'Palauta käsittelemättömiin' : 'Merkitse käsitellyksi')}</button></footer></article>`).join('')}</div>
+      ${list.length ? '' : `<div class="card"><div class="empty">${ic('mail')}<p>${T('Ei viestejä.')}</p></div></div>`}`;
+    m.onclick = async e => {
+      const f = e.target.closest('[data-mf]'); if (f) { st.mf = f.dataset.mf; return messagesView(); }
+      const b = e.target.closest('[data-done]'); if (!b) return;
+      const x = st.messages.find(y => y.id === b.dataset.done), v = x.handled_at ? null : new Date().toISOString(); b.disabled = true;
+      const { error } = await sb.from('contact_messages').update({ handled_at: v }).eq('id', x.id);
+      if (error) { b.disabled = false; return fail(error); }
+      x.handled_at = v; refreshNav(); toast(T('Tallennettu')); if (st.view === 'messages') messagesView();
+    };
+  }
 
   /* ---------- Tuotteet ---------- */
   const BULK = [['stock_set', 'Aseta varasto', 'kpl'], ['stock_add', 'Lisää / vähennä varastoa', '± kpl'], ['price_pct', 'Muuta hintaa', '± %'],
