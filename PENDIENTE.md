@@ -13,7 +13,7 @@ Criterio: moderno, serio y profesional; sin saturar (no aplicar todo con la mism
 - Panel: redondeo de precios con descuento – el usuario dijo que no importa por ahora.
 - Panel fase 2: importar/exportar (el usuario prefiere Excel, no CSV). Campos por categoría: hechos y aprobados. (✅ verificación en dos pasos, resumen de ventas y mensajes hechos)
 - Confirmar con Ken el horario del 24.12 y 31.12 (ahora: 24 cerrado, 31 normal).
-- Nombres suecos: 20 fundas/protectores más llevan el modelo equivocado (fallo del importador `svmatch`, ya corregido); pendiente de que el usuario apruebe corregirlos en Supabase y en `shop-data.js`. Nombres correctos: iglobalshop.fi (`&lang=sv`).
+- Marca de Microsoft Office: dice «F-secure», debería ser «Microsoft» (el usuario aún no lo ha aprobado). Los nombres suecos de fundas y protectores ya están corregidos.
 - Ordenar `style.css` (reglas repetidas acumuladas)
 - Tienda: pago real (Klarna/PayPal/Trustly del dueño) y correos de confirmación.
 - Stock de accesorios: 10 uds. provisionales, ajustar con datos reales.
