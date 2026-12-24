@@ -24,12 +24,14 @@ def text(h):
     h = re.sub(r'<br\s*/?>|</p>|</li>', '\n', h or '')
     lines = [re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', l))).strip(' •-–​') for l in h.split('\n')]
     return [l for l in lines if len(l) > 2]
-def attrs(p): return [[a['name'], ', '.join(t['name'] for t in a['terms'])] for a in p.get('attributes', []) if a['terms']]
+def attrs(p): return [[a['name'], html.unescape(', '.join(t['name'] for t in a['terms']))] for a in p.get('attributes', []) if a['terms']]
 def cond(p): return next((v for k, v in attrs(p) if k in ('Kuntoluokka', 'Konditionsklass')), '')
+def model(n): return re.findall(r'\w+', re.sub(r'(?i)panssarilasi|suojakuori|skydds?\w*', '', html.unescape(n)))
 def svmatch(p):
     src = p['images'][0]['src'] if p['images'] else None
     c = [s for s in sv if s['images'] and s['images'][0]['src'] == src and s['prices']['price'] == p['prices']['price']]
-    return c[0] if len(c) >= 1 else None
+    # sama kuva ja hinta monella mallilla -> valitaan sama malli nimen perusteella
+    return next((s for s in c if model(s['name']) == model(p['name'])), c[0] if len(c) == 1 else None)
 cats, items = {}, []
 for i, p in enumerate(fi):
     if not p['is_in_stock'] or not p['images']: continue
